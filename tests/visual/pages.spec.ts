@@ -76,10 +76,10 @@ const EXCEPTIONS: Record<string, Pick<Scene, 'budget' | 'height'>> = {
     budget: { 1024: 0.042 },
     height: { 1024: 54, 375: 58 },
   },
-  // 个人页：权限说明缩短，1024 上不再折行（格子变矮 52）
+  // 个人页：权限说明缩短，1024 上不再折行（格子变矮 52，Linux 上 53）
   'demo-team#profile': {
     budget: { 1024: 0.06 },
-    height: { 1024: 52 },
+    height: { 1024: 56 },
   },
 };
 
