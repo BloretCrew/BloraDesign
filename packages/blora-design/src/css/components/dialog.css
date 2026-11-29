@@ -88,7 +88,8 @@
     }
   }
 
-  :is(.bd-modal, .bd-drawer) [data-part='close'] {
+  /* 标题行右边的关闭圆钮（收束行里的 bd-button data-part="close" 只负责关闭，外观仍是按钮） */
+  :is(.bd-modal, .bd-drawer) [data-part='close']:not(.bd-button) {
     display: grid;
     place-items: center;
     flex-shrink: 0;
@@ -100,7 +101,7 @@
     transition: background-color var(--bd-duration-hover) ease;
   }
 
-  :is(.bd-modal, .bd-drawer) [data-part='close']:hover {
+  :is(.bd-modal, .bd-drawer) [data-part='close']:not(.bd-button):hover {
     background: var(--bd-slot);
   }
 
@@ -137,8 +138,12 @@
   .bd-drawer[open] {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     gap: 16px;
+  }
+
+  /* 内容紧跟标题，收束行贴底 */
+  .bd-drawer > footer {
+    margin-top: auto;
   }
 
   .bd-drawer > :not(header, footer) {

@@ -33,11 +33,17 @@
     "./tokens.json": "./dist/tokens.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "DESIGN.md",
+    "llms.txt",
+    "llms-full.txt",
+    "docs",
+    "skill"
   ],
   "scripts": {
     "build": "node scripts/generate.mjs && vite build && tsc -p tsconfig.build.json && node scripts/build-css.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepack": "node ../../scripts/build-site.mjs"
   },
   "dependencies": {
     "@bloret-crew/cortado": "^0.1.0"

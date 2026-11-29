@@ -1,0 +1,83 @@
+/*
+ * 文档站自己的两处排版（只用 --bd-* 变量）：
+ *   [data-site='preview']  组件示例的实时预览：一排元素，自动换行
+ *   [data-site='compare']  「这样写 / 不要这样写」两栏对照，窄屏上下排
+ */
+[data-site='preview'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bd-space-tile-gap);
+  min-width: 0;
+
+  > * {
+    min-width: 0;
+  }
+
+  /* 块级组件（托盘、表单、表格、长文…）占满一行 */
+  > :is(
+    .bd-tray,
+    .bd-form,
+    .bd-field,
+    .bd-table,
+    .bd-prose,
+    .bd-code,
+    .bd-alert,
+    .bd-accordion,
+    .bd-empty,
+    .bd-spec,
+    .bd-stats,
+    .bd-chart,
+    .bd-list,
+    .bd-nav,
+    .bd-tabs,
+    .bd-steps,
+    .bd-tree,
+    .bd-dropzone,
+    .bd-context,
+    .bd-slider,
+    .bd-textarea,
+    .bd-input-group,
+    .bd-skeleton,
+    .bd-progress,
+    .bd-scroll,
+    .bd-savebar,
+    .bd-bulk,
+    .bd-toolbar,
+    div:not([class]),
+    section,
+    ul,
+    ol,
+    p
+  ) {
+    flex-basis: 100%;
+  }
+}
+
+[data-site='compare'] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bd-space-tile-gap);
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--bd-space-seam);
+    min-width: 0;
+  }
+
+  > div > .bd-code {
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 900px) {
+  [data-site='compare'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+[data-site='main'] {
+  display: contents;
+}

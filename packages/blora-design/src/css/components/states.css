@@ -89,6 +89,11 @@
     animation: bd-pulse 1.4s ease-in-out infinite;
   }
 
+  /* 几条骨架上下排：间距 8 */
+  .bd-skeleton + .bd-skeleton {
+    margin-top: 8px;
+  }
+
   @keyframes bd-pulse {
     50% {
       opacity: 0.5;

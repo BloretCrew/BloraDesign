@@ -7,3 +7,9 @@ playwright-report/
 .DS_Store
 .env*
 .page-diff/
+
+# npm 包里的 AI 入口由 scripts/build-site.mjs 生成
+packages/blora-design/DESIGN.md
+packages/blora-design/llms.txt
+packages/blora-design/llms-full.txt
+packages/blora-design/docs/

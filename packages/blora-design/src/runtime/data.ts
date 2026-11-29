@@ -225,6 +225,34 @@ function code(el: HTMLElement): () => void {
   return () => el.removeEventListener('click', onClick);
 }
 
+/* ---------------- 规格行的复制按钮 ---------------- */
+// <dd>值 <button data-part="copy" aria-label="复制">…</button></dd>：复制 <dd> 里按钮以外的文字，发出 bd-copy
+function spec(el: HTMLElement): () => void {
+  const onClick = async (e: MouseEvent): Promise<void> => {
+    const btn = (e.target as Element).closest<HTMLElement>('[data-part="copy"]');
+    const dd = btn?.closest('dd');
+    if (!btn || !dd || !el.contains(dd)) return;
+    const clone = dd.cloneNode(true) as HTMLElement;
+    clone.querySelectorAll('[data-part="copy"]').forEach((b) => b.remove());
+    const text = clone.textContent?.trim() ?? '';
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      return;
+    }
+    const label = btn.getAttribute('aria-label');
+    btn.setAttribute('aria-label', '已复制');
+    setTimeout(
+      () =>
+        label === null ? btn.removeAttribute('aria-label') : btn.setAttribute('aria-label', label),
+      1500,
+    );
+    el.dispatchEvent(new CustomEvent('bd-copy', { bubbles: true, detail: { text } }));
+  };
+  el.addEventListener('click', onClick);
+  return () => el.removeEventListener('click', onClick);
+}
+
 /* ---------------- 手风琴 ---------------- */
 function accordion(el: HTMLElement): () => void {
   const onClick = (e: MouseEvent): void => {
@@ -269,6 +297,7 @@ export function registerData(): void {
   define('.bd-ring', ring);
   define('.bd-progress', progress);
   define('.bd-code', code);
+  define('.bd-spec', spec);
   define('.bd-accordion', accordion);
   define('.bd-corner', corner);
 }

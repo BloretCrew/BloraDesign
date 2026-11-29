@@ -1,0 +1,181 @@
+---
+title: 侧栏
+design: 外壳与构图
+summary: 应用左边的胶囊形主导航：Logo、分区标题、导航项、底部用量和收起按钮。≤1280 自动收起，≤900 变成横向导航条，同一份标记。
+---
+
+## 完整结构
+
+侧栏放在 [bd-app](components/app.md) 里，是外壳的第一个孩子。它吸顶、占满窗口高度，所以文档页里不放实时预览，效果见[示例页面](pages/index.md)（左边这一条就是 `bd-rail`）。
+
+```html
+<nav class="bd-rail" aria-label="主导航">
+  <a data-part="brand" href="/">
+    <span data-part="logo">
+      <svg data-icon width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"
+        />
+        <path
+          d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"
+        />
+        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+      </svg>
+    </span>
+    <span>Blora Cloud</span>
+  </a>
+
+  <p data-part="section">工作区</p>
+  <a href="/overview" aria-current="page">
+    <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+      <rect width="7" height="9" x="3" y="3" rx="1" />
+      <rect width="7" height="5" x="14" y="3" rx="1" />
+      <rect width="7" height="9" x="14" y="12" rx="1" />
+      <rect width="7" height="5" x="3" y="16" rx="1" />
+    </svg>
+    <span>总览</span>
+  </a>
+  <a href="/instances">
+    <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+      <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+      <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+      <path d="M6 6h.01" />
+      <path d="M6 18h.01" />
+    </svg>
+    <span>实例</span>
+    <span data-part="count">24</span>
+  </a>
+
+  <p data-part="section">账户</p>
+  <a href="/billing">
+    <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+      <rect width="20" height="14" x="2" y="5" rx="2" />
+      <path d="M2 10h20" />
+    </svg>
+    <span>账单</span>
+  </a>
+  <a href="/settings">
+    <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 7h-9" />
+      <path d="M14 17H5" />
+      <circle cx="17" cy="17" r="3" />
+      <circle cx="7" cy="7" r="3" />
+    </svg>
+    <span>设置</span>
+  </a>
+
+  <div data-part="foot">
+    <div data-part="note">
+      <span>团队版 · 本月用量</span><data value="68">68%</data>
+      <div class="bd-progress" aria-label="本月用量" aria-valuenow="68"></div>
+    </div>
+    <button type="button" data-part="collapse" aria-expanded="true" aria-label="收起侧栏">
+      <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M9 3v18" />
+        <path d="m16 15-3-3 3-3" />
+      </svg>
+      <span>收起侧栏</span>
+    </button>
+  </div>
+</nav>
+```
+
+## 导航项
+
+侧栏里**没有 `data-part` 的 `<a>` 和 `<button>`** 就是导航项：一个 19px 图标加一个 `<span>` 文字，可选一个 `<span data-part="count">` 计数。当前项写 `aria-current="page"`，选中底是一块连续滑动的雾粉滑块。
+
+- 链接型（多页应用）：`aria-current` 由页面或路由设置，运行时不改。
+- 按钮型（单页应用切换场景）：点击后运行时把 `aria-current="page"` 移到被点的那一项，并发出 `bd-change`；侧栏上写 `data-bd-controlled` 时只发事件、不改状态。
+
+```html
+<nav class="bd-rail" aria-label="主导航">
+  <button type="button" aria-current="page">
+    <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+      <rect width="7" height="9" x="3" y="3" rx="1" />
+      <rect width="7" height="5" x="14" y="3" rx="1" />
+      <rect width="7" height="9" x="14" y="12" rx="1" />
+      <rect width="7" height="5" x="3" y="16" rx="1" />
+    </svg>
+    <span>总览</span>
+  </button>
+  <button type="button">
+    <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+      <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+      <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+      <path d="M6 6h.01" />
+      <path d="M6 18h.01" />
+    </svg>
+    <span>实例</span>
+    <span data-part="count">24</span>
+  </button>
+</nav>
+```
+
+## 收起和窄屏
+
+收起按钮 `<button data-part="collapse">` 放在 `data-part="foot"` 里，状态写在它的 `aria-expanded` 上。收起后侧栏是 64 宽，导航项变成 44 × 44 的正圆，文字、分区标题和用量淡出，箭头转 180°。运行时把用户的选择记在 `localStorage`（键名 `bd-rail`），下次打开直接按上次的状态显示，不播放动画。
+
+| 宽度  | 侧栏                                                                 |
+| ----- | -------------------------------------------------------------------- |
+| ≥1281 | 208 宽；收起按钮可用                                                 |
+| ≤1280 | 自动收起到 64，收起按钮隐藏，不能手动展开                            |
+| ≤900  | 顶栏下方的横向导航条：只留文字胶囊，Logo、分区标题、计数和底部都隐藏 |
+
+## 写法
+
+| 写在哪                 | 写法                                                                                     |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| `<nav>`                | `class="bd-rail"`，写 `aria-label`；放在 `bd-app` 里、`bd-page` 前面                     |
+| `data-part="brand"`    | 顶部的 `<a>`：`<span data-part="logo">`（44 圆底的 Logo）+ `<span>` 产品名               |
+| `data-part="section"`  | 分区标题 `<p>`，收起时隐藏                                                               |
+| 导航项                 | 没有 `data-part` 的 `<a>` / `<button>`：`<svg data-icon>` + `<span>` 文字                |
+| `data-part="count"`    | 导航项里的计数，当前项上是白底                                                           |
+| `aria-current="page"`  | 当前项                                                                                   |
+| `data-part="foot"`     | 底部，推到最下面；里面放用量和收起按钮                                                   |
+| `data-part="note"`     | 底部用量：`<span>` 标签 + `<data>` 数值 + 可选一条 [bd-progress](components/progress.md) |
+| `data-part="collapse"` | 收起按钮，写 `aria-expanded` 和 `aria-label`                                             |
+| `data-bd-controlled`   | 按钮型导航项只发事件、不改 `aria-current`                                                |
+
+## 运行时
+
+| 事件        | 什么时候                       | `detail`                                                 |
+| ----------- | ------------------------------ | -------------------------------------------------------- |
+| `bd-change` | 点击导航项（链接和按钮都会发） | `{ item }`：被点的元素。可以 `preventDefault()` 阻止切换 |
+| `bd-toggle` | 点击收起按钮                   | `{ expanded }`：切换后是否展开                           |
+
+```js
+const rail = document.querySelector('.bd-rail');
+rail.addEventListener('bd-change', (event) => {
+  showScene(event.detail.item.dataset.go);
+});
+rail.addEventListener('bd-toggle', (event) => {
+  console.log(event.detail.expanded ? '已展开' : '已收起');
+});
+```
+
+## 对照
+
+```html do
+<nav class="bd-rail" aria-label="主导航">
+  <a href="/overview" aria-current="page">
+    <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+      <rect width="7" height="9" x="3" y="3" rx="1" />
+      <rect width="7" height="5" x="14" y="3" rx="1" />
+      <rect width="7" height="9" x="14" y="12" rx="1" />
+      <rect width="7" height="5" x="3" y="16" rx="1" />
+    </svg>
+    <span>总览</span>
+  </a>
+</nav>
+```
+
+```html dont
+<nav class="bd-rail">
+  <a href="/overview" class="active" title="总览"> <svg data-icon>…</svg>总览 </a>
+  <div class="bd-rail-item">实例</div>
+</nav>
+```
+
+当前项写 `aria-current="page"`，不加 `.active`；文字包在 `<span>` 里，收起时才能淡出；不要用 `title` 当收起后的提示；导航项只能是 `<a>` 或 `<button>`。

@@ -14,14 +14,16 @@
     "typecheck": "pnpm -r run typecheck && tsc -p tsconfig.json",
     "lint": "pnpm run lint:js && pnpm run lint:css && pnpm run lint:design && pnpm run format:check",
     "lint:js": "eslint .",
-    "lint:css": "stylelint \"packages/*/src/**/*.css\"",
+    "lint:css": "stylelint \"packages/*/src/**/*.css\" \"site/*.css\"",
     "lint:design": "node scripts/lint-design.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "verify": "pnpm run build && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run test:browser && pnpm run check:pages",
+    "verify": "pnpm run build && pnpm run build:site && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run test:browser && pnpm run check:pages && pnpm run check:site",
     "changeset": "changeset",
     "test:browser": "playwright test",
-    "check:pages": "node packages/check/dist/cli.js check recipes/pages"
+    "check:pages": "node packages/check/dist/cli.js check recipes/pages",
+    "build:site": "node scripts/build-site.mjs",
+    "check:site": "node packages/check/dist/cli.js check site/dist/index.html site/dist/guides site/dist/components site/dist/pages/index.html"
   },
   "devDependencies": {
     "@bloret-crew/blora-check": "workspace:*",
@@ -35,6 +37,7 @@
     "@types/pngjs": "^6.0.5",
     "eslint": "^10.15.0",
     "globals": "^17.14.0",
+    "marked": "^18.3.0",
     "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",
     "prettier": "^3.10.1",

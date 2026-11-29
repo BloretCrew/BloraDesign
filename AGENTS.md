@@ -20,18 +20,20 @@ Blora Design 3.0：Bloret 的设计系统。业务页面写普通 HTML + `bd-` �
 - **不出现任何原生控件外观**：不用 `<select>`、`<progress>`、`title` 属性、`alert()`，原生滚动条和日期面板也不行。完整清单见 DESIGN.md · Components · 不出现原生控件。
 - **一套写法**：一个元素最多一个 `bd-` 类；变体用 `data-*`；状态只用 ARIA / 原生状态，不加 `.active`；事件名 `bd-<动作>`。
 - **新组件先设计**：没写进 DESIGN.md、没经过确认的组件不要实现。只在一张页面上出现的画面放进 `src/css/patterns/`，不做成组件。
+- **组件的写法改了，文档一起改**：`site/components/<组件>.md` 是给人和 AI 照抄的范本，必须与代码一致。
 - **页面里不写样式**：`recipes/pages/` 的页面不能有 `<style>`，`style=""` 只用于 `--bd-columns`、`--bd-value` 这类布局或数据参数。
 
 ## 目录
 
-| 路径                        | 内容                                                                                     |
-| --------------------------- | ---------------------------------------------------------------------------------------- |
-| `DESIGN.md`                 | 规范 + 设计变量来源                                                                      |
-| `packages/blora-design`     | 主包 `@bloret-crew/blora-design`：`dist/blora.css`、`dist/blora.js`、`dist/patterns.css` |
-| `packages/stylelint-config` | `@bloret-crew/stylelint-config-blora`：本仓库自己的 CSS 也用它检查                       |
-| `recipes/`                  | 每个组件的 HTML 示例；`recipes/pages/` 是只用框架重写的整页（和参考页逐像素比对）        |
-| `reference/`                | 视觉真值页面                                                                             |
-| `docs/`                     | 方案与计划                                                                               |
+| 路径                        | 内容                                                                                                             |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `DESIGN.md`                 | 规范 + 设计变量来源                                                                                              |
+| `packages/blora-design`     | 主包 `@bloret-crew/blora-design`：`dist/blora.css`、`dist/blora.js`、`dist/patterns.css`                         |
+| `packages/stylelint-config` | `@bloret-crew/stylelint-config-blora`：本仓库自己的 CSS 也用它检查                                               |
+| `recipes/`                  | 每个组件的 HTML 示例；`recipes/pages/` 是只用框架重写的整页（和参考页逐像素比对）                                |
+| `reference/`                | 视觉真值页面                                                                                                     |
+| `site/`                     | 文档站来源：指南和每个组件一页的 Markdown（写法见 `site/README.md`），也是 `llms.txt` 和 npm 包里 `docs/` 的来源 |
+| `docs/`                     | 方案与计划                                                                                                       |
 
 ## 命令
 
@@ -43,7 +45,9 @@ pnpm build        # 构建全部包
 pnpm test         # 测试（依赖构建产物，先 build）
 pnpm lint         # ESLint、stylelint、DESIGN.md lint、Prettier
 pnpm check:pages  # 用 blora check 检查 recipes/pages 的全部场景
-pnpm verify       # CI 跑的全套：build → lint → typecheck → test → 浏览器测试 → blora check
+pnpm build:site   # 生成文档站 site/dist、llms.txt，以及 npm 包里的 DESIGN.md / llms.txt / docs/
+pnpm check:site   # 用 blora check 检查文档站全部页面（组件的实时示例都在里面）
+pnpm verify       # CI 跑的全套：build → 文档站 → lint → typecheck → test → 浏览器测试 → blora check（示例页和文档站）
 ```
 
 提交前跑 `pnpm verify`。改 DESIGN.md 后，`pnpm lint:design` 允许出现 orphaned-tokens 警告和主按钮对比度警告（已知问题），不允许出现错误。

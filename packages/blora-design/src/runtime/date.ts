@@ -55,6 +55,7 @@ export function registerDate(): void {
       host.dataset.value = value;
       if (hidden) hidden.value = value;
       if (text) {
+        text.toggleAttribute('data-empty', !start);
         if (!start) text.textContent = host.dataset.placeholder ?? '选择日期';
         else if (!range) text.textContent = iso(start);
         else if (!end) text.textContent = `${iso(start)} → 选择结束日`;

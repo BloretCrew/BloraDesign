@@ -17,6 +17,11 @@
     background: var(--bd-float);
     color: var(--bd-ink);
     box-shadow: var(--bd-shadow-float);
+    /* 顶层里的面板仍按 DOM 继承文字样式：放在等宽、右对齐、不换行的地方（bd-item 的 end）时也要回到正文 */
+    font-family: var(--bd-font-sans);
+    font-weight: 400;
+    text-align: start;
+    white-space: normal;
     opacity: 1;
     transform: none;
     transform-origin: top left;

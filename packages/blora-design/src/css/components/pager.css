@@ -52,7 +52,8 @@
     > [data-part='gap'] {
       min-width: 22px;
       padding: 0;
-      color: var(--bd-ink-quaternary);
+      /* quaternary 在凹槽底上只有 1.91，达不到辅助文字的 2 */
+      color: var(--bd-ink-tertiary);
     }
   }
 }

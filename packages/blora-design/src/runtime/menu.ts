@@ -160,9 +160,9 @@ function showTip(el: Element): void {
   if (!tip.matches(':popover-open')) tip.showPopover();
   const r = el.getBoundingClientRect();
   const below = el.getAttribute('data-tip-placement') === 'bottom' || r.top < tip.offsetHeight + 16;
-  const x = Math.min(
-    Math.max(8, r.left + r.width / 2 - tip.offsetWidth / 2),
-    innerWidth - tip.offsetWidth - 8,
+  const x = Math.max(
+    8,
+    Math.min(r.left + r.width / 2 - tip.offsetWidth / 2, innerWidth - tip.offsetWidth - 8),
   );
   tip.style.left = `${x}px`;
   tip.style.top = `${below ? r.bottom + 8 : r.top - 8 - tip.offsetHeight}px`;

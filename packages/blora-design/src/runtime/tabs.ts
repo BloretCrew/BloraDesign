@@ -1,7 +1,8 @@
 /**
  * 页签 bd-tabs：单选组 + 面板切换 + 关闭。
  * 选中页签变化时，aria-controls 指向的面板显示，其余面板 hidden；
- * 点 data-part="close" 发出可取消的 bd-close，未取消且没有 data-bd-controlled 时移除页签和面板、选中相邻页签。
+ * 点 data-part="close"（或在可关闭的页签上按 Delete / Backspace）发出可取消的 bd-close，
+ * 未取消且没有 data-bd-controlled 时移除页签和面板、选中相邻页签。
  * 新加入的页签有弹出动画（首屏的页签没有）。
  */
 import { choice } from './choice';
@@ -50,11 +51,7 @@ export function registerTabs(): void {
       childList: true,
     });
 
-    const onClick = (e: MouseEvent): void => {
-      const close = (e.target as Element | null)?.closest('[data-part="close"]');
-      const tab = close?.closest<HTMLElement>('[role="tab"]');
-      if (!close || !tab || !host.contains(tab)) return;
-      e.stopPropagation();
+    const closeTab = (tab: HTMLElement): void => {
       const proceed = host.dispatchEvent(
         new CustomEvent('bd-close', { bubbles: true, cancelable: true, detail: { item: tab } }),
       );
@@ -67,16 +64,36 @@ export function registerTabs(): void {
       if (panelId) document.getElementById(panelId)?.remove();
       if (wasSelected) {
         const next = tabs[i + 1] ?? tabs[i - 1];
-        if (next && next !== tab) next.click();
+        if (next && next !== tab) {
+          next.click();
+          next.focus();
+        }
       }
+    };
+    const onClick = (e: MouseEvent): void => {
+      const close = (e.target as Element | null)?.closest('[data-part="close"]');
+      const tab = close?.closest<HTMLElement>('[role="tab"]');
+      if (!close || !tab || !host.contains(tab)) return;
+      e.stopPropagation();
+      closeTab(tab);
+    };
+    // 关闭按钮在页签按钮里面，不能再单独获得焦点；键盘用户在页签上按 Delete / Backspace 关闭
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key !== 'Delete' && e.key !== 'Backspace') return;
+      const tab = (e.target as Element | null)?.closest<HTMLElement>('[role="tab"]');
+      if (!tab || !host.contains(tab) || !tab.querySelector('[data-part="close"]')) return;
+      e.preventDefault();
+      closeTab(tab);
     };
     // 捕获阶段处理，保证先于单选组的点击切换
     host.addEventListener('click', onClick, true);
+    host.addEventListener('keydown', onKey);
 
     return () => {
       off();
       mo.disconnect();
       host.removeEventListener('click', onClick, true);
+      host.removeEventListener('keydown', onKey);
     };
   });
 }

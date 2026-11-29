@@ -65,6 +65,12 @@
       font-family: var(--bd-font-mono);
       font-size: 12.5px;
     }
+
+    /* 还没选日期：占位文字和选择器的占位一样，正文字体、三级墨色 */
+    [data-part='text'][data-empty] {
+      font-family: var(--bd-font-sans);
+      color: var(--bd-ink-tertiary);
+    }
   }
 
   .bd-date > [data-part='panel'] {

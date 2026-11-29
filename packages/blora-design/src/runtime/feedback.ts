@@ -41,14 +41,17 @@ export interface ConfirmOptions {
   tone?: 'primary' | 'rose';
 }
 
+let confirmSeq = 0;
+
 export function confirm(opt: ConfirmOptions): Promise<boolean> {
   return new Promise((resolve) => {
     const d = document.createElement('dialog');
     d.className = 'bd-modal';
-    d.setAttribute('aria-labelledby', 'bd-confirm-title');
+    const titleId = `bd-confirm-title-${++confirmSeq}`;
+    d.setAttribute('aria-labelledby', titleId);
     const header = document.createElement('header');
     const h = Object.assign(document.createElement('h2'), {
-      id: 'bd-confirm-title',
+      id: titleId,
       textContent: opt.title,
     });
     header.append(h);

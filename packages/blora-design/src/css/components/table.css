@@ -81,6 +81,11 @@
       border-bottom-right-radius: 0;
     }
 
+    /* 主列（放 <strong> 的单元格）只占其余列剩下的宽度：名称太长时截断成省略号，表格不会撑出屏幕 */
+    td:has(> strong) {
+      max-width: 0;
+    }
+
     /* 单元格内容：主列是「名称 + 等宽 ID」两行；代码、规格用等宽；时间用 <time> */
     td > strong {
       display: block;

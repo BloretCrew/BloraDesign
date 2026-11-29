@@ -4,7 +4,8 @@
  * - bd-stepper：role="spinbutton" 的数值，加减按钮、方向键、数字滚动动画，同步到里面的隐藏 <input>
  * - bd-switch：点击切换 aria-checked
  * - bd-slider：拖动、点击、键盘，画出轨道 / 填充 / 拇指 / 读数 / 刻度
- * - bd-dropzone：拖入高亮，放下的文件交给里面的 <input type="file">
+ * - bd-dropzone：拖入高亮，放下的文件交给里面的 <input type="file">；上传区本身可以聚焦，Enter / 空格打开文件窗口
+ * - bd-field 所在的 <form> 自动加 novalidate：错误由 bd-field 的 data-part="error" 显示，不出现浏览器的校验气泡
  * 值变化时都会发出 bd-change（detail.value），data-bd-controlled 时只发事件、不改状态。
  */
 import { define } from './core';
@@ -212,6 +213,7 @@ function slider(el: HTMLElement): () => void {
   };
   const onUp = (): void => el.removeAttribute('data-dragging');
   const onKey = (e: KeyboardEvent): void => {
+    if (el.getAttribute('aria-disabled') === 'true') return;
     const big = (max - min) / 10;
     const map: Record<string, number> = {
       ArrowRight: step,
@@ -275,6 +277,15 @@ function dropzone(zone: HTMLElement): () => void {
   const onChange = (): void => {
     if (file?.files?.length) emit(zone, { files: [...file.files] });
   };
+  // 文件框是 hidden 的，拿不到焦点：让上传区本身可以用键盘打开文件窗口
+  if (file && !zone.hasAttribute('tabindex')) zone.tabIndex = 0;
+  if (file && !zone.hasAttribute('role')) zone.setAttribute('role', 'button');
+  const onKey = (e: KeyboardEvent): void => {
+    if (!file || e.target !== zone || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    file.click();
+  };
+  zone.addEventListener('keydown', onKey);
   zone.addEventListener('dragenter', onEnter);
   zone.addEventListener('dragover', onOver);
   zone.addEventListener('dragleave', onLeave);
@@ -286,7 +297,14 @@ function dropzone(zone: HTMLElement): () => void {
     zone.removeEventListener('dragleave', onLeave);
     zone.removeEventListener('drop', onDrop);
     file?.removeEventListener('change', onChange);
+    zone.removeEventListener('keydown', onKey);
   };
+}
+
+/* ---------------- 带字段的表单：校验错误由 bd-field 显示，不用浏览器的气泡 ---------------- */
+function fieldForm(field: HTMLElement): undefined {
+  field.closest('form')?.setAttribute('novalidate', '');
+  return undefined;
 }
 
 export function registerForm(): void {
@@ -295,4 +313,5 @@ export function registerForm(): void {
   define('.bd-switch', toggle);
   define('.bd-slider', slider);
   define('.bd-dropzone', dropzone);
+  define('.bd-field', fieldForm);
 }
