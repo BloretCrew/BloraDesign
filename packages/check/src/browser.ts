@@ -109,21 +109,23 @@ export function pageChecks(opt: PageCheckOptions): RawViolation[] {
 
   /* ---------------- 空白预算 ---------------- */
   if (want('whitespace')) {
-    for (const t of document.querySelectorAll('.bd-tile')) {
-      if (!visible(t)) continue;
-      // 弹性内容（滚动视口、长文、图表、data-grow）按各自的例外处理
-      if (t.querySelector('.bd-scroll, .bd-prose, .bd-chart, [data-grow]')) continue;
-      // 顶部对齐、底边参差的行（看板）：长度由数据决定，不检查
-      if (t.closest('.bd-mosaic[data-align="start"]')) continue;
-      const tb = t.getBoundingClientRect();
-      const pb = parseFloat(getComputedStyle(t).paddingBottom);
-      const iv = [...t.querySelectorAll('*')]
+    // 画出来的面（有底色的托盘、卡片、拖放区、role="img" 的插图）整块算作内容：
+    // 面里的内边距不是空白。只看文字和叶子元素的话，两张浅底卡片之间会被量成「字到字」的距离
+    const solid = (e: Element): boolean => {
+      if (e.matches('.bd-dropzone, [role="img"]')) return true;
+      const bg = parseColor(getComputedStyle(e).backgroundColor);
+      return !!bg && bg[3] > 0.02;
+    };
+    // 从容器的内容顶边到内容底边，最大的一段什么都没画的竖向距离
+    const largestGap = (box: Element): number => {
+      const iv = [...box.querySelectorAll('*')]
         .filter(
           (e) =>
             visible(e) &&
             !e.closest('svg') &&
             !e.closest('.bd-corner') &&
-            (!e.children.length ||
+            (solid(e) ||
+              !e.children.length ||
               /^(svg|BUTTON|INPUT)$/i.test(e.tagName) ||
               [...e.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? '').trim())),
         )
@@ -132,16 +134,31 @@ export function pageChecks(opt: PageCheckOptions): RawViolation[] {
           return [r.top, r.bottom] as [number, number];
         })
         .sort((a, b) => a[0] - b[0]);
-      if (!iv.length) continue;
+      if (!iv.length) return 0;
       let cur = iv[0]?.[1] ?? 0;
       let gap = 0;
       for (const [a, b] of iv.slice(1)) {
         gap = Math.max(gap, a - cur);
         cur = Math.max(cur, b);
       }
-      gap = Math.max(gap, tb.bottom - pb - cur);
+      const bb = box.getBoundingClientRect();
+      return Math.max(gap, bb.bottom - parseFloat(getComputedStyle(box).paddingBottom) - cur);
+    };
+    // 格子，以及格子里的托盘（托盘被拉高后底部空着，也是空白）
+    for (const t of document.querySelectorAll('.bd-tile, .bd-tile .bd-tray')) {
+      if (!visible(t)) continue;
+      const tile = t.closest('.bd-tile') ?? t;
+      // 弹性内容（滚动视口、长文、图表、data-grow）按各自的例外处理
+      if (tile.querySelector('.bd-scroll, .bd-prose, .bd-chart, [data-grow]')) continue;
+      // 顶部对齐、底边参差的行（看板）：长度由数据决定，不检查
+      if (t.closest('.bd-mosaic[data-align="start"]')) continue;
+      const gap = largestGap(t);
       if (gap > 40.5)
-        report('whitespace', t, `格子里最大的一段竖向空白是 ${Math.round(gap)}px（上限 40）`);
+        report(
+          'whitespace',
+          t,
+          `${t.matches('.bd-tray') ? '托盘' : '格子'}里最大的一段竖向空白是 ${Math.round(gap)}px（上限 40）`,
+        );
     }
   }
 

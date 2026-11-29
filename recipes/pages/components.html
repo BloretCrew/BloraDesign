@@ -511,10 +511,10 @@
         </section>
 
         <!-- 03 输入框、连贯列表、滑块与上传 -->
-        <section class="bd-mosaic" data-cols="3" id="sec-3" data-bd-allow="whitespace">
+        <section class="bd-mosaic" data-cols="3" id="sec-3">
           <article class="bd-tile">
             <header class="bd-head">
-              <h2>清除框、密码框、邻接域名框与步进器</h2>
+              <h2>清除框、密码框、域名框与步进器</h2>
               <p>柔槽分层</p>
             </header>
             <div class="bd-input">
@@ -563,10 +563,13 @@
                 </svg>
               </button>
             </div>
-            <div class="bd-input-group">
-              <span data-part="addon">https://</span>
-              <input class="bd-input" value="app-demo" aria-label="子域名" />
-              <span data-part="addon">.example.com</span>
+            <div class="bd-field">
+              <div class="bd-input-group">
+                <span data-part="addon">https://</span>
+                <input class="bd-input" value="app-demo" aria-label="子域名" />
+                <span data-part="addon">.example.com</span>
+              </div>
+              <p data-part="hint">小写字母、数字和连字符</p>
             </div>
             <div data-part="foot">
               <p>轨道副本步进与开关</p>
@@ -670,6 +673,16 @@
               <button type="button" role="radio" aria-checked="false">轻量 2G</button>
               <button type="button" role="radio" aria-checked="true">均衡 4G</button>
               <button type="button" role="radio" aria-checked="false">星轨 8G</button>
+            </div>
+            <div class="bd-item">
+              <span data-part="icon"
+                ><svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" /></svg
+              ></span>
+              <div>
+                <span>预计 ¥0.42 / 小时</span><small>均衡 4G · 68% 算力上限 · 按秒计费</small>
+              </div>
             </div>
             <label class="bd-dropzone" data-part="foot" id="drop">
               <input type="file" hidden accept=".yml,.json" />
@@ -950,7 +963,7 @@
         </section>
 
         <!-- 05 可增删页签、步骤条、右键菜单与手风琴 -->
-        <section class="bd-mosaic" data-cols="2" id="sec-5" data-bd-allow="whitespace">
+        <section class="bd-mosaic" data-cols="2" id="sec-5">
           <article class="bd-tile">
             <header class="bd-head">
               <h2>动态可增删页签与星轨步骤导航</h2>
@@ -991,13 +1004,19 @@
               </button>
             </div>
             <div role="tabpanel" id="tab-1" data-pattern="well-panel">
-              当前共 4 个跨国星轨扇区在线，主干隧道采用圆弧冗余双栈路由，切换耗时低于 15 ms。
+              <p>当前共 4 个跨国星轨扇区在线，主干隧道采用圆弧冗余双栈路由，切换耗时低于 15 ms。</p>
+              <small>4 个扇区 · 2 条主干隧道 · 最近切换 11 月 18 日</small>
             </div>
             <div role="tabpanel" id="tab-2" data-pattern="well-panel">
-              所有边缘实例均启用 72 小时短期自动签发令牌，无需手动挂载静态私钥。
+              <p>
+                所有边缘实例均启用 72 小时短期自动签发令牌，无需手动挂载静态私钥，到期前 6
+                小时自动轮换。
+              </p>
+              <small>128 张有效证书 · 0 张即将到期</small>
             </div>
             <div role="tabpanel" id="tab-3" data-pattern="well-panel">
-              今日已完成 12 次无感配置同步，全部校验哈希一致。
+              <p>今日已完成 12 次无感配置同步，全部校验哈希一致；最近一次在 09:42，耗时 3.1 秒。</p>
+              <small>12 次同步 · 0 次回滚 · 下次同步 10:42</small>
             </div>
             <div class="bd-steps" data-part="foot">
               <button type="button">
@@ -1082,7 +1101,7 @@
         </section>
 
         <!-- 06 提示条、头像组、骨架屏与空状态 -->
-        <section class="bd-mosaic" data-cols="2" id="sec-6" data-bd-allow="whitespace">
+        <section class="bd-mosaic" data-cols="2" id="sec-6">
           <article class="bd-tile">
             <header class="bd-head">
               <h2>温和语义提示条与协作星轨头像组</h2>
@@ -1147,11 +1166,20 @@
               </div>
             </header>
             <div data-pattern="status-preview" aria-busy="false" id="preview">
-              <span
-                ><b>边缘路由网关服务 v2.8</b
-                ><small>最近一次心跳检测：1.2 秒前 · 吞吐稳定 840 Mbps</small></span
-              >
-              <span class="bd-pill" data-tone="sand">在线运行</span>
+              <div>
+                <span
+                  ><b>边缘路由网关服务 v2.8</b
+                  ><small>最近一次心跳检测：1.2 秒前 · 吞吐稳定 840 Mbps</small></span
+                >
+                <span class="bd-pill" data-tone="sand">在线运行</span>
+              </div>
+              <div>
+                <span
+                  ><b>身份认证中心 v3.1</b
+                  ><small>最近一次心跳检测：0.8 秒前 · 令牌签发 1.4 万次 / 时</small></span
+                >
+                <span class="bd-pill" data-tone="sand">在线运行</span>
+              </div>
             </div>
             <div class="bd-empty" data-variant="inline" data-part="foot">
               <span data-part="icon"
@@ -1386,7 +1414,7 @@
         panel.id = `tab-${n}`;
         panel.dataset.pattern = 'well-panel';
         panel.hidden = true;
-        panel.textContent = `${name} 已创建，等待挂载边缘节点。`;
+        panel.innerHTML = `<p>${name} 已创建，等待挂载边缘节点。挂载完成后会自动加入主干隧道的冗余路由，并开始同步配置。</p><small>0 个节点 · 等待挂载</small>`;
         $('#tabs').append(tab);
         [...document.querySelectorAll('#sec-5 [role="tabpanel"]')].at(-1).after(panel);
         tab.click();
@@ -1399,7 +1427,9 @@
         const busy = preview.getAttribute('aria-busy') !== 'true';
         preview.setAttribute('aria-busy', String(busy));
         preview.innerHTML = busy
-          ? '<span><span class="bd-skeleton"></span><span class="bd-skeleton"></span></span>'
+          ? '<div><span><span class="bd-skeleton"></span><span class="bd-skeleton"></span></span></div>'.repeat(
+              2,
+            )
           : real;
       });
 

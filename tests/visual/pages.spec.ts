@@ -51,7 +51,8 @@ export const PAGES: Scene[] = [
   ...scenes('demo-team', ['board', 'inbox', 'schedule', 'profile']),
   ...scenes('demo-docs', ['help', 'article', 'changelog', 'search']),
   // 组件全集页比 DESIGN.md 早：格子标题 14.5 / 600、指标格是居中 52px 环的另一种版式，按 DESIGN.md 实现；
-  // 它的手机版式（隐藏格子说明、标签上下排）是展示页自己的，只比桌面宽度（docs/roadmap.md）
+  // 它的手机版式（隐藏格子说明、标签上下排）是展示页自己的，只比桌面宽度（docs/roadmap.md）；
+  // 03 / 3C / 05 / 6B 四个格子为了空白预算补了内容（提示、费用行、面板摘要、第二个服务）
   { page: 'components', widths: [1380], budget: { 1380: 0.05 }, height: { 1380: 10 } },
 ];
 
@@ -62,6 +63,23 @@ const EXCEPTIONS: Record<string, Pick<Scene, 'budget' | 'height'>> = {
   'demo-billing#plans': {
     budget: { 1380: 0.02, 1024: 0.022 },
     height: { 1380: 13, 1024: 20, 375: 20 },
+  },
+  // 下面三处是为了空白预算（blora check · whitespace）改了构图，和参考页有意不同。
+  // 桌面上新内容填在原来的空白里，高度不变；窄屏格子不再同行，新内容让页面变高，后面的内容整体下移，差异像素随之变多
+  // 付款页：「已保存的支付方式」加了一行「扣款失败时换卡重试」开关；发票寄送的两条说明缩短，1024 上不再折行
+  'demo-billing#payment': {
+    budget: { 1024: 0.065, 375: 0.09 },
+    height: { 1024: 14, 375: 33 },
+  },
+  // 日程页：「今天」加了一行「下一段空闲」
+  'demo-team#schedule': {
+    budget: { 1024: 0.042 },
+    height: { 1024: 54, 375: 58 },
+  },
+  // 个人页：权限说明缩短，1024 上不再折行（格子变矮 52）
+  'demo-team#profile': {
+    budget: { 1024: 0.06 },
+    height: { 1024: 52 },
   },
 };
 

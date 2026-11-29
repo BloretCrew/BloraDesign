@@ -456,7 +456,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 
 ### 空白预算（可检查）
 
-- 任意格子内部，最大的一段竖向空白（不含内边距）**不超过 40px**。
+- 任意格子内部，最大的一段竖向空白（不含内边距）**不超过 40px**。空白指什么都没画的地方：有底色的面（托盘、卡片、提示条）、拖放区和插图（`role="img"`）整块算内容，面里的内边距不算空白；被拉高的托盘里空着的部分算空白。
 - 一行文字在宽格子里不能只占一半宽度：要么让右侧有元信息（两端对齐），要么把格子变窄。
 - 表单里的输入框单个宽度不超过约 360px；更宽时增加列数。搜索格里的主搜索框不受此限，可以占满格子宽度。
 - 检查口径：在默认状态、1380 / 1024 / 375 三个宽度下检查；「数据决定长度」的内容与长文阅读区按各自的例外处理。`blora check` 会自动检查（见 Do's and Don'ts · 检查）。
@@ -944,21 +944,22 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 
 下面三段是空白、压缩、光晕裁切检查的核心逻辑，也可以直接在浏览器控制台运行。
 
-**空白检查**：列出最大竖向空白超过 40px 的格子（装饰用的 svg 不计入）：
+**空白检查**：列出最大竖向空白超过 40px 的格子和托盘（装饰用的 svg 不计入；有底色的面整块算内容）：
 
 ```js
-[...document.querySelectorAll('.bd-tile')]
-  .filter((t) => t.offsetParent)
-  .map((t) => {
-    const tb = t.getBoundingClientRect(),
-      pb = parseFloat(getComputedStyle(t).paddingBottom);
-    const iv = [...t.querySelectorAll('*')]
-      // 叶子元素 + 自己带文字的元素（段落里有 <span> 时，段落本身的文字也要算）
+(() => {
+  const solid = (e) =>
+    e.matches('.bd-dropzone, [role="img"]') ||
+    !/^rgba\(\d+, \d+, \d+, 0\)$|^transparent$/.test(getComputedStyle(e).backgroundColor);
+  const largestGap = (box) => {
+    const iv = [...box.querySelectorAll('*')]
+      // 有底色的面 + 叶子元素 + 自己带文字的元素（段落里有 <span> 时，段落本身的文字也要算）
       .filter(
         (e) =>
           e.offsetParent &&
           !e.closest('svg') &&
-          (!e.children.length ||
+          (solid(e) ||
+            !e.children.length ||
             /svg|BUTTON|INPUT/i.test(e.tagName) ||
             [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())),
       )
@@ -967,19 +968,24 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
         return [r.top, r.bottom];
       })
       .sort((a, b) => a[0] - b[0]);
-    if (!iv.length) return null;
+    if (!iv.length) return 0;
     let cur = iv[0][1],
       gap = 0;
     for (const [a, b] of iv.slice(1)) {
       gap = Math.max(gap, a - cur);
       cur = Math.max(cur, b);
     }
-    gap = Math.max(gap, tb.bottom - pb - cur);
-    return gap > 40
-      ? [t.querySelector('.bd-head :is(h2, h3, h4)')?.textContent ?? t.className, Math.round(gap)]
-      : null;
-  })
-  .filter(Boolean);
+    const bb = box.getBoundingClientRect();
+    return Math.max(gap, bb.bottom - parseFloat(getComputedStyle(box).paddingBottom) - cur);
+  };
+  return [...document.querySelectorAll('.bd-tile, .bd-tile .bd-tray')]
+    .filter((t) => t.offsetParent)
+    .map((t) => [
+      t.closest('.bd-tile').querySelector('.bd-head :is(h2, h3, h4)')?.textContent,
+      Math.round(largestGap(t)),
+    ])
+    .filter(([, gap]) => gap > 40);
+})();
 ```
 
 **压缩检查**：列出被 flex 容器压扁的元素（实际高度小于内容高度、又不是有意的滚动视口）。行数截断（line-clamp）的标题会出现在结果里，属于正常：

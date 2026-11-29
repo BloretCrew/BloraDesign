@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../../../blora-design/dist/blora.css" />
+    <script type="module" src="../../../blora-design/dist/blora.js"></script>
+    <title>空白：面的内边距不算空白</title>
+  </head>
+  <body>
+    <main class="bd-page">
+      <section class="bd-mosaic" data-cols="1">
+        <article class="bd-tile">
+          <header class="bd-head"><h2>两块浅底面</h2></header>
+          <ul class="bd-tray" style="padding: 28px">
+            <li class="bd-item">
+              <div><strong>上面的托盘</strong><small>内边距 28</small></div>
+            </li>
+          </ul>
+          <ul class="bd-tray" style="padding: 28px">
+            <li class="bd-item">
+              <div><strong>下面的托盘</strong><small>字到字超过 40，面到面没有</small></div>
+            </li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

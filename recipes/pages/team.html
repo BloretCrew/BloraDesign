@@ -666,7 +666,7 @@
               <div data-part="week" id="agendaWeek"></div>
               <ul class="bd-tray" data-cols="4" data-part="legend" id="calLegend"></ul>
             </article>
-            <article class="bd-tile" data-pattern="agenda" data-bd-allow="whitespace">
+            <article class="bd-tile" data-pattern="agenda">
               <span class="bd-corner"></span>
               <header class="bd-head">
                 <h2>今天</h2>
@@ -681,6 +681,14 @@
                 data-bd-controlled
                 id="todayAgenda"
               ></div>
+              <div class="bd-item" id="todayFree">
+                <span data-part="icon"
+                  ><svg data-icon width="15" height="15" aria-hidden="true">
+                    <use href="#i-moon" /></svg
+                ></span>
+                <div><span></span><small></small></div>
+                <button type="button" class="bd-button" data-size="sm">约专注</button>
+              </div>
               <dl class="bd-stats" data-part="foot" id="todayFoot"></dl>
             </article>
           </section>
@@ -775,7 +783,7 @@
                 </li>
               </ul>
             </article>
-            <article class="bd-tile" data-bd-allow="whitespace">
+            <article class="bd-tile">
               <header class="bd-head">
                 <h2>负责的工单</h2>
                 <p>本迭代 5 张，其中 1 张逾期</p>
@@ -842,7 +850,7 @@
             data-cols="2"
             style="--bd-columns: minmax(0, 1.75fr) minmax(0, 1fr)"
           >
-            <article class="bd-tile" data-bd-allow="whitespace">
+            <article class="bd-tile">
               <header class="bd-head">
                 <h2>最近动态</h2>
                 <p>过去 7 天共 23 条，每类显示最近 6 条</p>
@@ -1684,6 +1692,27 @@
         }).join('');
         const b = busy(today.map(([ev]) => ev));
         $('#todayCount').textContent = `${today.length} 项 · 重叠 ${b.overlaps}`;
+        /* 下一段空闲：现在之后第一段不少于 30 分钟、没有日程的时间 */
+        const taken = today.map(([ev]) => [ev.s, ev.e]).sort((x, y) => x[0] - y[0]);
+        let from = NOW;
+        let free = null;
+        for (const [s, e] of [...taken, [HS + 10, HS + 10]]) {
+          const start = Math.ceil(from * 2) / 2;
+          if (s - start >= 0.5) {
+            free = [start, s];
+            break;
+          }
+          from = Math.max(from, e);
+        }
+        const freeRow = $('#todayFree');
+        freeRow.hidden = !free;
+        if (free) {
+          freeRow.querySelector('span:not([data-part])').textContent =
+            `下一段空闲 ${fmt(free[0])}–${fmt(free[1])}`;
+          freeRow.querySelector('small').textContent =
+            `共 ${fmtH(free[1] - free[0])}，可以约一段专注时间`;
+          freeRow.querySelector('button').dataset.toast = `已预约 ${fmt(free[0])} 开始的专注时间`;
+        }
         $('#todayFoot').innerHTML =
           `<div><dt>已排</dt><dd>${fmtH(b.total)}</dd></div><div><dt>空闲</dt><dd>${fmtH(10 - b.total)}</dd></div><div><dt>重叠</dt><dd>${b.overlaps} 处</dd></div>`;
       }
@@ -1873,10 +1902,10 @@
       );
 
       const PERMS = [
-        ['users', '管理成员', '邀请、移除成员，修改他们的角色', true],
-        ['server', '创建与删除实例', '包括修改规格、区域和自动扩缩容策略', true],
+        ['users', '管理成员', '邀请、移除成员，修改角色', true],
+        ['server', '创建与删除实例', '修改规格、区域和扩缩容策略', true],
         ['rocket', '直接发布到生产环境', '关闭后，推送到 main 需另一位成员批准', true],
-        ['file-text', '查看账单', '查看并下载发票，不能修改付款方式', false],
+        ['file-text', '查看账单', '查看、下载发票，不能改付款', false],
         ['lock', '管理访问密钥', '创建、轮换和吊销 API 访问密钥', false],
         ['shield-check', '转移工作区所有权', '仅所有者可以修改此项', false, true],
       ];

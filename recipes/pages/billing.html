@@ -1178,12 +1178,24 @@
             data-pattern="payment-row"
             style="--bd-columns: minmax(0, 1fr) minmax(0, 1.35fr)"
           >
-            <article class="bd-tile" data-bd-allow="whitespace">
+            <article class="bd-tile">
               <header class="bd-head">
                 <h2>已保存的支付方式</h2>
                 <p id="cardCount">3 张卡片 · 1 个账户余额</p>
               </header>
               <ul class="bd-tray" id="cardList" data-pattern="card-list"></ul>
+              <div class="bd-item">
+                <div>
+                  <span>扣款失败时换卡重试</span><small>默认卡失败后按上面的顺序依次尝试</small>
+                </div>
+                <button
+                  type="button"
+                  class="bd-switch"
+                  role="switch"
+                  aria-checked="true"
+                  aria-label="扣款失败时换卡重试"
+                ></button>
+              </div>
               <div class="bd-item" data-part="foot" data-pattern="balance">
                 <span data-part="icon"
                   ><svg data-icon width="15" height="15" aria-hidden="true">
@@ -1198,12 +1210,7 @@
               </div>
             </article>
 
-            <article
-              class="bd-tile"
-              data-bd-allow="whitespace"
-              id="addCardTile"
-              data-pattern="add-card"
-            >
+            <article class="bd-tile" id="addCardTile" data-pattern="add-card">
               <header class="bd-head">
                 <h2>添加新卡</h2>
                 <p>支持 Visa、万事达与银联，卡号加密存储</p>
@@ -1316,7 +1323,7 @@
             data-cols="2"
             style="--bd-columns: minmax(0, 1.75fr) minmax(0, 1fr)"
           >
-            <article class="bd-tile" data-bd-allow="whitespace" id="addrTile">
+            <article class="bd-tile" id="addrTile">
               <header class="bd-head">
                 <h2>账单地址与开票信息</h2>
                 <p>显示在每一张发票上</p>
@@ -1412,8 +1419,7 @@
               <ul class="bd-tray" id="deliver" data-pattern="invoice-delivery">
                 <li class="bd-item">
                   <div>
-                    <span>电子发票自动发送</span
-                    ><small>发送到账单邮箱，附 PDF 与 OFD 两种格式</small>
+                    <span>电子发票自动发送</span><small>发送到账单邮箱，附 PDF 与 OFD</small>
                   </div>
                   <button
                     type="button"
@@ -1434,9 +1440,7 @@
                   ></button>
                 </li>
                 <li class="bd-item">
-                  <div>
-                    <span>纸质发票</span><small>每季度合并邮寄一次，比电子发票晚 3 个工作日</small>
-                  </div>
+                  <div><span>纸质发票</span><small>每季度合并邮寄，晚 3 个工作日</small></div>
                   <button
                     type="button"
                     class="bd-switch"

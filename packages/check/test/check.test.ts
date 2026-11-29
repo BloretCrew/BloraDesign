@@ -35,6 +35,10 @@ describe('blora check：写错的页面被对应的规则拦下', () => {
 
   const cases: [string, string[], Partial<CheckOptions>?][] = [
     ['whitespace', ['whitespace']],
+    // 托盘被拉高后底部空着，也算空白
+    ['whitespace-tray', ['whitespace']],
+    // 有底色的面整块算内容：两块托盘的内边距加起来超过 40，但面和面之间没有空白
+    ['whitespace-surface', []],
     ['squeezed', ['squeezed']],
     ['halo-clip', ['halo-clip']],
     ['native-ui', ['html/native-element', 'html/native-input', 'native-ui']],
@@ -60,9 +64,12 @@ describe('blora check：写错的页面被对应的规则拦下', () => {
     ],
   ];
   for (const [name, expected, opt] of cases) {
-    it(`${name}：只被 ${expected.join('、')} 拦下`, async () => {
-      expect(await rulesOf(name, opt)).toEqual(expected.sort());
-    });
+    it(
+      expected.length ? `${name}：只被 ${expected.join('、')} 拦下` : `${name}：没有问题`,
+      async () => {
+        expect(await rulesOf(name, opt)).toEqual(expected.sort());
+      },
+    );
   }
 });
 
