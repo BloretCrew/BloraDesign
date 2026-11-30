@@ -182,37 +182,97 @@ test('段落末尾 5 个字连在一起，不留孤字', async ({ page }) => {
   expect(tail).toContain('警\u2060待\u2060处\u2060理\u2060。');
 });
 
-// 多页面网站（文档站，由 pnpm build:site 生成）：导航项是链接，换页时选中底从上一页的位置滑到新位置
-test('多页面网站：换页时侧栏选中底跨页面连续滑动', async ({ page }) => {
-  await page.setViewportSize({ width: 1380, height: 900 });
-  await page.addInitScript(() => {
-    addEventListener('pagereveal', (e) => {
-      const vt = (e as Event & { viewTransition?: ViewTransition }).viewTransition;
-      void vt?.ready.then(() => {
-        const a = document
-          .getAnimations()
-          .find(
-            (x) =>
-              (x.effect as KeyframeEffect | null)?.pseudoElement ===
-              '::view-transition-group(bd-rail-glide)',
-          );
-        const kf = (a?.effect as KeyframeEffect | undefined)?.getKeyframes() ?? [];
-        sessionStorage.setItem(
-          'bd-glide-vt',
-          JSON.stringify([kf[0]?.transform ?? null, kf.at(-1)?.transform ?? null]),
-        );
-      });
-    });
+/** 遮罩（选中样式的副本）当前的裁切区域顶边，相对侧栏 */
+async function maskTop(page: Page): Promise<number> {
+  return page.evaluate(() => {
+    const m = document.querySelector<HTMLElement>('.bd-rail > [data-part="glide-mask"]');
+    const clip = m ? getComputedStyle(m).clipPath : '';
+    return Number(/inset\(([\d.]+)px/.exec(clip)?.[1] ?? NaN);
   });
+}
+
+test('选中滑块的遮罩：副本不在页面 DOM 里，静止时与当前项完全重合', async ({ page }) => {
+  await open(page, 1380, 900);
+  const info = await page.evaluate(() => {
+    const rail = document.querySelector('.bd-rail')!;
+    const mask = rail.querySelector<HTMLElement>(':scope > [data-part="glide-mask"]')!;
+    const a = rail.querySelector('[aria-current="page"]')!.getBoundingClientRect();
+    const r = rail.getBoundingClientRect();
+    return {
+      current: document.querySelectorAll('.bd-rail [aria-current="page"]').length,
+      rails: document.querySelectorAll('.bd-rail').length,
+      shadowHidden: mask.shadowRoot === null,
+      clipTop: Number(/inset\(([\d.]+)px/.exec(getComputedStyle(mask).clipPath)?.[1] ?? NaN),
+      expectTop: a.top - r.top,
+    };
+  });
+  expect(info.current).toBe(1);
+  expect(info.rails).toBe(1);
+  expect(info.shadowHidden).toBe(true);
+  expect(Math.abs(info.clipTop - info.expectTop)).toBeLessThan(0.1);
+});
+
+test('拖动选中滑块：滑块跟着指针走，松手停在最近的一项并选中它', async ({ page }) => {
+  await open(page, 1380, 900);
+  const items = page.locator('.bd-rail button:not([data-part])');
+  const from = items.filter({ has: page.locator('[aria-current]') }).first();
+  const cur = page.locator('.bd-rail [aria-current="page"]');
+  const box = (await cur.boundingBox())!;
+  const next = (await items.nth(2).boundingBox())!;
+  await page.mouse.move(box.x + 40, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 40, box.y + box.height / 2 + 20, { steps: 4 });
+  const during = await maskTop(page);
+  await page.mouse.move(box.x + 40, next.y + next.height / 2 + 3, { steps: 6 });
+  await page.mouse.up();
+  await page.waitForTimeout(500);
+  void from;
+  expect(during).toBeGreaterThan(0);
+  expect(await items.nth(2).getAttribute('aria-current')).toBe('page');
+});
+
+// 多页面网站：导航项是链接，换页后选中底从上一页的位置滑到新的当前项（运行时交接位置）
+test('多页面网站：换页后侧栏选中底从上一页的位置滑过来', async ({ page }) => {
+  await page.setViewportSize({ width: 1380, height: 900 });
+  // 记下新页面前几帧遮罩的位置
+  await page.addInitScript(() => {
+    const tops: number[] = [];
+    (window as unknown as { tops: number[] }).tops = tops;
+    const sample = (): void => {
+      const m = document.querySelector<HTMLElement>('.bd-rail > [data-part="glide-mask"]');
+      const top = m ? Number(/inset\(([\d.]+)px/.exec(getComputedStyle(m).clipPath)?.[1]) : NaN;
+      if (!Number.isNaN(top)) tops.push(top);
+      if (tops.length < 30) requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  });
+  await page.goto('/tests/fixtures/rail-a.html');
+  await page.waitForTimeout(300);
+  const before = await maskTop(page);
+  await page.click('.bd-rail a[href="rail-b.html"]');
+  await page.waitForURL('**/rail-b.html');
+  await page.waitForTimeout(700);
+  const after = await maskTop(page);
+  const tops = await page.evaluate(() => (window as unknown as { tops: number[] }).tops);
+  expect(after).toBeGreaterThan(before + 60);
+  // 新页面第一帧停在上一页的位置，之后逐帧滑到新位置
+  expect(Math.abs((tops[0] ?? NaN) - before)).toBeLessThan(1);
+  expect(tops.some((t) => t > before + 5 && t < after - 5)).toBe(true);
+});
+
+// 文档站（pnpm build:site 生成）：站内换页不刷新，侧栏留在原地，选中底直接滑过去
+test('文档站：站内换页不刷新页面，侧栏当前项跟着变', async ({ page }) => {
+  await page.setViewportSize({ width: 1380, height: 900 });
   await page.goto('/site/dist/index.html');
   await page.waitForTimeout(300);
+  await page.evaluate(() => ((window as unknown as { marker: number }).marker = 1));
   await page.click('.bd-rail a[href$="components/index.html"]');
   await page.waitForURL('**/components/index.html');
-  await page.waitForTimeout(600);
-  const [from, to] = JSON.parse(
-    (await page.evaluate(() => sessionStorage.getItem('bd-glide-vt'))) ?? '[null, null]',
-  ) as [string | null, string | null];
-  expect(from).toBeTruthy();
-  expect(to).toBeTruthy();
-  expect(from).not.toBe(to);
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => (window as unknown as { marker?: number }).marker)).toBe(1);
+  expect(await page.title()).toContain('组件');
+  expect((await page.locator('.bd-rail [aria-current="page"]').textContent())?.trim()).toBe('组件');
+  await page.goBack();
+  await page.waitForURL('**/index.html');
+  expect(await page.evaluate(() => (window as unknown as { marker?: number }).marker)).toBe(1);
 });

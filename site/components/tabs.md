@@ -219,6 +219,7 @@ summary: 在同一位置切换几块面板。托盘形，整组一块凹槽底�
 ## 运行时
 
 - 点击页签把它选中，`aria-controls` 指向的面板显示，其余面板加上 `hidden`。整组只有选中的页签能用 Tab 进入，←→ / ↑↓ 移动并立即选中，Home / End 跳到第一个 / 最后一个。
+- 选中底是遮罩式的：滑块里面是选中样式、外面是普通样式，滑到两项之间时一项被切成两半。用鼠标按住当前项可以把选中底拖到别的项上，松手即选中（和点击一样会发出 `bd-change`）。
 - 选中变化前，页签组上发出可取消的 `bd-change`，`detail` 是 `{ value, item }`（`value` 依次取 `data-value`、`value` 属性、文字内容）；`preventDefault()` 就不切换。
 - 点叉号发出可取消的 `bd-close`，`detail` 是 `{ item }`（要关闭的页签）；它不会同时触发切换。`preventDefault()` 就不关闭（比如先弹确认）。
 - 组上写 `data-bd-controlled` 时，切换和关闭都只发事件，由业务自己改 `aria-selected`、移除页签。

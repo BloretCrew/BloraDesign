@@ -125,6 +125,7 @@ summary: 一组里选一个：时间范围、筛选、视图切换、规格档�
 ## 运行时
 
 - 点击一段把它选中；整组只有选中项能用 Tab 进入，←→ / ↑↓ 在组内移动并选中，Home / End 跳到第一段 / 最后一段。
+- 选中底是遮罩式的：滑块里面是选中样式、外面是普通样式，滑到两项之间时一项被切成两半。用鼠标按住当前项可以把选中底拖到别的项上，松手即选中（和点击一样会发出 `bd-change`）。
 - 选中项变化前，组上发出可取消的 `bd-change`，`detail` 是 `{ value, item }`：`value` 依次取 `data-value`、`value` 属性、文字内容，`item` 是被点的那一段。调用 `preventDefault()` 就不切换。
 - 组上写 `data-bd-controlled` 时运行时只发事件、不改 `aria-checked`，由业务自己写回状态。
 - 没写 `aria-checked` 的段会被补上 `aria-checked="false"`，屏幕阅读器读得出「未选中」。

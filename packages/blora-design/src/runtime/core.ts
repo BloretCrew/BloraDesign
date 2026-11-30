@@ -22,6 +22,8 @@ const noop: Cleanup = () => {};
 
 function attach(el: Element, behavior: Behavior): void {
   if (!(el instanceof HTMLElement)) return;
+  // 选中滑块的遮罩副本只是一层外观，不挂行为
+  if (el.closest('[data-bd-mask]')) return;
   let map = attached.get(el);
   if (!map) {
     map = new Map();

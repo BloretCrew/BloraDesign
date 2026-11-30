@@ -29,6 +29,8 @@ export function pageChecks(opt: PageCheckOptions): RawViolation[] {
 
   /* ---------------- 工具 ---------------- */
   const visible = (el: Element): boolean => {
+    // 选中滑块的遮罩副本只是外观（真正的元素在它下面），不检查
+    if (el.closest('[data-bd-mask]')) return false;
     const r = el.getBoundingClientRect();
     if (r.width < 0.5 || r.height < 0.5) return false;
     return el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
@@ -80,7 +82,9 @@ export function pageChecks(opt: PageCheckOptions): RawViolation[] {
   // svg 里只看真正画出来的图形（容器 <svg> 的默认黑色填充不算）
   const SHAPE = /^(path|circle|rect|ellipse|line|polyline|polygon|text|use)$/;
   const all = [...document.body.querySelectorAll('*')].filter(
-    (e) => !(e instanceof SVGElement) || e.tagName === 'svg' || SHAPE.test(e.tagName),
+    (e) =>
+      !e.closest('[data-bd-mask]') &&
+      (!(e instanceof SVGElement) || e.tagName === 'svg' || SHAPE.test(e.tagName)),
   );
 
   type RGBA = [number, number, number, number];

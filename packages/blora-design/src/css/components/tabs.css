@@ -36,7 +36,8 @@
       color: var(--bd-ink);
     }
 
-    > [aria-selected='true'] {
+    /* 选中样式只在遮罩副本里（和运行时接管之前）出现：真正的各项始终是普通样式，滑块里看到的是副本（motion.css） */
+    &:where(:not(:has(> [data-part='glide-mask'])), [data-bd-mask]) > [aria-selected='true'] {
       font-weight: 600;
       color: var(--bd-blush-ink);
     }
@@ -78,7 +79,7 @@
       font-weight: 560;
     }
 
-    > [aria-selected='true'] {
+    &:where(:not(:has(> [data-part='glide-mask'])), [data-bd-mask]) > [aria-selected='true'] {
       font-weight: 600;
     }
   }

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>多页面侧栏 b</title>
+    <link rel="stylesheet" href="../../packages/blora-design/dist/blora.css" />
+    <script
+      type="module"
+      src="../../packages/blora-design/dist/blora.js"
+      blocking="render"
+    ></script>
+  </head>
+  <body>
+    <!-- 导航项是链接的多页面网站：换页后选中底从上一页的位置滑到新的当前项 -->
+    <div class="bd-app">
+      <nav class="bd-rail" aria-label="主导航">
+        <a data-part="brand" href="rail-a.html"><span>Blora Cloud</span></a>
+        <a href="rail-a.html"><span>总览</span></a>
+        <a href="rail-x.html"><span>实例</span></a>
+        <a href="rail-y.html"><span>账单</span></a>
+        <a href="rail-b.html" aria-current="page"><span>设置</span></a>
+      </nav>
+      <main class="bd-page">
+        <header class="bd-tile" data-variant="page">
+          <h1>页面 b</h1>
+          <p>测试</p>
+        </header>
+      </main>
+    </div>
+  </body>
+</html>

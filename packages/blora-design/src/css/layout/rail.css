@@ -120,7 +120,9 @@
     color: var(--bd-ink);
   }
 
-  .bd-rail [aria-current]:not([aria-current='false']) {
+  /* 选中样式只在遮罩副本里（和运行时接管之前）出现：真正的各项始终是普通样式，滑块里看到的是副本（motion.css） */
+  .bd-rail:where(:not(:has(> [data-part='glide-mask'])), [data-bd-mask])
+    [aria-current]:not([aria-current='false']) {
     font-weight: 600;
     color: var(--bd-blush-ink);
   }
@@ -144,7 +146,9 @@
     transition: opacity var(--bd-duration-fade) ease 0.08s;
   }
 
-  .bd-rail [aria-current]:not([aria-current='false']) [data-part='count'] {
+  .bd-rail:where(:not(:has(> [data-part='glide-mask'])), [data-bd-mask])
+    [aria-current]:not([aria-current='false'])
+    [data-part='count'] {
     background: var(--bd-tile);
     color: var(--bd-blush-ink);
   }
@@ -273,7 +277,8 @@
         overflow: visible;
       }
 
-      [aria-current]:not([aria-current='false']) {
+      &:where(:not(:has(> [data-part='glide-mask'])), [data-bd-mask])
+        [aria-current]:not([aria-current='false']) {
         font-weight: 560;
       }
     }

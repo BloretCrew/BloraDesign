@@ -47,7 +47,13 @@ function toggle(item: HTMLElement, open?: boolean): void {
 
 export function registerTree(): void {
   define('.bd-tree', (tree) => {
-    const offGlide = glide(tree, { items: NODE, active: `[aria-selected="true"] > ${NODE}` });
+    const offGlide = glide(tree, {
+      items: NODE,
+      active: `[aria-selected="true"] > ${NODE}`,
+      // 目录树的选中样式写在父级 treeitem 上，副本做不到逐项选中；文件夹点击是展开，不适合拖拽
+      mask: false,
+      drag: false,
+    });
 
     const select = (item: HTMLElement): void => {
       if (item.getAttribute('aria-selected') === 'true') return;

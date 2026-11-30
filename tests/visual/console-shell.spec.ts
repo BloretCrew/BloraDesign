@@ -26,10 +26,12 @@ async function measure(page: Page, url: string, kind: 'reference' | 'framework')
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(600);
   await page.addScriptTag({ content: METRICS });
-  return page.evaluate(
-    (k) => (window as unknown as { shellMetrics: (k: string) => M }).shellMetrics(k),
-    kind,
-  );
+  // 选中样式画在滑块的遮罩副本里（真正的当前项是普通样式）；量样式之前拿掉遮罩，当前项回到自己的选中样式，和参考页逐项比较
+  return page.evaluate((k) => {
+    document.documentElement.setAttribute('data-bd-instant', '');
+    document.querySelectorAll('[data-part="glide-mask"]').forEach((m) => m.remove());
+    return (window as unknown as { shellMetrics: (k: string) => M }).shellMetrics(k);
+  }, kind);
 }
 
 const at = (b: Box | null) => b && { x: b.x, w: b.w };

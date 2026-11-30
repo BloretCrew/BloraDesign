@@ -43,7 +43,10 @@ async function measureOn(page: Page, url: string, items: Item[]) {
   if (path.startsWith('/reference/')) await page.addStyleTag({ content: FONTS });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
+  // 选中样式画在滑块的遮罩副本里（真正的当前项是普通样式）；量样式之前拿掉遮罩，当前项回到自己的选中样式，和参考页逐项比较
   return page.evaluate((list) => {
+    document.documentElement.setAttribute('data-bd-instant', '');
+    document.querySelectorAll('[data-part="glide-mask"]').forEach((m) => m.remove());
     const out: Record<string, Record<string, string | number> | null> = {};
     for (const it of list) {
       const pseudo = it.selector.endsWith('::before') ? '::before' : undefined;

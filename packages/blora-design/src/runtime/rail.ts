@@ -29,7 +29,7 @@ function writeStore(value: string): void {
 /** 注册侧栏行为（入口 index.ts 调用） */
 export function registerRail(): void {
   define('.bd-rail', (rail) => {
-    const offGlide = glide(rail, { items: ITEM, active: CURRENT });
+    const offGlide = glide(rail, { items: ITEM, active: CURRENT, handoff: 'bd-rail-glide' });
     const toggle = rail.querySelector<HTMLElement>('[data-part="collapse"]');
     const scope = rail.closest('.bd-app') ?? rail;
 
@@ -58,7 +58,9 @@ export function registerRail(): void {
       );
       // 链接由页面或路由负责设置 aria-current；按钮型导航项、且业务没有接管状态时，由运行时切换
       if (!changed || item.tagName !== 'BUTTON' || rail.hasAttribute('data-bd-controlled')) return;
-      rail.querySelectorAll(CURRENT).forEach((el) => el.removeAttribute('aria-current'));
+      rail
+        .querySelectorAll(CURRENT)
+        .forEach((el) => !el.closest('[data-bd-mask]') && el.removeAttribute('aria-current'));
       item.setAttribute('aria-current', 'page');
     };
     rail.addEventListener('click', onClick);

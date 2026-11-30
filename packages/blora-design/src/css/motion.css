@@ -21,6 +21,63 @@
     will-change: transform;
   }
 
+  /* 遮罩：组里的 <span data-part="glide-mask">，按滑块的形状裁切（位置由运行时写在 clip-path 上）。
+     它的 shadow root 里是整组的一份副本（data-bd-mask），每一项都是选中样式：
+     滑块里面是选中样式、外面是普通样式；滑到两项之间时一项被切成两半。
+     底色 = 组露出来的底色 + 滑块颜色，盖住下面普通样式的文字 */
+  [data-part='glide-mask'] {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2 !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+    background-color: var(--bd-mask-backdrop, transparent);
+    box-shadow: inset 0 0 0 100vmax var(--bd-glide-bg, var(--bd-blush-soft));
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+    transition:
+      clip-path var(--bd-duration) var(--bd-ease-out),
+      opacity var(--bd-duration-fade) ease;
+  }
+
+  [data-part='glide-mask'][data-loading] {
+    visibility: hidden;
+  }
+
+  /* shadow root 里的副本：铺满遮罩，自己不画底色和外框 */
+  [data-bd-mask] {
+    position: absolute !important;
+    inset: 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    translate: none !important;
+    transition: none !important;
+    view-transition-name: none !important;
+  }
+
+  [data-bd-mask] [data-glide-on] {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* 拖动滑块时不选中文字 */
+  [data-glide-dragging],
+  [data-glide-dragging] * {
+    cursor: grabbing;
+    user-select: none;
+  }
+
   /* 有滑块时，选中项自己的底色让给滑块 */
   :where(:has(> [data-part='glide'])) > [data-glide-on] {
     background: transparent;
@@ -56,25 +113,24 @@
 }
 
 /*
- * 多页面网站：侧栏导航项是链接时，换页后选中底也从原来的位置连续滑到新位置（跨文档视图过渡）。
- * 侧栏本身不参与淡入淡出，页面其余部分交叉淡入；减少动效时直接换页。
+ * 多页面网站：侧栏导航项是链接时，新页面从上一页滑块的位置滑到新的选中项（运行时交接位置）。
+ * 浏览器支持跨文档视图过渡时，页面其余部分交叉淡入，侧栏直接显示新页面（不做淡入淡出，滑动由运行时负责）。
  */
 @view-transition {
   navigation: auto;
 }
 
 @layer bd.motion {
-  .bd-rail {
+  .bd-rail:not([data-bd-mask]) {
     view-transition-name: bd-rail;
   }
 
-  .bd-rail > [data-part='glide'] {
-    view-transition-name: bd-rail-glide;
+  ::view-transition-old(bd-rail) {
+    display: none;
   }
 
-  ::view-transition-group(bd-rail-glide) {
-    animation-duration: var(--bd-duration);
-    animation-timing-function: var(--bd-ease-out);
+  ::view-transition-new(bd-rail) {
+    animation: none;
   }
 
   ::view-transition-group(root) {
@@ -82,11 +138,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bd-rail,
-    .bd-rail > [data-part='glide'] {
-      view-transition-name: none;
-    }
-
     ::view-transition-group(*),
     ::view-transition-old(*),
     ::view-transition-new(*) {

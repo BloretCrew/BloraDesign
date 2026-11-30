@@ -32,7 +32,10 @@ export const CURRENT = ':is([aria-current]:not([aria-current="false"]))';
 export function choice(host: HTMLElement, opt: ChoiceOptions): Cleanup {
   const items = (): HTMLElement[] =>
     [...host.querySelectorAll<HTMLElement>(opt.items)].filter(
-      (el) => !el.hasAttribute('disabled') && el.getAttribute('aria-disabled') !== 'true',
+      (el) =>
+        !el.hasAttribute('disabled') &&
+        el.getAttribute('aria-disabled') !== 'true' &&
+        !el.closest('[data-bd-mask]'),
     );
   const ACTIVE = opt.current ? CURRENT : SELECTED;
   const current = (): HTMLElement | undefined => items().find((el) => el.matches(ACTIVE));
