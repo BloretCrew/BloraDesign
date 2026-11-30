@@ -423,7 +423,8 @@ function rail(depth, active) {
 </nav>`;
 }
 
-const LOGO = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.8" stroke-dasharray="34.98 9" stroke-linecap="round" transform="rotate(-4 10 10)" /></svg>`;
+// 和示例页面同一个 Logo：虚线圆环 + 中心圆点 + 缺口处的小圆点
+const LOGO = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.8" stroke-dasharray="34.98 9" stroke-linecap="round" transform="rotate(-4 10 10)" /><circle cx="10" cy="10" r="2.6" fill="currentColor" /><circle cx="15.5" cy="5.2" r="1.8" fill="currentColor" /></svg>`;
 
 function shell({ title, depth, active, crumbs, body, description }) {
   const up = '../'.repeat(depth);
