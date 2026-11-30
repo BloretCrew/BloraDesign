@@ -24,8 +24,14 @@ import '@bloret-crew/blora-design/patterns.css';
 
 ```html
 <link rel="stylesheet" href="/node_modules/@bloret-crew/blora-design/dist/blora.css" />
-<script type="module" src="/node_modules/@bloret-crew/blora-design/dist/blora.js"></script>
+<script
+  type="module"
+  src="/node_modules/@bloret-crew/blora-design/dist/blora.js"
+  blocking="render"
+></script>
 ```
+
+`blocking="render"` 让运行时在页面第一帧之前就位：多页面网站换页时，侧栏的选中底能从上一页的位置滑过来（见 [bd-rail](components/rail.md)）。
 
 `blora.js` 是 ES 模块，浏览器不允许从 `file://` 加载：直接双击打开 HTML 时样式在、行为全都没有。开发时用任意一个本地静态服务打开页面（`npx vite`、`npx serve`、`python3 -m http.server`）。
 
@@ -41,7 +47,11 @@ import '@bloret-crew/blora-design/patterns.css';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>总览</title>
     <link rel="stylesheet" href="/node_modules/@bloret-crew/blora-design/dist/blora.css" />
-    <script type="module" src="/node_modules/@bloret-crew/blora-design/dist/blora.js"></script>
+    <script
+      type="module"
+      src="/node_modules/@bloret-crew/blora-design/dist/blora.js"
+      blocking="render"
+    ></script>
   </head>
   <body>
     <div class="bd-app">

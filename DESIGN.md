@@ -661,7 +661,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 </div>
 ```
 
-- **侧栏**：底部用量 `data-part="note"` 里是 `<span>` 标签、`<data>` 数值和一条 `bd-progress`。导航项是 `bd-rail` 里没有 `data-part` 的 `<a>` / `<button>`，当前项写 `aria-current="page"`。链接的 `aria-current` 由页面或路由设置；按钮型导航项由运行时在点击时切换（加 `data-bd-controlled` 则只发 `bd-change` 事件）。收起状态写在收起按钮的 `aria-expanded` 上，运行时会记住用户的选择；≤1280 自动收起、不能手动展开；≤900 同一份标记变成横向导航条，不需要另写移动端导航。
+- **侧栏**：底部用量 `data-part="note"` 里是 `<span>` 标签、`<data>` 数值和一条 `bd-progress`。导航项是 `bd-rail` 里没有 `data-part` 的 `<a>` / `<button>`，当前项写 `aria-current="page"`。链接的 `aria-current` 由页面或路由设置；按钮型导航项由运行时在点击时切换（加 `data-bd-controlled` 则只发 `bd-change` 事件）。收起状态写在收起按钮的 `aria-expanded` 上，运行时会记住用户的选择；≤1280 自动收起、不能手动展开；≤900 同一份标记变成横向导航条，不需要另写移动端导航。导航项是链接的多页面网站，换页时选中底也从上一页的位置连续滑到新位置（跨文档视图过渡，引入运行时的脚本写 `blocking="render"`）。
 - **拼图**：`data-cols` 1–6 决定列数，`--bd-columns` 只在桌面列数下生效，用来设定列宽比例。`data-grow` 让这一行撑满剩余高度（只用于弹性内容），`data-align="start"` 让格子顶部对齐、底边参差（看板），`data-index="none"` 让这一行不编号（同类卡片），`data-grow="fit"` 让这一行正好填满窗口剩余高度、不被内容撑高（主从视图：收件箱，两栏各自滚动）。上下叠放的格子用 `bd-stack` 包起来放进拼图，最后一个格子吃掉剩余高度。
 - **格子**：`data-grow` 的子元素跟随格子长高；`data-density="compact"` 用紧凑内边距（可写在格子或任意祖先上）。收束行 `<footer data-part="foot">` 固定在底部，两端对齐：左边一行说明 `<p>`（可带 13px 图标）或一组按钮 `data-part="actions"`，右边等宽标签 `data-part="tag"`、分页或文字链接 `<a data-part="link">`（雾粉墨色，悬停时箭头往外挪）。`data-variant="tint"` 是一条浅底说明条，`data-align="start"` 左对齐排开（一组复选框）；收束元素本身是一个组件（上传区、步骤条）时直接在组件上写 `data-part="foot"`。格子里的说明段落直接写 `<p>`（13 / ink-description），导语写 `<p data-part="lead">`，一组按钮写 `data-part="actions"`；整个格子可点时用 `<a class="bd-tile">`（悬停浅底）。
 - **步骤卡**：`<article class="bd-tile" data-variant="step">`，`<span data-part="index">2</span>`（24px 圆，`data-state="current"` 雾粉、`"done"` 暖杏并放对勾图标）+ `<header>`（标题 + 状态标签）+ 一段说明 + 收束行。同排步骤卡写 `bd-mosaic data-index="none"`。

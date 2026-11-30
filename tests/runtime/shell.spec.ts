@@ -181,3 +181,38 @@ test('段落末尾 5 个字连在一起，不留孤字', async ({ page }) => {
     .evaluate((p) => p.textContent);
   expect(tail).toContain('警\u2060待\u2060处\u2060理\u2060。');
 });
+
+// 多页面网站（文档站，由 pnpm build:site 生成）：导航项是链接，换页时选中底从上一页的位置滑到新位置
+test('多页面网站：换页时侧栏选中底跨页面连续滑动', async ({ page }) => {
+  await page.setViewportSize({ width: 1380, height: 900 });
+  await page.addInitScript(() => {
+    addEventListener('pagereveal', (e) => {
+      const vt = (e as Event & { viewTransition?: ViewTransition }).viewTransition;
+      void vt?.ready.then(() => {
+        const a = document
+          .getAnimations()
+          .find(
+            (x) =>
+              (x.effect as KeyframeEffect | null)?.pseudoElement ===
+              '::view-transition-group(bd-rail-glide)',
+          );
+        const kf = (a?.effect as KeyframeEffect | undefined)?.getKeyframes() ?? [];
+        sessionStorage.setItem(
+          'bd-glide-vt',
+          JSON.stringify([kf[0]?.transform ?? null, kf.at(-1)?.transform ?? null]),
+        );
+      });
+    });
+  });
+  await page.goto('/site/dist/index.html');
+  await page.waitForTimeout(300);
+  await page.click('.bd-rail a[href$="components/index.html"]');
+  await page.waitForURL('**/components/index.html');
+  await page.waitForTimeout(600);
+  const [from, to] = JSON.parse(
+    (await page.evaluate(() => sessionStorage.getItem('bd-glide-vt'))) ?? '[null, null]',
+  ) as [string | null, string | null];
+  expect(from).toBeTruthy();
+  expect(to).toBeTruthy();
+  expect(from).not.toBe(to);
+});

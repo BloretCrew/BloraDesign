@@ -54,3 +54,43 @@
     }
   }
 }
+
+/*
+ * 多页面网站：侧栏导航项是链接时，换页后选中底也从原来的位置连续滑到新位置（跨文档视图过渡）。
+ * 侧栏本身不参与淡入淡出，页面其余部分交叉淡入；减少动效时直接换页。
+ */
+@view-transition {
+  navigation: auto;
+}
+
+@layer bd.motion {
+  .bd-rail {
+    view-transition-name: bd-rail;
+  }
+
+  .bd-rail > [data-part='glide'] {
+    view-transition-name: bd-rail-glide;
+  }
+
+  ::view-transition-group(bd-rail-glide) {
+    animation-duration: var(--bd-duration);
+    animation-timing-function: var(--bd-ease-out);
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: var(--bd-duration-fade);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bd-rail,
+    .bd-rail > [data-part='glide'] {
+      view-transition-name: none;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+}

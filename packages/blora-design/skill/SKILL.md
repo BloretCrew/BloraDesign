@@ -33,7 +33,7 @@ Blora Design 是用普通 HTML 写的设计系统：每个元素最多一个 `bd
 
 ## 3. 检查，改到通过
 
-页面要通过本地静态服务打开（`blora.js` 是 ES 模块，`file://` 下不加载）。没有打包工具的静态页面，脚本里用相对路径导入：`import { toast } from '../node_modules/@bloret-crew/blora-design/dist/blora.js'`。
+页面要通过本地静态服务打开（`blora.js` 是 ES 模块，`file://` 下不加载）；引入它的 `<script type="module">` 写 `blocking="render"`。没有打包工具的静态页面，脚本里用相对路径导入：`import { toast } from '../node_modules/@bloret-crew/blora-design/dist/blora.js'`。
 
 新写或改过的每个页面都跑一遍检查，把报出的问题全部改掉，再跑，直到通过：
 

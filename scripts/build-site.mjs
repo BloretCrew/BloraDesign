@@ -358,10 +358,12 @@ function shell({ title, depth, active, crumbs, body, description }) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${esc(title)} · Blora Design</title>
     <meta name="description" content="${esc(description ?? '')}" />
+    <link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="${up}assets/blora.css" />
     <link rel="stylesheet" href="${up}assets/site.css" />
-    <script type="importmap">{ "imports": { "@bloret-crew/blora-design": "${up}assets/blora.js" } }</script>
-    <script type="module" src="${up}assets/blora.js"></script>
+    <script type="importmap">{ "imports": { "@bloret-crew/blora-design": "${up || './'}assets/blora.js" } }</script>
+    <!-- blocking="render"：首帧之前运行时已经就位，换页时侧栏的选中底能从上一页的位置滑过来 -->
+    <script type="module" src="${up}assets/blora.js" blocking="render"></script>
     <script type="module" src="${up}assets/site.js"></script>
   </head>
   <body>
@@ -443,7 +445,8 @@ export function build() {
     cpSync(join(DIST, f), join(OUT, 'assets', f));
   if (existsSync(join(DIST, 'fonts')))
     cpSync(join(DIST, 'fonts'), join(OUT, 'assets/fonts'), { recursive: true });
-  for (const f of ['site.css', 'site.js']) cpSync(join(SITE, f), join(OUT, 'assets', f));
+  for (const f of ['site.css', 'site.js', 'favicon.svg'])
+    cpSync(join(SITE, f), join(OUT, 'assets', f));
 
   const docs = loadComponents();
   const order = GROUPS.flatMap(([, names]) => names).filter((n) => docs.has(n));

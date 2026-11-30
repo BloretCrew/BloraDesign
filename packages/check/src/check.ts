@@ -4,7 +4,7 @@
 import { createServer, type Server } from 'node:http';
 import { readFile, readdir, stat, mkdir, writeFile } from 'node:fs/promises';
 import { extname, join, relative, resolve, sep } from 'node:path';
-import { chromium, type Browser } from 'playwright';
+import { chromium, type Browser, type Page, type Request, type Response } from 'playwright';
 import { pageChecks, type RawViolation } from './browser.js';
 import { checkHtml } from './html.js';
 import { RULES, type PageReport, type Violation } from './rules.js';
@@ -40,6 +40,34 @@ const TYPES: Record<string, string> = {
   '.map': 'application/json',
 };
 
+/**
+ * 打开页面；样式表或脚本没加载成功（偶发的连接中断）时重新打开，最多三次。
+ * 真的缺文件时三次都一样，照常往下检查，问题会在报告里出现。
+ */
+async function load(page: Page, url: string): Promise<void> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const failed: string[] = [];
+    const asset = (u: string): boolean => /\.(css|m?js)$/.test(new URL(u).pathname);
+    const onResponse = (r: Response): void => {
+      if (r.status() >= 400 && asset(r.url())) failed.push(r.url());
+    };
+    const onFailed = (r: Request): void => {
+      if (asset(r.url())) failed.push(r.url());
+    };
+    page.on('response', onResponse);
+    page.on('requestfailed', onFailed);
+    await page.goto(url, { waitUntil: 'load' });
+    page.off('response', onResponse);
+    page.off('requestfailed', onFailed);
+    const sheets = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].every(
+        (l) => l.sheet,
+      ),
+    );
+    if (!failed.length && sheets) return;
+  }
+}
+
 function serve(root: string): Promise<{ server: Server; origin: string }> {
   const server = createServer(async (req, res) => {
     const path = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
@@ -54,6 +82,9 @@ function serve(root: string): Promise<{ server: Server; origin: string }> {
       res.writeHead(404).end();
     }
   });
+  // 浏览器会复用连接；服务端过早关掉空闲连接时，复用到它的请求可能卡住
+  server.keepAliveTimeout = 60_000;
+  server.headersTimeout = 61_000;
   return new Promise((ok) =>
     server.listen(0, '127.0.0.1', () => {
       const addr = server.address();
@@ -180,8 +211,11 @@ export async function check(options: CheckOptions): Promise<PageReport[]> {
             reducedMotion: run.reduced ? 'reduce' : 'no-preference',
           });
           const page = await context.newPage();
-          await page.goto(url, { waitUntil: 'load' });
-          await page.evaluate(() => document.fonts.ready);
+          await load(page, url);
+          // 字体最多等 5 秒：偶发卡住的字体请求不能拖住整轮检查
+          await page.evaluate(() =>
+            Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 5000))]),
+          );
           await page.waitForTimeout(700);
           const rules = run.reduced
             ? ['reduced-motion']
@@ -232,7 +266,7 @@ export async function check(options: CheckOptions): Promise<PageReport[]> {
               colorScheme: v.shot.theme as 'light' | 'dark',
             });
             const page = await context.newPage();
-            await page.goto(url, { waitUntil: 'load' });
+            await load(page, url);
             await page.waitForTimeout(700);
             const pad = 24;
             const clip = {

@@ -155,6 +155,18 @@ rail.addEventListener('bd-toggle', (event) => {
 });
 ```
 
+**多页面网站**：导航项是链接、每点一次换一个页面时，选中底也会从上一页的位置滑到新位置（浏览器的跨文档视图过渡，`blora.css` 已经开启；侧栏本身不动，页面其余部分交叉淡入）。要让新页面第一帧就有选中底，引入运行时的 `<script>` 加 `blocking="render"`：
+
+```html
+<script
+  type="module"
+  src="/node_modules/@bloret-crew/blora-design/dist/blora.js"
+  blocking="render"
+></script>
+```
+
+不支持跨文档视图过渡的浏览器直接换页，不影响使用；开启「减少动效」时也直接换页。单页应用（路由切换不换文档）不需要这一条，选中底照常滑动。
+
 ## 对照
 
 ```html do
