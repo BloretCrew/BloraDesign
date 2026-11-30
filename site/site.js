@@ -53,6 +53,7 @@ async function go(href, push) {
   }
   // 先改地址：新内容里的相对链接按新地址解析
   if (push) history.pushState({}, '', href);
+  shown = new URL(href, location.href).pathname;
   document.title = doc.title;
 
   // 图标 sprite 每页按需生成，跟着换
@@ -101,4 +102,9 @@ document.addEventListener('click', (e) => {
   go(url.href, true);
 });
 
-addEventListener('popstate', () => go(location.href, false));
+// 前进后退：只有换了页面才重新取内容；同一页里的锚点跳转（也会触发 popstate）交给浏览器自己滚动
+let shown = location.pathname;
+addEventListener('popstate', () => {
+  if (location.pathname === shown) return;
+  go(location.href, false);
+});

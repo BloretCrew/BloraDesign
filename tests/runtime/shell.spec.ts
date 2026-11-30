@@ -276,3 +276,34 @@ test('文档站：站内换页不刷新页面，侧栏当前项跟着变', async
   await page.waitForURL('**/index.html');
   expect(await page.evaluate(() => (window as unknown as { marker?: number }).marker)).toBe(1);
 });
+
+// 文档站：点本页目录里的锚点（浏览器也会发出 popstate）不能被当成换页，目录的选中底要连续滑过去
+test('文档站：点本页目录，选中底连续滑动，不重新载入页面主体', async ({ page }) => {
+  await page.setViewportSize({ width: 1380, height: 900 });
+  await page.goto('/site/dist/components/rail.html');
+  await page.waitForTimeout(500);
+  await page.evaluate(() => {
+    const nav = document.querySelector('main .bd-nav[data-spy]')!;
+    const mask = nav.querySelector<HTMLElement>(':scope > [data-part="glide-mask"]')!;
+    const w = window as unknown as { tops: number[]; navEl: Element };
+    w.navEl = nav;
+    w.tops = [];
+    const sample = (): void => {
+      const top = Number(/inset\(([\d.]+)px/.exec(getComputedStyle(mask).clipPath)?.[1]);
+      if (!Number.isNaN(top)) w.tops.push(top);
+      if (w.tops.length < 40) requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  });
+  await page.click('main .bd-nav[data-spy] a[href="#写法"]');
+  await page.waitForTimeout(800);
+  const r = await page.evaluate(() => {
+    const w = window as unknown as { tops: number[]; navEl: Element };
+    return {
+      same: document.querySelector('main .bd-nav[data-spy]') === w.navEl,
+      distinct: new Set(w.tops.map((t) => Math.round(t))).size,
+    };
+  });
+  expect(r.same).toBe(true);
+  expect(r.distinct).toBeGreaterThan(4);
+});
