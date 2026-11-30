@@ -19,10 +19,15 @@
       padding: 5px 12px;
       border-radius: var(--bd-radius-control);
       background: var(--bd-well);
+      box-shadow: var(--bd-shadow-edge);
       text-align: left;
       transition:
         background-color var(--bd-duration-hover) ease,
         box-shadow var(--bd-duration-hover) ease;
+    }
+
+    > [data-part='trigger']:focus-visible {
+      box-shadow: var(--bd-shadow-focus);
     }
 
     > [data-part='trigger']:hover {

@@ -41,8 +41,8 @@ Blora Design 是用普通 HTML 写的设计系统：每个元素最多一个 `bd
 npx blora check path/to/page.html          # 也可以是开发服务器上的网址
 ```
 
-它在 1380、1024、375 三个宽度、浅色和深色下打开页面，每个问题都指出是哪个格子、哪个元素、违反了 DESIGN.md 的哪一节。没装 `@bloret-crew/blora-check` 时先装（`npm install -D @bloret-crew/blora-check`，再 `npx playwright install chromium`；或者加 `--channel chrome` 用本机的 Chrome）。
+它在 1380、1024、375 三个宽度、浅色和深色下打开页面（再在高对比模式下各查一轮文字对比度），每个问题都指出是哪个格子、哪个元素、违反了 DESIGN.md 的哪一节。没装 `@bloret-crew/blora-check` 时先装（`npm install -D @bloret-crew/blora-check`，再 `npx playwright install chromium`；或者加 `--channel chrome` 用本机的 Chrome）。
 
-不要用 `data-bd-allow` 压掉报错，除非用户同意这是有意的例外；通常的改法是改构图或换成文档里的组件。
+默认外观里有意低于 4.5:1 的几处（主按钮白字、标签、单位和占位）会作为提醒列出，不算失败。不要用 `data-bd-allow` 压掉报错，除非用户同意这是有意的例外；通常的改法是改构图或换成文档里的组件。
 
 最后把 `blora check` 的结果告诉用户。

@@ -20,7 +20,24 @@ function flatten(text: string): string {
   });
 }
 
+// 和参考页有意不同、所有地方都一样的改动（第 ⑤ 阶段的对比度调整，DESIGN.md · Colors · 对比度）：
+// 说明文字 ink-description 加深两档（#6C6F85 → #626880），在所有浅底上达到 4.5:1
+const INTENDED_COLORS: Record<string, string> = {
+  'rgb(108, 111, 133)': 'rgb(98, 104, 128)',
+};
+
+/** 高对比模式用的边界 / 外圈投影（--bd-shadow-edge / --bd-shadow-ring）平时是透明的，看不见，比较前去掉 */
+function dropTransparentShadows(text: string): string {
+  if (!/rgba\(0, 0, 0, 0\)/.test(text)) return text;
+  const parts = text.split(/,(?![^(]*\))/).map((p) => p.trim());
+  const kept = parts.filter((p) => !p.startsWith('rgba(0, 0, 0, 0)'));
+  return kept.length ? kept.join(', ') : 'none';
+}
+
 function closeText(a: string, b: string): boolean {
+  if (a === b) return true;
+  if (INTENDED_COLORS[a] === b) return true;
+  b = dropTransparentShadows(b);
   if (a === b) return true;
   const fa = flatten(a);
   const fb = flatten(b);

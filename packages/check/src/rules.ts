@@ -42,7 +42,7 @@ export const RULES: RuleInfo[] = [
   { id: 'border', title: '画了描边或轮廓线', section: 'Overview（零描边）', kind: 'browser' },
   {
     id: 'contrast',
-    title: '文字对比度不够（APCA Lc）',
+    title: '文字对比度不够（WCAG 2 AA，APCA 辅助）',
     section: 'Colors · 对比度',
     kind: 'browser',
   },

@@ -9,6 +9,8 @@ export interface PageCheckOptions {
   rules: string[];
   /** 减少动效模式下的那一轮只查 reduced-motion */
   reducedMotion: boolean;
+  /** 高对比模式（prefers-contrast: more）那一轮：文字必须完全达到 WCAG 2 AA，没有「默认外观」的例外 */
+  highContrast?: boolean;
 }
 
 export interface RawViolation {
@@ -347,6 +349,15 @@ export function pageChecks(opt: PageCheckOptions): RawViolation[] {
     const tertiary = token('--bd-ink-tertiary');
     const quaternary = token('--bd-ink-quaternary');
     const prose = token('--bd-ink-prose');
+    const primary = token('--bd-primary');
+    const onPrimary = token('--bd-on-primary');
+    const lum = (c: RGBA): number => {
+      const f = (v: number): number => {
+        const x = v / 255;
+        return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+    };
     const same = (a: RGBA | null, b: RGBA | null): boolean =>
       !!a &&
       !!b &&
@@ -411,10 +422,20 @@ export function pageChecks(opt: PageCheckOptions): RawViolation[] {
       if (!fg) continue;
       const bg = backdrop(el);
       const text = over(fg, bg);
-      const lc = apca(text, bg);
       const size = parseFloat(cs.fontSize);
       const weight = +cs.fontWeight;
-      // 门槛（DESIGN.md · Colors · 对比度）：长文正文（ink-prose）75，界面文字 60，大字和 tertiary 标签 45，quaternary 占位 / 单位 / 装饰元信息 30
+      const name = `「${ownText(el).slice(0, 16)}」`;
+
+      // 主标准 WCAG 2 AA：正文 4.5，大字（≥ 24px，或 ≥ 18.66px 且字重 ≥ 700）3
+      const l1 = lum(text);
+      const l2 = lum(bg);
+      const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      const wcagLarge = size >= 24 || (size >= 18.66 && weight >= 700);
+      const wcagNeed = wcagLarge ? 3 : 4.5;
+
+      // 辅助 APCA（感知对比度，补 WCAG 2 在深色模式、中等亮度底色上的偏差）：
+      // 长文正文（ink-prose）75，界面文字 60，大字和 tertiary 标签 45，quaternary 30
+      const lc = apca(text, bg);
       const large = size >= 36 || (size >= 24 && weight >= 600);
       const role = same(fg, quaternary)
         ? 'quaternary'
@@ -425,14 +446,26 @@ export function pageChecks(opt: PageCheckOptions): RawViolation[] {
             : same(fg, prose)
               ? '长文'
               : '';
-      const need =
+      const apcaNeed =
         role === 'quaternary' ? 30 : role === 'tertiary' || role === '大字' ? 45 : role ? 75 : 60;
-      if (lc + 0.05 >= need) continue;
-      report(
-        'contrast',
-        el,
-        `「${ownText(el).slice(0, 16)}」感知对比度 Lc ${lc.toFixed(1)}，需要 ${need}${role ? `（${role}）` : ''}`,
-      );
+
+      if (lc + 0.05 < apcaNeed) {
+        report(
+          'contrast',
+          el,
+          `${name}感知对比度 APCA Lc ${lc.toFixed(1)}，需要 ${apcaNeed}${role ? `（${role}）` : ''}`,
+        );
+        continue;
+      }
+      if (ratio + 0.005 >= wcagNeed) continue;
+      const label = `${name}对比度 ${ratio.toFixed(2)}，需要 ${wcagNeed}`;
+      // 默认外观里有意低于 4.5 的三处（DESIGN.md · Colors · 对比度）：主色底上的白字、tertiary、quaternary。
+      // 只报提醒；高对比模式那一轮必须达标
+      const intended =
+        (same(fg, onPrimary) && same(bg, primary)) || role === 'tertiary' || role === 'quaternary';
+      if (intended && !opt.highContrast)
+        report('contrast', el, `${label}（默认外观有意如此，高对比模式达标）`, 'warn');
+      else report('contrast', el, opt.highContrast ? `${label}（高对比模式）` : label);
     }
   }
 

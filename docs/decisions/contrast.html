@@ -10,14 +10,14 @@
       /* 决策页的临时样式：每个方案只换「放文字的雾粉实色底」——主按钮、按钮计数、步骤条当前点 */
       .dk {
         color-scheme: dark;
-        --bd-primary: var(--cortado-rosewater-285);
+        --bd-primary: var(--cortado-rosewater-320);
         --bd-on-primary: var(--cortado-slate-0);
         --bd-ink: var(--cortado-slate-50);
-        --bd-ink-secondary: var(--cortado-slate-220);
-        --bd-ink-tertiary: var(--cortado-slate-380);
-        --bd-ink-quaternary: var(--cortado-slate-505);
-        --bd-ink-description: var(--cortado-slate-270);
-        --bd-ink-prose: var(--cortado-slate-155);
+        --bd-ink-secondary: var(--cortado-slate-155);
+        --bd-ink-tertiary: var(--cortado-slate-290);
+        --bd-ink-quaternary: var(--cortado-slate-385);
+        --bd-ink-description: var(--cortado-slate-195);
+        --bd-ink-prose: var(--cortado-slate-125);
         --bd-canvas: var(--cortado-slate-800);
         --bd-seam: var(--cortado-slate-775);
         --bd-tile: var(--cortado-slate-745);
@@ -30,7 +30,7 @@
         --bd-float: var(--cortado-slate-705);
         --bd-dash: var(--cortado-slate-605);
         --bd-blush-solid: var(--cortado-rosewater-285);
-        --bd-blush-solid-hover: var(--cortado-rosewater-250);
+        --bd-blush-solid-hover: var(--cortado-rosewater-370);
         --bd-blush-track: var(--cortado-rosewater-370);
         --bd-blush-fill: var(--cortado-rosewater-675);
         --bd-blush-fill-hover: var(--cortado-rosewater-635);
@@ -91,6 +91,7 @@
         color: var(--o-icon);
       }
       .spec :is(.bd-steps, [data-part='count']) {
+        --bd-primary: var(--o-bg);
         --bd-blush-solid: var(--o-bg);
         --bd-on-primary: var(--o-ink);
       }
@@ -237,6 +238,39 @@
         flex-direction: column;
         gap: 10px;
       }
+
+      /* 第四轮：不换颜色，换做法 */
+      .spec [data-part='count'] {
+        --bd-primary: var(--o-count, var(--o-bg));
+      }
+      .ctx {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .ctx .bd-progress {
+        flex: 1;
+      }
+      .t-glow .bd-button[data-variant='primary'] {
+        box-shadow:
+          inset 0 1px 0 color-mix(in srgb, #ffffff 24%, transparent),
+          0 4px 14px color-mix(in srgb, var(--bd-blush-solid) 42%, transparent);
+      }
+      .t-halo .bd-button[data-variant='primary'] {
+        text-shadow:
+          0 0 1px var(--o-halo),
+          0 0 2px var(--o-halo),
+          0 0 3px var(--o-halo);
+      }
+      .t-halo .bd-button[data-variant='primary'] svg {
+        filter: drop-shadow(0 0 1.5px var(--o-halo));
+      }
+      .t-large .bd-button[data-variant='primary'] {
+        height: 42px;
+        padding: 0 18px;
+        font-size: 18.7px;
+        font-weight: 700;
+      }
     </style>
   </head>
   <body>
@@ -258,6 +292,1393 @@
       <header class="bd-tile" data-variant="page">
         <p data-part="eyebrow">Contrast · options</p>
         <h1>主按钮对比度：更多方案</h1>
+        <p>
+          最新一轮在最上面。第五轮：I 和 N1 之间的几档；第四轮：不换颜色、换按钮做法；第三轮：白字
+          4.5:1 而颜色尽量接近 C4 的候选，以及 WCAG 2 全部达标时浅色灰阶要怎么改；最后是前两轮。
+        </p>
+      </header>
+      <header class="bd-tile" data-variant="page">
+        <p data-part="eyebrow">Round 5 · I → N1</p>
+        <h2>第五轮：I 和 N1 之间</h2>
+        <p>
+          按 Apple 的做法：默认外观选好看的一档，不强求 4.5；系统打开「增强对比度」或页面写
+          data-contrast="more" 时换成 N1（4.5，完全达标）。从 I 到 N1 等距取了 5
+          档，左右两张是对照。
+        </p>
+      </header>
+      <section class="bd-mosaic" data-cols="4">
+        <article class="bd-tile opt" data-opt="I5">
+          <header class="bd-head">
+            <h2>I · 对照 · 现在</h2>
+            <p>#D27E6C + 白字 600</p>
+          </header>
+          <div class="pair">
+            <div
+              class="spec"
+              style="
+                --o-bg: #d27e6c;
+                --o-ink: #ffffff;
+                --o-hover: #b87469;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="spec dk"
+              style="
+                --o-bg: #d27e6c;
+                --o-ink: #ffffff;
+                --o-hover: #b87469;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>3.03</b> : 1 · APCA Lc <b>62</b></p>
+          <p class="note">框架现在用的颜色</p>
+        </article>
+        <article class="bd-tile opt" data-opt="M15">
+          <header class="bd-head">
+            <h2>M1 · I 往 N1 走 20%</h2>
+            <p>#CB7868 + 白字 600</p>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">3.27</span></div>
+          </header>
+          <div class="pair">
+            <div
+              class="spec"
+              style="
+                --o-bg: #cb7868;
+                --o-ink: #ffffff;
+                --o-hover: #c16f5f;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="spec dk"
+              style="
+                --o-bg: #cb7868;
+                --o-ink: #ffffff;
+                --o-hover: #c16f5f;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>3.27</b> : 1 · APCA Lc <b>65</b></p>
+          <p class="note">比 I 深一点点</p>
+        </article>
+        <article class="bd-tile opt" data-opt="M25">
+          <header class="bd-head">
+            <h2>M2 · 走 37%</h2>
+            <p>#C47364 + 白字 600</p>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">3.51</span></div>
+          </header>
+          <div class="pair">
+            <div
+              class="spec"
+              style="
+                --o-bg: #c47364;
+                --o-ink: #ffffff;
+                --o-hover: #ba6a5b;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="spec dk"
+              style="
+                --o-bg: #c47364;
+                --o-ink: #ffffff;
+                --o-hover: #ba6a5b;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>3.51</b> : 1 · APCA Lc <b>68</b></p>
+        </article>
+        <article class="bd-tile opt" data-opt="M35">
+          <header class="bd-head">
+            <h2>M3 · 走 55%</h2>
+            <p>#BE6E60 + 白字 600</p>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">3.76</span></div>
+          </header>
+          <div class="pair">
+            <div
+              class="spec"
+              style="
+                --o-bg: #be6e60;
+                --o-ink: #ffffff;
+                --o-hover: #b46557;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="spec dk"
+              style="
+                --o-bg: #be6e60;
+                --o-ink: #ffffff;
+                --o-hover: #b46557;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>3.76</b> : 1 · APCA Lc <b>70</b></p>
+          <p class="note">正中间</p>
+        </article>
+      </section>
+      <section class="bd-mosaic" data-cols="3">
+        <article class="bd-tile opt" data-opt="M45">
+          <header class="bd-head">
+            <h2>M4 · 走 71%</h2>
+            <p>#B76A5C + 白字 600</p>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">4.02</span></div>
+          </header>
+          <div class="pair">
+            <div
+              class="spec"
+              style="
+                --o-bg: #b76a5c;
+                --o-ink: #ffffff;
+                --o-hover: #ad6153;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="spec dk"
+              style="
+                --o-bg: #b76a5c;
+                --o-ink: #ffffff;
+                --o-hover: #ad6153;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>4.02</b> : 1 · APCA Lc <b>73</b></p>
+          <p class="note">和 C4 几乎一样（C4 是 4.01）</p>
+        </article>
+        <article class="bd-tile opt" data-opt="M55">
+          <header class="bd-head">
+            <h2>M5 · 走 85%</h2>
+            <p>#B26659 + 白字 600</p>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">4.25</span></div>
+          </header>
+          <div class="pair">
+            <div
+              class="spec"
+              style="
+                --o-bg: #b26659;
+                --o-ink: #ffffff;
+                --o-hover: #a85d51;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="spec dk"
+              style="
+                --o-bg: #b26659;
+                --o-ink: #ffffff;
+                --o-hover: #a85d51;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>4.25</b> : 1 · APCA Lc <b>75</b></p>
+        </article>
+        <article class="bd-tile opt" data-opt="N15">
+          <header class="bd-head">
+            <h2>N1 · 对照 · 达标</h2>
+            <p>#AD6256 + 白字 600</p>
+          </header>
+          <div class="pair">
+            <div
+              class="spec"
+              style="
+                --o-bg: #ad6256;
+                --o-ink: #ffffff;
+                --o-hover: #a3594e;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="spec dk"
+              style="
+                --o-bg: #ad6256;
+                --o-ink: #ffffff;
+                --o-hover: #a3594e;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>4.51</b> : 1 · APCA Lc <b>76</b></p>
+          <p class="note">高对比模式里用它</p>
+        </article>
+      </section>
+      <header class="bd-tile" data-variant="page">
+        <p data-part="eyebrow">Round 4 · divergent</p>
+        <h2>第四轮：不换颜色，换做法</h2>
+        <p>
+          白字要到
+          4.5:1，底色的亮度就被卡死了：我把色相从橘到紫扫了一遍，达标时看起来的明暗几乎一样（都和 C
+          一样深）。所以这一轮不再找新颜色，而是换按钮的做法：加光泽、加文字晕影、用「大字」规则、或者让周围的点缀一起变深。每张卡下面放了进度条和环，方便看和点缀放在一起是否协调。
+        </p>
+      </header>
+      <section class="bd-mosaic" data-cols="3">
+        <article class="bd-tile opt" data-opt="V1">
+          <header class="bd-head">
+            <h2>V1 · C + 光泽</h2>
+            <p>底色就是 C，上沿一道内高光，外面一圈很淡的雾粉柔光</p>
+          </header>
+          <div class="pair">
+            <div
+              class="spec t-glow"
+              style="
+                --o-bg: #a9645a;
+                --o-ink: #ffffff;
+                --o-hover: #9f5b52;
+                --o-icon: currentColor;
+                --o-weight: 600;
+                --o-count: #a9645a;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="spec t-glow dk"
+              style="
+                --o-bg: #a9645a;
+                --o-ink: #ffffff;
+                --o-hover: #9f5b52;
+                --o-icon: currentColor;
+                --o-weight: 600;
+                --o-count: #a9645a;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>4.51</b> : 1（文字落在 C 上）</p>
+          <p class="note">
+            颜色不变，靠高光和柔光让按钮显得轻、亮一些。高光是一条 1px 内投影，不是渐变；柔光用的是
+            blush.solid 的半透明。
+          </p>
+        </article>
+        <article class="bd-tile opt" data-opt="V2">
+          <header class="bd-head">
+            <h2>V2 · C4 + 文字晕影</h2>
+            <p>底色是 C4，白字周围有一圈 C 色的晕影</p>
+          </header>
+          <div class="pair">
+            <div
+              class="spec t-halo"
+              style="
+                --o-bg: #b36c60;
+                --o-ink: #ffffff;
+                --o-hover: #a96357;
+                --o-icon: currentColor;
+                --o-weight: 600;
+                --o-count: #a9645a;
+                --o-halo: #a9645a;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="spec t-halo dk"
+              style="
+                --o-bg: #b36c60;
+                --o-ink: #ffffff;
+                --o-hover: #a96357;
+                --o-icon: currentColor;
+                --o-weight: 600;
+                --o-count: #a9645a;
+                --o-halo: #a9645a;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <p class="cr">按晕影算 <b>4.51</b> : 1 · 按底色算 4.01</p>
+          <p class="note">
+            WCAG 2 的说明里写明：字外有足够宽的晕影时，对比度按晕影颜色算。外观几乎就是
+            C4。缺点：自动检查工具（包括 blora check、浏览器插件）都只看底色，会报
+            4.0；审核时需要人工说明。
+          </p>
+        </article>
+        <article class="bd-tile opt" data-opt="V3">
+          <header class="bd-head">
+            <h2>V3 · C4 + 大字</h2>
+            <p>大号主按钮：高 42，字 18.7px / 700，按「大字」只需要 3:1</p>
+          </header>
+          <div class="pair">
+            <div
+              class="spec t-large"
+              style="
+                --o-bg: #b36c60;
+                --o-ink: #ffffff;
+                --o-hover: #a96357;
+                --o-icon: currentColor;
+                --o-weight: 600;
+                --o-count: #a9645a;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="spec t-large dk"
+              style="
+                --o-bg: #b36c60;
+                --o-ink: #ffffff;
+                --o-hover: #a96357;
+                --o-icon: currentColor;
+                --o-weight: 600;
+                --o-count: #a9645a;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>4.01</b> : 1（大字要求 3）</p>
+          <p class="note">
+            颜色就是 C4。代价：主按钮变成大按钮、字重 700（DESIGN.md 现在规定 700
+            及以上不用）；按钮里的小计数不算大字，仍要用 C。
+          </p>
+        </article>
+      </section>
+      <section class="bd-mosaic" data-cols="2">
+        <article class="bd-tile opt" data-opt="V4">
+          <header class="bd-head">
+            <h2>V4 · 现在的 I + 大字</h2>
+            <p>同 V3，但底色保留 I #D27E6C</p>
+          </header>
+          <div class="pair">
+            <div
+              class="spec t-large"
+              style="
+                --o-bg: #d27e6c;
+                --o-ink: #ffffff;
+                --o-hover: #b87469;
+                --o-icon: currentColor;
+                --o-weight: 600;
+                --o-count: #a9645a;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="spec t-large dk"
+              style="
+                --o-bg: #d27e6c;
+                --o-ink: #ffffff;
+                --o-hover: #b87469;
+                --o-icon: currentColor;
+                --o-weight: 600;
+                --o-count: #a9645a;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>3.03</b> : 1（大字要求 3）</p>
+          <p class="note">你说最好看的 I 色可以留下，靠大字达标。代价同 V3。</p>
+        </article>
+        <article class="bd-tile opt" data-opt="V5">
+          <header class="bd-head">
+            <h2>V5 · 主色整体收拢到 C4</h2>
+            <p>按钮用 C；进度条、环、选中这些点缀从雾粉改成 C4</p>
+          </header>
+          <div class="pair">
+            <div
+              class="spec t-deep"
+              style="
+                --o-bg: #a9645a;
+                --o-ink: #ffffff;
+                --o-hover: #9f5b52;
+                --o-icon: currentColor;
+                --o-weight: 600;
+                --o-count: #a9645a;
+                --bd-blush-solid: #b36c60;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="spec t-deep dk"
+              style="
+                --o-bg: #a9645a;
+                --o-ink: #ffffff;
+                --o-hover: #9f5b52;
+                --o-icon: currentColor;
+                --o-weight: 600;
+                --o-count: #a9645a;
+                --bd-blush-solid: #b36c60;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="ctx">
+                <div class="bd-progress" aria-label="构建分钟" aria-valuenow="62"></div>
+                <div
+                  class="bd-ring"
+                  aria-label="预算使用率"
+                  aria-valuenow="68"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>4.51</b> : 1</p>
+          <p class="note">
+            按钮和周围的点缀颜色接近，C 就不再显得「突然很深」。整体会比现在沉一点。
+          </p>
+        </article>
+      </section>
+      <section class="bd-mosaic" data-cols="4">
+        <article class="bd-tile opt" data-opt="C4">
+          <header class="bd-head">
+            <h2>C4 · 对照 · 4:1</h2>
+            <p>#B36C60 + 白字 600</p>
+          </header>
+          <div class="pair">
+            <div
+              class="spec"
+              style="
+                --o-bg: #b36c60;
+                --o-ink: #ffffff;
+                --o-hover: #a96357;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+            </div>
+            <div
+              class="spec dk"
+              style="
+                --o-bg: #b36c60;
+                --o-ink: #ffffff;
+                --o-hover: #a96357;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>4.01</b> : 1 · APCA Lc <b>73</b></p>
+          <p class="note">上一轮的 C4，不到 4.5</p>
+        </article>
+        <article class="bd-tile opt" data-opt="N1">
+          <header class="bd-head">
+            <h2>N1 · 接近 C、略干净</h2>
+            <p>#AD6256 + 白字 600</p>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">4.5</span></div>
+          </header>
+          <div class="pair">
+            <div
+              class="spec"
+              style="
+                --o-bg: #ad6256;
+                --o-ink: #ffffff;
+                --o-hover: #a3594e;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+            </div>
+            <div
+              class="spec dk"
+              style="
+                --o-bg: #ad6256;
+                --o-ink: #ffffff;
+                --o-hover: #a3594e;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>4.51</b> : 1 · APCA Lc <b>76</b></p>
+          <p class="note">饱和度 0.100：和 C 几乎一样深，少一点灰</p>
+        </article>
+        <article class="bd-tile opt" data-opt="N2">
+          <header class="bd-head">
+            <h2>N2 · 稍鲜</h2>
+            <p>#B35E52 + 白字 600</p>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">4.5</span></div>
+          </header>
+          <div class="pair">
+            <div
+              class="spec"
+              style="
+                --o-bg: #b35e52;
+                --o-ink: #ffffff;
+                --o-hover: #a9554a;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+            </div>
+            <div
+              class="spec dk"
+              style="
+                --o-bg: #b35e52;
+                --o-ink: #ffffff;
+                --o-hover: #a9554a;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>4.53</b> : 1 · APCA Lc <b>77</b></p>
+          <p class="note">饱和度 0.112：色相同 C4，更鲜，看起来比 C 浅</p>
+        </article>
+        <article class="bd-tile opt" data-opt="N3">
+          <header class="bd-head">
+            <h2>N3 · 更鲜</h2>
+            <p>#B95B4D + 白字 600</p>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">4.5</span></div>
+          </header>
+          <div class="pair">
+            <div
+              class="spec"
+              style="
+                --o-bg: #b95b4d;
+                --o-ink: #ffffff;
+                --o-hover: #af5245;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+            </div>
+            <div
+              class="spec dk"
+              style="
+                --o-bg: #b95b4d;
+                --o-ink: #ffffff;
+                --o-hover: #af5245;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>4.50</b> : 1 · APCA Lc <b>76</b></p>
+          <p class="note">饱和度 0.124：最「亮」的一档，开始偏珊瑚</p>
+        </article>
+      </section>
+      <section class="bd-mosaic" data-cols="3">
+        <article class="bd-tile opt" data-opt="N4">
+          <header class="bd-head">
+            <h2>N4 · 偏粉</h2>
+            <p>#B65C55 + 白字 600</p>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">4.5</span></div>
+          </header>
+          <div class="pair">
+            <div
+              class="spec"
+              style="
+                --o-bg: #b65c55;
+                --o-ink: #ffffff;
+                --o-hover: #ac534d;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+            </div>
+            <div
+              class="spec dk"
+              style="
+                --o-bg: #b65c55;
+                --o-ink: #ffffff;
+                --o-hover: #ac534d;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>4.52</b> : 1 · APCA Lc <b>76</b></p>
+          <p class="note">色相往蔷薇方向挪 4°：更粉，但离危险色（蔷薇）更近</p>
+        </article>
+        <article class="bd-tile opt" data-opt="N5">
+          <header class="bd-head">
+            <h2>N5 · 偏暖</h2>
+            <p>#B55D4B + 白字 600</p>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">4.5</span></div>
+          </header>
+          <div class="pair">
+            <div
+              class="spec"
+              style="
+                --o-bg: #b55d4b;
+                --o-ink: #ffffff;
+                --o-hover: #ab5442;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+            </div>
+            <div
+              class="spec dk"
+              style="
+                --o-bg: #b55d4b;
+                --o-ink: #ffffff;
+                --o-hover: #ab5442;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>4.53</b> : 1 · APCA Lc <b>77</b></p>
+          <p class="note">色相往橘色方向挪 3°：更暖，接近原来雾粉的色相</p>
+        </article>
+        <article class="bd-tile opt" data-opt="C">
+          <header class="bd-head">
+            <h2>C · 对照 · C</h2>
+            <p>#A9645A + 白字 600</p>
+          </header>
+          <div class="pair">
+            <div
+              class="spec"
+              style="
+                --o-bg: #a9645a;
+                --o-ink: #ffffff;
+                --o-hover: #9f5b52;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+            </div>
+            <div
+              class="spec dk"
+              style="
+                --o-bg: #a9645a;
+                --o-ink: #ffffff;
+                --o-hover: #9f5b52;
+                --o-icon: currentColor;
+                --o-weight: 600;
+              "
+            >
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">WCAG <b>4.51</b> : 1 · APCA Lc <b>77</b></p>
+          <p class="note">上一轮的 C</p>
+        </article>
+      </section>
+      <section class="bd-mosaic" data-cols="2">
+        <article class="bd-tile opt">
+          <header class="bd-head">
+            <h2>灰阶 · 现在</h2>
+            <p>tertiary（标签）和 quaternary（单位、占位、右上标签）不到 4.5</p>
+          </header>
+          <div
+            class="spec"
+            style="
+              --bd-ink-secondary: #5c5f77;
+              --bd-ink-description: #6c6f85;
+              --bd-ink-tertiary: #85899b;
+              --bd-ink-quaternary: #acb0be;
+            "
+          >
+            <header class="bd-head">
+              <h2>实例概览</h2>
+              <p>近 24 小时 · 每 5 分钟采样一次</p>
+              <div data-part="end"><span data-part="tag">4 REGIONS</span></div>
+            </header>
+            <dl class="bd-stats">
+              <div>
+                <dt>在线实例</dt>
+                <dd>21<small>台</small></dd>
+              </div>
+              <div>
+                <dt>请求量</dt>
+                <dd>1.28<small>M</small></dd>
+              </div>
+              <div>
+                <dt>平均延迟</dt>
+                <dd>11.8<small>ms</small></dd>
+              </div>
+            </dl>
+            <dl class="bd-spec">
+              <div>
+                <dt>默认区域</dt>
+                <dd>ap-hk-01 · 亚太 · 香港</dd>
+              </div>
+              <div>
+                <dt>套餐</dt>
+                <dd>团队版 · 试用剩 12 天</dd>
+              </div>
+            </dl>
+            <input class="bd-input" aria-label="搜索实例" placeholder="搜索实例、域名或标签" />
+          </div>
+          <p class="cr">
+            在白底 / 托盘底 / 凹槽底上<br />secondary <b>6.25 / 5.69 / 5.53</b><br />description
+            <b>4.94 / 4.50 / 4.37</b><br />tertiary <b>3.47 / 3.16 / 3.07</b><br />quaternary
+            <b>2.16 / 1.97 / 1.91</b>
+          </p>
+          <p class="note">四档灰的层级最清楚，但标签、单位、占位按 WCAG 2 都不达标。</p>
+        </article>
+        <article class="bd-tile opt">
+          <header class="bd-head">
+            <h2>灰阶 · WCAG 2 全部达标</h2>
+            <p>每档灰在常用的底上都 ≥ 4.5</p>
+          </header>
+          <div
+            class="spec"
+            style="
+              --bd-ink-secondary: #51576d;
+              --bd-ink-description: #626880;
+              --bd-ink-tertiary: #6c6f85;
+              --bd-ink-quaternary: #6e738d;
+            "
+          >
+            <header class="bd-head">
+              <h2>实例概览</h2>
+              <p>近 24 小时 · 每 5 分钟采样一次</p>
+              <div data-part="end"><span data-part="tag">4 REGIONS</span></div>
+            </header>
+            <dl class="bd-stats">
+              <div>
+                <dt>在线实例</dt>
+                <dd>21<small>台</small></dd>
+              </div>
+              <div>
+                <dt>请求量</dt>
+                <dd>1.28<small>M</small></dd>
+              </div>
+              <div>
+                <dt>平均延迟</dt>
+                <dd>11.8<small>ms</small></dd>
+              </div>
+            </dl>
+            <dl class="bd-spec">
+              <div>
+                <dt>默认区域</dt>
+                <dd>ap-hk-01 · 亚太 · 香港</dd>
+              </div>
+              <div>
+                <dt>套餐</dt>
+                <dd>团队版 · 试用剩 12 天</dd>
+              </div>
+            </dl>
+            <input class="bd-input" aria-label="搜索实例" placeholder="搜索实例、域名或标签" />
+          </div>
+          <p class="cr">
+            在白底 / 托盘底 / 凹槽底上<br />secondary
+            <b>7.16 / 6.52 / 6.33</b>（slate-540）<br />description
+            <b>5.51 / 5.02 / 4.87</b>（slate-480）<br />tertiary
+            <b>4.94 / 4.50 / 4.37</b>（slate-455，原来的说明色）<br />quaternary
+            <b>4.67 / 4.25 / 4.13</b>（slate-440）
+          </p>
+          <p class="note">
+            代价：说明、标签、单位、占位几乎是同一种灰，层级只能靠字号和字重拉开。凹槽底上的
+            tertiary / quaternary 仍略低于 4.5，要么不放在凹槽里，要么再深一档。
+          </p>
+        </article>
+      </section>
+      <header class="bd-tile" data-variant="page">
+        <p data-part="eyebrow">Earlier rounds</p>
+        <h2>前两轮</h2>
         <p>
           现在白字在雾粉上只有 2.64:1，正文要求
           4.5:1。每个方案左边浅色、右边深色；只换「放文字的雾粉实色底」：主按钮、按钮计数、步骤条当前点。进度条、星轨环、圆点这些不放字的地方都保持雾粉。可以把鼠标放到主按钮上看悬停色。

@@ -175,6 +175,16 @@ document.querySelector('#view').addEventListener('bd-change', (e) => {
 </script>
 ```
 
+## 高对比模式
+
+默认外观有三处有意低于 WCAG 2 的 4.5:1：主按钮的白字、标签（tertiary）、单位和占位（quaternary）。用户在系统里打开「增强对比度」时，页面自动切换到高对比模式：主色更深一档，这些灰字加深到 4.5:1，输入框、勾选框、开关加上边界，选中底加外圈，焦点改成实色框。不需要写任何代码。
+
+产品必须通过 WCAG 2 AA 审核时，在 `<html>` 上写 `data-contrast="more"`，让所有用户都看到高对比模式；写 `data-contrast="normal"` 则不跟随系统。细节见 DESIGN.md · Colors · 对比度。
+
+```html
+<html lang="zh-CN" data-contrast="more"></html>
+```
+
 ## 在 Vue / React 里用
 
 直接写同样的标记即可，不需要包装组件。状态由框架管理时，在组件上加 `data-bd-controlled`：运行时不再自己改 `aria-selected` 这类状态，只发出 `bd-change`，由你更新状态后重新渲染。

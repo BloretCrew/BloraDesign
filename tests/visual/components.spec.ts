@@ -69,9 +69,9 @@ async function measureOn(page: Page, url: string, items: Item[]) {
   }, items);
 }
 
-// 和参考页有意不同（第 ⑤ 阶段改按 APCA 检查对比度，DESIGN.md · Colors · 对比度）：
-// 放白字的雾粉实色底换成 primary #D27E6C，主按钮字重 600。只放过这些值，别的差异照常报错
-const RW = 'rgb(210, 126, 108)';
+// 和参考页有意不同（第 ⑤ 阶段的对比度调整，DESIGN.md · Colors · 对比度）：
+// 放白字的雾粉实色底换成 primary #C47364，主按钮字重 600。只放过这些值，别的差异照常报错
+const RW = 'rgb(196, 115, 100)';
 const INTENDED: Record<string, string> = {
   '主按钮.backgroundColor': RW,
   '主按钮.fontWeight': '600',

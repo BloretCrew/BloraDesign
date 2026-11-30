@@ -197,18 +197,31 @@ export async function check(options: CheckOptions): Promise<PageReport[]> {
       if (browser) {
         const merged = new Map<
           string,
-          Violation & { box?: RawViolation['box']; shot?: { width: number; theme: string } }
+          Violation & {
+            box?: RawViolation['box'];
+            shot?: { width: number; theme: string; contrast?: boolean };
+          }
         >();
-        const runs: { width: number; theme: 'light' | 'dark'; reduced: boolean }[] = [];
+        const runs: {
+          width: number;
+          theme: 'light' | 'dark';
+          reduced: boolean;
+          contrast?: boolean;
+        }[] = [];
         for (const width of widths)
           for (const theme of themes) runs.push({ width, theme, reduced: false });
         if (browserRules.includes('reduced-motion'))
           runs.push({ width: widths[0] ?? 1380, theme: themes[0] ?? 'light', reduced: true });
+        // 高对比模式（系统「增强对比度」）：每个主题在第一个宽度下再查一轮文字对比度，必须完全达到 WCAG 2 AA
+        if (browserRules.includes('contrast'))
+          for (const theme of themes)
+            runs.push({ width: widths[0] ?? 1380, theme, reduced: false, contrast: true });
         for (const run of runs) {
           const context = await browser.newContext({
             viewport: { width: run.width, height: 900 },
             colorScheme: run.theme,
             reducedMotion: run.reduced ? 'reduce' : 'no-preference',
+            contrast: run.contrast ? 'more' : 'no-preference',
           });
           const page = await context.newPage();
           await load(page, url);
@@ -219,13 +232,18 @@ export async function check(options: CheckOptions): Promise<PageReport[]> {
           await page.waitForTimeout(700);
           const rules = run.reduced
             ? ['reduced-motion']
-            : browserRules.filter((r) => r !== 'reduced-motion');
+            : run.contrast
+              ? ['contrast']
+              : browserRules.filter((r) => r !== 'reduced-motion');
           const raw = await page.evaluate(pageChecks, {
             width: run.width,
             rules,
             reducedMotion: run.reduced,
+            highContrast: !!run.contrast,
           });
-          const where = run.reduced ? '减少动效' : `${run.width} ${THEME_NAME[run.theme]}`;
+          const where = run.reduced
+            ? '减少动效'
+            : `${run.width} ${THEME_NAME[run.theme]}${run.contrast ? ' · 高对比' : ''}`;
           for (const v of raw) {
             if (v.allowed) {
               allowedKeys.add(`${v.rule}|${v.target ?? ''}`);
@@ -238,13 +256,13 @@ export async function check(options: CheckOptions): Promise<PageReport[]> {
             else {
               const item: Violation & {
                 box?: RawViolation['box'];
-                shot?: { width: number; theme: string };
+                shot?: { width: number; theme: string; contrast?: boolean };
               } = {
                 rule: v.rule,
                 message: v.message,
                 where: [where],
                 ...(v.level ? { level: v.level } : {}),
-                shot: { width: run.width, theme: run.theme },
+                shot: { width: run.width, theme: run.theme, contrast: !!run.contrast },
               };
               if (v.target) item.target = v.target;
               if (v.tile) item.tile = v.tile;
@@ -264,6 +282,7 @@ export async function check(options: CheckOptions): Promise<PageReport[]> {
             const context = await browser.newContext({
               viewport: { width: v.shot.width, height: 900 },
               colorScheme: v.shot.theme as 'light' | 'dark',
+              contrast: v.shot.contrast ? 'more' : 'no-preference',
             });
             const page = await context.newPage();
             await load(page, url);

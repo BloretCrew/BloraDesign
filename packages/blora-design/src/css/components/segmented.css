@@ -62,7 +62,7 @@
 
   .bd-segmented[data-tone='sand'] {
     --bd-glide-bg: var(--bd-sand-fill);
-    --bd-glide-shadow: none;
+    --bd-glide-shadow: 0 0 transparent;
 
     /* 规格档位通常占满一行，各档等宽 */
     align-self: stretch;

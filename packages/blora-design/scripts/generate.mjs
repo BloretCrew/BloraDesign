@@ -42,6 +42,25 @@ for (const [path, hex] of flatColors) {
 const colorDecls = (mode) =>
   flatColors.map(([path]) => `${colorVar(path)}: var(--cortado-${d.cortado[mode][path]});`);
 
+/* ---------- 高对比模式：light-contrast / dark-contrast 只列要换的颜色和投影 ---------- */
+// 浅色和深色的高对比块要覆盖同一组变量（深色高对比的选择器更具体，没列的回到深色的值），否则浅色高对比的值会漏进深色模式
+const HC = ['light-contrast', 'dark-contrast'];
+for (const mode of HC) {
+  for (const [path, name] of Object.entries(d.cortado?.[mode] ?? {})) {
+    if (!flatColors.some(([p]) => p === path)) fail(`cortado.${mode}.${path} 不是 colors 里的路径`);
+    if (!(name in cortado)) fail(`cortado.${mode}.${path} 指向不存在的 Cortado 颜色 ${name}`);
+  }
+  for (const k of Object.keys(d.elevation?.[mode] ?? {}))
+    if (!(k in d.elevation.light)) fail(`elevation.${mode}.${k} 在 elevation.light 里不存在`);
+}
+const hcColorKeys = [...new Set(HC.flatMap((m) => Object.keys(d.cortado?.[m] ?? {})))];
+const hcShadowKeys = [...new Set(HC.flatMap((m) => Object.keys(d.elevation?.[m] ?? {})))];
+const hcColorDecls = (base) =>
+  hcColorKeys.map(
+    (path) =>
+      `${colorVar(path)}: var(--cortado-${d.cortado[`${base}-contrast`]?.[path] ?? d.cortado[base][path]});`,
+  );
+
 /* ---------- 投影：{颜色 百分比} → color-mix ---------- */
 const colorRef = (ref) => {
   if (ref in cortado) return `var(--cortado-${ref})`;
@@ -53,9 +72,12 @@ const shadow = (v) =>
     return `color-mix(in srgb, ${colorRef(ref)} ${pct}, transparent)`;
   });
 // scrim 是弹窗遮罩的颜色，输出为 --bd-scrim；其余是投影 --bd-shadow-*
-const shadowDecls = (mode) =>
-  Object.entries(d.elevation[mode]).map(([k, v]) =>
-    k === 'scrim' ? `--bd-scrim: ${shadow(v)};` : `--bd-shadow-${k}: ${shadow(v)};`,
+const shadowDecl = (k, v) =>
+  k === 'scrim' ? `--bd-scrim: ${shadow(v)};` : `--bd-shadow-${k}: ${shadow(v)};`;
+const shadowDecls = (mode) => Object.entries(d.elevation[mode]).map(([k, v]) => shadowDecl(k, v));
+const hcShadowDecls = (base) =>
+  hcShadowKeys.map((k) =>
+    shadowDecl(k, d.elevation[`${base}-contrast`]?.[k] ?? d.elevation[base][k]),
   );
 
 /* ---------- 字体、圆角、间距、动效 ---------- */
@@ -84,6 +106,8 @@ const staticDecls = [
 const block = (sel, decls, indent = '  ') =>
   `${indent}${sel} {\n${decls.map((x) => `${indent}  ${x}`).join('\n')}\n${indent}}`;
 const dark = ['color-scheme: dark;', ...colorDecls('dark'), ...shadowDecls('dark')];
+const hcLight = [...hcColorDecls('light'), ...hcShadowDecls('light')];
+const hcDark = [...hcColorDecls('dark'), ...hcShadowDecls('dark')];
 const tokens = `/* 由 scripts/generate.mjs 从 DESIGN.md 生成，不要手改 */
 @layer bd.tokens {
 ${block(':root', [...staticDecls, ...colorDecls('light'), ...shadowDecls('light')])}
@@ -91,6 +115,21 @@ ${block(':root', [...staticDecls, ...colorDecls('light'), ...shadowDecls('light'
 ${block(':root:not([data-theme="light"])', dark, '    ')}
   }
 ${block(':root[data-theme="dark"]', dark)}
+  /* 高对比模式：系统「增强对比度」（prefers-contrast: more），或 <html data-contrast="more">；data-contrast="normal" 关掉 */
+${block(':root[data-contrast="more"]', hcLight)}
+  @media (prefers-contrast: more) {
+${block(':root:not([data-contrast="normal"])', hcLight, '    ')}
+  }
+${block(':root[data-theme="dark"][data-contrast="more"]', hcDark)}
+  @media (prefers-color-scheme: dark) {
+${block(':root:not([data-theme="light"])[data-contrast="more"]', hcDark, '    ')}
+  }
+  @media (prefers-contrast: more) {
+${block(':root[data-theme="dark"]:not([data-contrast="normal"])', hcDark, '    ')}
+  }
+  @media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+${block(':root:not([data-theme="light"]):not([data-contrast="normal"])', hcDark, '    ')}
+  }
 }
 `;
 
@@ -153,6 +192,18 @@ await writeFile(resolve(root, 'src/css/generated/mosaic.css'), mosaic);
 const json = {
   light: Object.fromEntries(flatColors.map(([p]) => [colorVar(p), cortado[d.cortado.light[p]]])),
   dark: Object.fromEntries(flatColors.map(([p]) => [colorVar(p), cortado[d.cortado.dark[p]]])),
+  'light-contrast': Object.fromEntries(
+    hcColorKeys.map((p) => [
+      colorVar(p),
+      cortado[d.cortado['light-contrast']?.[p] ?? d.cortado.light[p]],
+    ]),
+  ),
+  'dark-contrast': Object.fromEntries(
+    hcColorKeys.map((p) => [
+      colorVar(p),
+      cortado[d.cortado['dark-contrast']?.[p] ?? d.cortado.dark[p]],
+    ]),
+  ),
   radius: d.rounded,
   space: d.spacing,
   typography: d.typography,

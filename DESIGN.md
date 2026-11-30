@@ -7,13 +7,13 @@ description: >-
   外角 20、缝角 6；雾粉 / 暖杏 / 蔷薇三组柔色表达状态；用编号、托盘、星轨环和等宽字
   建立精致感。框架：npm 包 @bloret-crew/blora-design（一份 CSS + 一个自动接管的运行时）。
 colors:
-  primary: '#D27E6C'
+  primary: '#C47364'
   on-primary: '#FFFFFF'
   ink: '#292B36'
   ink-secondary: '#5C5F77'
   ink-tertiary: '#85899B'
   ink-quaternary: '#ACB0BE'
-  ink-description: '#6C6F85'
+  ink-description: '#626880'
   ink-prose: '#3F4250'
   canvas: '#ECEEF5'
   seam: '#E6E9EF'
@@ -28,7 +28,7 @@ colors:
   dash: '#D7D5E2'
   blush:
     solid: '#DC8A78'
-    solid-hover: '#B87469'
+    solid-hover: '#BA6A5B'
     track: '#E0A39A'
     fill: '#F2D5CF'
     fill-hover: '#F0C6C6'
@@ -51,13 +51,13 @@ colors:
 # 并检查 light 一栏的色值与上面 colors 完全一致。键名是 colors 里的路径（blush.solid）
 cortado:
   light:
-    primary: rosewater-320
+    primary: rosewater-360
     on-primary: slate-0
     ink: slate-710
     ink-secondary: slate-510
     ink-tertiary: slate-365
     ink-quaternary: slate-240
-    ink-description: slate-455
+    ink-description: slate-480
     ink-prose: slate-620
     canvas: slate-55
     seam: slate-65
@@ -71,7 +71,7 @@ cortado:
     float: slate-0
     dash: slate-125
     blush.solid: rosewater-285
-    blush.solid-hover: rosewater-370
+    blush.solid-hover: rosewater-390
     blush.track: rosewater-230
     blush.fill: rosewater-105
     blush.fill-hover: rosewater-140
@@ -89,7 +89,7 @@ cortado:
     rose.soft: flamingo-60
     rose.ink: flamingo-510
   dark:
-    primary: rosewater-320
+    primary: rosewater-360
     on-primary: slate-0
     ink: slate-50
     ink-secondary: slate-155
@@ -109,7 +109,7 @@ cortado:
     float: slate-705
     dash: slate-605
     blush.solid: rosewater-285
-    blush.solid-hover: rosewater-370
+    blush.solid-hover: rosewater-390
     blush.track: rosewater-370
     blush.fill: rosewater-675
     blush.fill-hover: rosewater-635
@@ -126,6 +126,21 @@ cortado:
     rose.fill-hover: flamingo-640
     rose.soft: flamingo-725
     rose.ink: flamingo-135
+  # 高对比模式（系统「增强对比度」prefers-contrast: more，或 <html data-contrast="more">）：只列要换的颜色，
+  # 其余沿用上面的 light / dark。目标：文字 WCAG 2 AA 4.5:1，控件边界、状态、图形 3:1
+  light-contrast:
+    primary: rosewater-420
+    blush.solid: rosewater-420
+    blush.solid-hover: rosewater-450
+    sand.solid: apricot-345
+    ink-secondary: slate-565
+    ink-description: slate-510
+    ink-tertiary: slate-480
+    ink-quaternary: slate-480
+  dark-contrast:
+    primary: rosewater-420
+    blush.solid-hover: rosewater-450
+    ink-quaternary: slate-290
 typography:
   page-title:
     fontFamily: Inter
@@ -239,6 +254,8 @@ elevation:
     control: 0 1px 2.5px {slate-780 4.5%}
     float: 0 14px 34px {slate-780 9%}, 0 2px 8px {slate-780 4%}
     focus: 0 0 0 3px {blush.solid 22%}
+    edge: inset 0 0 0 1px transparent
+    ring: 0 0 0 0 transparent
     scrim: '{slate-780 24%}'
   dark:
     tile: none
@@ -246,7 +263,18 @@ elevation:
     control: 0 1px 3px {slate-815 24%}
     float: 0 16px 38px {slate-815 46%}, 0 2px 8px {slate-815 26%}
     focus: 0 0 0 3px {blush.solid 30%}
+    edge: inset 0 0 0 1px transparent
+    ring: 0 0 0 0 transparent
     scrim: '{slate-815 46%}'
+  # 高对比模式：控件边界（edge，画在输入框、勾选框、开关里面）、选中底外圈（ring）、实色焦点框
+  light-contrast:
+    focus: 0 0 0 2px {primary 100%}
+    edge: inset 0 0 0 1px {slate-365 100%}
+    ring: 0 0 0 1.5px {slate-365 100%}
+  dark-contrast:
+    focus: 0 0 0 2px {primary 100%}
+    edge: inset 0 0 0 1px {slate-385 100%}
+    ring: 0 0 0 1.5px {slate-385 100%}
 components:
   tile:
     backgroundColor: '{colors.tile}'
@@ -366,7 +394,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 - **画布 canvas (#ECEEF5)**：格子之间露出的底色，冷一点的浅灰蓝，是「细缝」的颜色。
 - **格子 tile (#FFFFFF)**：所有内容的承载面。
 - **托盘 tray (#F3F4F9) / 浅底 tile-tint (#EFF1F5) / 凹槽 well (#EFF1F5)**：格子里的第二层。托盘装白色小格；凹槽是输入框、分段控件、次要按钮的底。slot (#E6E9EF) 是凹槽里再深一档的底（托盘内的悬停、开关轨道）。
-- **墨色**：ink #292B36 用于标题和正文；ink-secondary #5C5F77 用于次要正文；ink-tertiary #85899B 用于标签；ink-quaternary #ACB0BE 只用于占位、单位、禁用，以及**等宽装饰性元信息**（格子右上的等宽标签）。说明文字用 ink-description #6C6F85，比 tertiary 深一档，保证可读。长文正文用 ink-prose #3F4250。
+- **墨色**：ink #292B36 用于标题和正文；ink-secondary #5C5F77 用于次要正文；ink-tertiary #85899B 用于标签；ink-quaternary #ACB0BE 只用于占位、单位、禁用，以及**等宽装饰性元信息**（格子右上的等宽标签）。说明文字用 ink-description #626880，比 tertiary 深两档，在所有浅底上都达到 4.5:1。长文正文用 ink-prose #3F4250。
 - **雾粉 blush**：主色，用于主按钮、选中态、编号、进度、推荐。
 - **暖杏 sand**：完成、已支付、当前状态等「温和的肯定」，以及接近上限这类「留意」。
 - **蔷薇 rose**：超限、逾期、失败、危险操作。
@@ -377,16 +405,27 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 
 深色模式由 `cortado.dark` 决定：默认跟随系统，`<html data-theme="light|dark">` 可以强制指定。深色下格子不加投影。
 
-**对比度（APCA）**：文字对比度按 APCA（WCAG 3 草案里的感知对比度，数值 Lc，0–106，越大越清楚）检查，不用 WCAG 2 的亮度比。WCAG 2 的公式对中等亮度的底不准：雾粉底上白字只算出 3:1，深墨字算出 5.3:1，肉眼看却是白字更清楚；APCA 的结果（白字 Lc 62、深墨字 Lc 47）和肉眼一致。门槛：
+**对比度**：主标准是 WCAG 2 AA（各国无障碍法规引用的都是它），APCA 作辅助。
 
-- 长文正文（`bd-prose` 里）Lc ≥ 75；
-- 其余界面文字（正文、按钮、说明、状态标签、链接）Lc ≥ 60；
-- 大字（≥ 36px，或 ≥ 24px 且字重 ≥ 600）和 ink-tertiary 标签 Lc ≥ 45；
-- ink-quaternary（占位、单位、装饰性元信息）Lc ≥ 30；禁用状态不检查。
+- **WCAG 2 AA**：文字 4.5:1，大字（≥ 24px，或 ≥ 18.66px 且字重 ≥ 700）3:1；控件边界、状态、理解内容必需的图形 3:1。
+- **APCA**（WCAG 3 草案里的感知对比度 Lc）：补 WCAG 2 公式的偏差。WCAG 2 对深色模式的灰字和中等亮度的底不准（深色模式的说明文字按 WCAG 2 有 6.6:1，按 APCA 只有 Lc 52，肉眼也偏暗），所以文字还要满足：长文正文（ink-prose）Lc ≥ 75，界面文字 ≥ 60，大字和 ink-tertiary ≥ 45，ink-quaternary ≥ 30。深色模式的灰阶就是按这组门槛提亮的。
 
-**白字只放在 primary 上**：primary #D27E6C 比 blush.solid 深一档，白字 Lc 62；主按钮文字字重 600，悬停 #B87469（blush.solid-hover）。按钮计数、步骤条当前点、日期范围两端这些「实色底上放字」的地方都用 primary；不放字的进度条、星轨环、圆点、开关继续用 blush.solid #DC8A78。深色模式的灰阶按同样的门槛各提亮了一档（见 `cortado.dark`）。蔷薇墨字放在 rose.fill 上只有 Lc 58：需要在蔷薇底上放字时，底色用 `color-mix(in srgb, var(--bd-rose-fill) 70%, var(--bd-rose-soft))`（头像、日程事件就是这样）。
+**默认外观与高对比模式**（和 Apple 系统界面的做法一样）：默认外观保留这套柔和的配色，有三处有意低于 4.5:1；系统打开「增强对比度」（`prefers-contrast: more`），或页面写 `<html data-contrast="more">` 时切换到高对比模式，完全达到 WCAG 2 AA。`data-contrast="normal"` 可以在页面上关掉它。
 
-APCA 还不是正式标准，各国无障碍法规（如欧盟 EN 301 549、美国 Section 508）目前引用的仍是 WCAG 2.x AA。按 WCAG 2 算，主按钮白字是 3.03:1、ink-tertiary 在浅底上约 3.2:1，`pnpm lint:design`（按 WCAG 2 计算）会对主按钮报对比度警告，这是预期的。必须通过 WCAG 2 审核的产品，把主按钮改用 blush-fill 底 + blush-ink 字。
+|                                                          | 默认外观                   | 高对比模式（`cortado.*-contrast`、`elevation.*-contrast`） |
+| -------------------------------------------------------- | -------------------------- | ---------------------------------------------------------- |
+| 主色 primary（主按钮、按钮计数、步骤条当前点、日期两端） | #C47364 + 白字 600，3.51:1 | #AD6256，4.51:1；进度条、开关这些图形也用它（浅色）        |
+| 标签 ink-tertiary                                        | #85899B，约 3.1–3.5:1      | 与说明同深，≥ 4.5:1                                        |
+| 单位、占位、右上标签 ink-quaternary                      | #ACB0BE，约 2:1            | 与标签同深，≥ 4.5:1                                        |
+| 输入框、勾选框、开关的边界                               | 没有（零描边）             | 1px 内边界（`--bd-shadow-edge`），3:1                      |
+| 分段控件、页签、侧栏的选中底                             | 只靠底色                   | 加 1.5px 外圈（`--bd-shadow-ring`），3:1                   |
+| 焦点                                                     | 22% 雾粉光晕               | 2px 实色主色框                                             |
+
+其余文字（正文、次要正文、说明、长文、状态标签、链接）在默认外观里也必须达到 4.5:1。`blora check` 对默认外观按以上规则检查，三处有意的例外只报提醒；再在高对比模式下各查一轮浅色、深色，必须完全达标。写组件时：边界、选中底这类「平时不画」的东西用 `--bd-shadow-edge` / `--bd-shadow-ring`，平时它们是透明的。
+
+**白字只放在 primary 上**：按钮计数、步骤条当前点、日期范围两端这些「实色底上放字」的地方都用 primary；不放字的进度条、星轨环、圆点、开关用 blush.solid #DC8A78。主按钮悬停 #BA6A5B（blush.solid-hover）。蔷薇墨字放在 rose.fill 上 APCA 只有 Lc 58：需要在蔷薇底上放字时，底色用 `color-mix(in srgb, var(--bd-rose-fill) 70%, var(--bd-rose-soft))`（头像、日程事件就是这样）。
+
+`pnpm lint:design`（Google design.md lint，只认默认外观）会对主按钮报对比度警告，这是预期的。
 
 `blush.solid`、`seam`、`dash` 等颜色没有被下面的 `components` 引用，用于圆点、进度条、细缝和拖放区，lint 的 orphaned-tokens 警告可以忽略。
 
@@ -840,7 +879,7 @@ APCA 还不是正式标准，各国无障碍法规（如欧盟 EN 301 549、美�
 
 ### 按钮
 
-`bd-button`：胶囊形，高 35；小号 29（`data-size="sm"`），大号 40（`data-size="lg"`）。变体 `data-variant`：`primary` 雾粉实心（primary 底 + 白字，字重 600）；`blush` 次主（雾粉 fill）；`sand` 暖杏辅助；`surface` 中性（凹槽底，默认，可不写）；`elevated` 浮起（白底 + 浅投影，用在凹槽里）；`ghost` 轻量（透明）；`rose` 危险。只有图标时加 `data-shape="icon"` 并写 `aria-label`。一个格子里最多一个实心主按钮。
+`bd-button`：胶囊形，高 35；小号 29（`data-size="sm"`），大号 40（`data-size="lg"`）。变体 `data-variant`：`primary` 雾粉实心（primary 底 + 白字，字重 600；高对比模式下更深一档）；`blush` 次主（雾粉 fill）；`sand` 暖杏辅助；`surface` 中性（凹槽底，默认，可不写）；`elevated` 浮起（白底 + 浅投影，用在凹槽里）；`ghost` 轻量（透明）；`rose` 危险。只有图标时加 `data-shape="icon"` 并写 `aria-label`。一个格子里最多一个实心主按钮。
 
 - 忙碌：`aria-busy="true"`，图标换成转圈的 `<svg data-icon data-spin>`；禁用：`disabled`。
 - 计数：按钮里放 `<span data-part="count">3</span>`；快捷键：放一个 `bd-kbd`；未读提醒：按钮上写 `data-dot`，右上角一个雾粉小点。
@@ -942,7 +981,7 @@ APCA 还不是正式标准，各国无障碍法规（如欧盟 EN 301 549、美�
 
 ### 检查
 
-`blora check <网址或目录>`（npm 包 `@bloret-crew/blora-check`）在 1380 / 1024 / 375 三个宽度、浅色和深色下检查：空白预算、压缩、光晕裁切、原生外观、写死颜色、渐变与描边、对比度（APCA Lc）、选中底对齐、横向溢出、移动端点击区域（至少 24 × 24，WCAG 2.2 AA）、减少动效，并读 HTML 源码检查写法（原生元素、`title`、`alert()`、多个组件类、状态类名、不存在的组件）。失败时指出是哪个格子、违反本文哪一节；`--screenshots` 给每个问题截图。
+`blora check <网址或目录>`（npm 包 `@bloret-crew/blora-check`）在 1380 / 1024 / 375 三个宽度、浅色和深色下检查：空白预算、压缩、光晕裁切、原生外观、写死颜色、渐变与描边、对比度（WCAG 2 AA + APCA，另查一轮高对比模式）、选中底对齐、横向溢出、移动端点击区域（至少 24 × 24，WCAG 2.2 AA）、减少动效，并读 HTML 源码检查写法（原生元素、`title`、`alert()`、多个组件类、状态类名、不存在的组件）。失败时指出是哪个格子、违反本文哪一节；`--screenshots` 给每个问题截图。
 
 - 本文记录过的已知问题（雾粉实色底上的白字、浅底上的说明文字）作为提醒列出，不算失败。
 - 确实需要例外时，在元素或祖先上写 `data-bd-allow="规则名"`；报告会计数，先考虑改构图。

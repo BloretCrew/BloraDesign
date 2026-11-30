@@ -11,7 +11,8 @@
     opacity: 0;
     pointer-events: none;
     background: var(--bd-glide-bg, var(--bd-blush-soft));
-    box-shadow: var(--bd-glide-shadow, none);
+    /* ring：高对比模式下选中底的外圈（平时透明）；外圈在遮罩的裁切范围外，所以看得见 */
+    box-shadow: var(--bd-shadow-ring), var(--bd-glide-shadow, 0 0 transparent);
     transition:
       transform var(--bd-duration) var(--bd-ease-out),
       width var(--bd-duration) var(--bd-ease-out),

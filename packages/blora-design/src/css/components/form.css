@@ -77,6 +77,8 @@
     min-width: 0;
     border-radius: var(--bd-radius-control);
     background: var(--bd-well);
+    /* 高对比模式下的边界（平时透明，DESIGN.md · Colors · 高对比模式） */
+    box-shadow: var(--bd-shadow-edge);
     color: var(--bd-ink);
     transition:
       background-color var(--bd-duration-hover) ease,
@@ -203,6 +205,7 @@
       height: 38px;
       padding: 0 11px;
       background: var(--bd-slot);
+      box-shadow: var(--bd-shadow-edge);
       color: var(--bd-ink-secondary);
       font-family: var(--bd-font-mono);
       font-size: 12.5px;
