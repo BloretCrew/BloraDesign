@@ -145,7 +145,7 @@
     }
 
     [data-part='day']:is([data-state='start'], [data-state='end'], [data-state='single']) {
-      background: var(--bd-blush-solid);
+      background: var(--bd-primary);
       font-weight: 600;
       color: var(--bd-on-primary);
     }

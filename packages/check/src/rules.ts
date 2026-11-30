@@ -42,8 +42,8 @@ export const RULES: RuleInfo[] = [
   { id: 'border', title: '画了描边或轮廓线', section: 'Overview（零描边）', kind: 'browser' },
   {
     id: 'contrast',
-    title: '文字对比度不够',
-    section: 'Colors · 已知问题（对比度）',
+    title: '文字对比度不够（APCA Lc）',
+    section: 'Colors · 对比度',
     kind: 'browser',
   },
   {

@@ -7,7 +7,7 @@ description: >-
   外角 20、缝角 6；雾粉 / 暖杏 / 蔷薇三组柔色表达状态；用编号、托盘、星轨环和等宽字
   建立精致感。框架：npm 包 @bloret-crew/blora-design（一份 CSS + 一个自动接管的运行时）。
 colors:
-  primary: '#DC8A78'
+  primary: '#D27E6C'
   on-primary: '#FFFFFF'
   ink: '#292B36'
   ink-secondary: '#5C5F77'
@@ -28,7 +28,7 @@ colors:
   dash: '#D7D5E2'
   blush:
     solid: '#DC8A78'
-    solid-hover: '#D27E6C'
+    solid-hover: '#B87469'
     track: '#E0A39A'
     fill: '#F2D5CF'
     fill-hover: '#F0C6C6'
@@ -51,7 +51,7 @@ colors:
 # 并检查 light 一栏的色值与上面 colors 完全一致。键名是 colors 里的路径（blush.solid）
 cortado:
   light:
-    primary: rosewater-285
+    primary: rosewater-320
     on-primary: slate-0
     ink: slate-710
     ink-secondary: slate-510
@@ -71,7 +71,7 @@ cortado:
     float: slate-0
     dash: slate-125
     blush.solid: rosewater-285
-    blush.solid-hover: rosewater-320
+    blush.solid-hover: rosewater-370
     blush.track: rosewater-230
     blush.fill: rosewater-105
     blush.fill-hover: rosewater-140
@@ -89,14 +89,14 @@ cortado:
     rose.soft: flamingo-60
     rose.ink: flamingo-510
   dark:
-    primary: rosewater-285
+    primary: rosewater-320
     on-primary: slate-0
     ink: slate-50
-    ink-secondary: slate-220
-    ink-tertiary: slate-380
-    ink-quaternary: slate-505
-    ink-description: slate-270
-    ink-prose: slate-155
+    ink-secondary: slate-155
+    ink-tertiary: slate-290
+    ink-quaternary: slate-385
+    ink-description: slate-195
+    ink-prose: slate-125
     canvas: slate-800
     seam: slate-775
     tile: slate-745
@@ -109,7 +109,7 @@ cortado:
     float: slate-705
     dash: slate-605
     blush.solid: rosewater-285
-    blush.solid-hover: rosewater-250
+    blush.solid-hover: rosewater-370
     blush.track: rosewater-370
     blush.fill: rosewater-675
     blush.fill-hover: rosewater-635
@@ -377,11 +377,16 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 
 深色模式由 `cortado.dark` 决定：默认跟随系统，`<html data-theme="light|dark">` 可以强制指定。深色下格子不加投影。
 
-**已知问题（对比度）**：按 WCAG AA（正文 4.5:1）检查，主按钮白字在雾粉 #DC8A78 上只有 2.64:1；ink-tertiary #85899B 在浅底上约 3.2:1。2026-11-27 比较过四种方案（加深字色、加深底色、改柔和主按钮），视觉上都不如现状，**暂时保持白字 + 雾粉实色底**，等 3.0 全部完成后再统一调整。在此之前：
+**对比度（APCA）**：文字对比度按 APCA（WCAG 3 草案里的感知对比度，数值 Lc，0–106，越大越清楚）检查，不用 WCAG 2 的亮度比。WCAG 2 的公式对中等亮度的底不准：雾粉底上白字只算出 3:1，深墨字算出 5.3:1，肉眼看却是白字更清楚；APCA 的结果（白字 Lc 62、深墨字 Lc 47）和肉眼一致。门槛：
 
-- 主按钮文字至少 13.5px、字重 540，且同一格子只放一个主按钮；
-- tertiary 只用于 12px 以上的标签，不用于正文；
-- 需要满足无障碍标准的产品，把主按钮改用 blush-fill 底 + blush-ink 字。
+- 长文正文（`bd-prose` 里）Lc ≥ 75；
+- 其余界面文字（正文、按钮、说明、状态标签、链接）Lc ≥ 60；
+- 大字（≥ 36px，或 ≥ 24px 且字重 ≥ 600）和 ink-tertiary 标签 Lc ≥ 45；
+- ink-quaternary（占位、单位、装饰性元信息）Lc ≥ 30；禁用状态不检查。
+
+**白字只放在 primary 上**：primary #D27E6C 比 blush.solid 深一档，白字 Lc 62；主按钮文字字重 600，悬停 #B87469（blush.solid-hover）。按钮计数、步骤条当前点、日期范围两端这些「实色底上放字」的地方都用 primary；不放字的进度条、星轨环、圆点、开关继续用 blush.solid #DC8A78。深色模式的灰阶按同样的门槛各提亮了一档（见 `cortado.dark`）。蔷薇墨字放在 rose.fill 上只有 Lc 58：需要在蔷薇底上放字时，底色用 `color-mix(in srgb, var(--bd-rose-fill) 70%, var(--bd-rose-soft))`（头像、日程事件就是这样）。
+
+APCA 还不是正式标准，各国无障碍法规（如欧盟 EN 301 549、美国 Section 508）目前引用的仍是 WCAG 2.x AA。按 WCAG 2 算，主按钮白字是 3.03:1、ink-tertiary 在浅底上约 3.2:1，`pnpm lint:design`（按 WCAG 2 计算）会对主按钮报对比度警告，这是预期的。必须通过 WCAG 2 审核的产品，把主按钮改用 blush-fill 底 + blush-ink 字。
 
 `blush.solid`、`seam`、`dash` 等颜色没有被下面的 `components` 引用，用于圆点、进度条、细缝和拖放区，lint 的 orphaned-tokens 警告可以忽略。
 
@@ -835,7 +840,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 
 ### 按钮
 
-`bd-button`：胶囊形，高 35；小号 29（`data-size="sm"`），大号 40（`data-size="lg"`）。变体 `data-variant`：`primary` 雾粉实心；`blush` 次主（雾粉 fill）；`sand` 暖杏辅助；`surface` 中性（凹槽底，默认，可不写）；`elevated` 浮起（白底 + 浅投影，用在凹槽里）；`ghost` 轻量（透明）；`rose` 危险。只有图标时加 `data-shape="icon"` 并写 `aria-label`。一个格子里最多一个实心主按钮。
+`bd-button`：胶囊形，高 35；小号 29（`data-size="sm"`），大号 40（`data-size="lg"`）。变体 `data-variant`：`primary` 雾粉实心（primary 底 + 白字，字重 600）；`blush` 次主（雾粉 fill）；`sand` 暖杏辅助；`surface` 中性（凹槽底，默认，可不写）；`elevated` 浮起（白底 + 浅投影，用在凹槽里）；`ghost` 轻量（透明）；`rose` 危险。只有图标时加 `data-shape="icon"` 并写 `aria-label`。一个格子里最多一个实心主按钮。
 
 - 忙碌：`aria-busy="true"`，图标换成转圈的 `<svg data-icon data-spin>`；禁用：`disabled`。
 - 计数：按钮里放 `<span data-part="count">3</span>`；快捷键：放一个 `bd-kbd`；未读提醒：按钮上写 `data-dot`，右上角一个雾粉小点。
@@ -937,7 +942,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 
 ### 检查
 
-`blora check <网址或目录>`（npm 包 `@bloret-crew/blora-check`）在 1380 / 1024 / 375 三个宽度、浅色和深色下检查：空白预算、压缩、光晕裁切、原生外观、写死颜色、渐变与描边、对比度、选中底对齐、横向溢出、移动端点击区域（至少 24 × 24，WCAG 2.2 AA）、减少动效，并读 HTML 源码检查写法（原生元素、`title`、`alert()`、多个组件类、状态类名、不存在的组件）。失败时指出是哪个格子、违反本文哪一节；`--screenshots` 给每个问题截图。
+`blora check <网址或目录>`（npm 包 `@bloret-crew/blora-check`）在 1380 / 1024 / 375 三个宽度、浅色和深色下检查：空白预算、压缩、光晕裁切、原生外观、写死颜色、渐变与描边、对比度（APCA Lc）、选中底对齐、横向溢出、移动端点击区域（至少 24 × 24，WCAG 2.2 AA）、减少动效，并读 HTML 源码检查写法（原生元素、`title`、`alert()`、多个组件类、状态类名、不存在的组件）。失败时指出是哪个格子、违反本文哪一节；`--screenshots` 给每个问题截图。
 
 - 本文记录过的已知问题（雾粉实色底上的白字、浅底上的说明文字）作为提醒列出，不算失败。
 - 确实需要例外时，在元素或祖先上写 `data-bd-allow="规则名"`；报告会计数，先考虑改构图。

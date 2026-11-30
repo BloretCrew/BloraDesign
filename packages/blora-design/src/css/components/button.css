@@ -45,6 +45,8 @@
     --bd-button-bg: var(--bd-primary);
     --bd-button-bg-hover: var(--bd-blush-solid-hover);
     --bd-button-ink: var(--bd-on-primary);
+
+    font-weight: 600;
   }
 
   .bd-button[data-variant='blush'] {
@@ -124,7 +126,7 @@
     height: 19px;
     padding: 0 5px;
     border-radius: var(--bd-radius-pill);
-    background: var(--bd-blush-solid);
+    background: var(--bd-primary);
     color: var(--bd-on-primary);
     font-family: var(--bd-font-mono);
     font-size: 11px;

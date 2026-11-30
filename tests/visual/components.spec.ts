@@ -69,6 +69,24 @@ async function measureOn(page: Page, url: string, items: Item[]) {
   }, items);
 }
 
+// 和参考页有意不同（第 ⑤ 阶段改按 APCA 检查对比度，DESIGN.md · Colors · 对比度）：
+// 放白字的雾粉实色底换成 primary #D27E6C，主按钮字重 600。只放过这些值，别的差异照常报错
+const RW = 'rgb(210, 126, 108)';
+const INTENDED: Record<string, string> = {
+  '主按钮.backgroundColor': RW,
+  '主按钮.fontWeight': '600',
+  '按钮里的计数.backgroundColor': RW,
+  '步骤 · 圆点.backgroundColor': RW,
+  '分裂按钮 · 主.backgroundColor': RW,
+  '日历 · 起点.backgroundColor': RW,
+  '日历 · 终点.backgroundColor': RW,
+};
+const unintended = (lines: string[]): string[] =>
+  lines.filter((line) => {
+    const m = line.match(/^\.(.+?): 参考 .*，框架 (.*)$/);
+    return !(m && INTENDED[m[1]!] === m[2]);
+  });
+
 test('组件与参考页一致', async ({ page }) => {
   // 约 190 组、十几个页面，CI 机器较慢时会超过默认的 30 秒
   test.setTimeout(120_000);
@@ -101,5 +119,5 @@ test('组件与参考页一致', async ({ page }) => {
     (p) => `${p.name}: ${!ref[p.name] ? '参考页' : '示例页'}找不到可见的元素`,
   );
   expect(missing).toEqual([]);
-  expect(diff(ref, ours)).toEqual([]);
+  expect(unintended(diff(ref, ours))).toEqual([]);
 });

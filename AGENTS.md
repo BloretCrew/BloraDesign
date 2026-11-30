@@ -50,7 +50,7 @@ pnpm check:site   # 用 blora check 检查文档站全部页面（组件的实�
 pnpm verify       # CI 跑的全套：build → 文档站 → lint → typecheck → test → 浏览器测试 → blora check（示例页和文档站）
 ```
 
-提交前跑 `pnpm verify`。改 DESIGN.md 后，`pnpm lint:design` 允许出现 orphaned-tokens 警告和主按钮对比度警告（已知问题），不允许出现错误。
+提交前跑 `pnpm verify`。改 DESIGN.md 后，`pnpm lint:design` 允许出现 orphaned-tokens 警告和主按钮对比度警告（这个 lint 按 WCAG 2 计算；本仓库的对比度标准是 APCA，见 DESIGN.md · Colors · 对比度），不允许出现错误。
 
 ## 发布
 

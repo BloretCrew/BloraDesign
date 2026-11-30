@@ -1,5 +1,5 @@
 // 运行 Google design.md lint，只输出摘要。
-// 允许的已知警告：orphaned-tokens（颜色用于圆点、细缝等，不被 components 引用）、主按钮对比度（DESIGN.md · Colors · 已知问题），
+// 允许的已知警告：orphaned-tokens（颜色用于圆点、细缝等，不被 components 引用）、主按钮对比度（lint 按 WCAG 2 计算，本仓库按 APCA，见 DESIGN.md · Colors · 对比度），
 // 以及 Blora 自己的扩展键（cortado、fonts、motion、elevation）被标记为「不认识的键」。
 // 出现错误或其他警告时退出码为 1。
 import { execFileSync } from 'node:child_process';

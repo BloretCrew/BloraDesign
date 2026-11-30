@@ -344,24 +344,30 @@ export function pageChecks(opt: PageCheckOptions): RawViolation[] {
   if (want('contrast')) {
     const rootStyle = getComputedStyle(document.documentElement);
     const token = (n: string): RGBA | null => resolve(rootStyle.getPropertyValue(n).trim());
-    const aux = [token('--bd-ink-tertiary'), token('--bd-ink-quaternary')].filter(
-      Boolean,
-    ) as RGBA[];
-    const desc = token('--bd-ink-description');
-    const onPrimary = token('--bd-on-primary');
-    const blushSolid = token('--bd-blush-solid');
+    const tertiary = token('--bd-ink-tertiary');
+    const quaternary = token('--bd-ink-quaternary');
+    const prose = token('--bd-ink-prose');
     const same = (a: RGBA | null, b: RGBA | null): boolean =>
       !!a &&
       !!b &&
       Math.abs(a[0] - b[0]) < 2 &&
       Math.abs(a[1] - b[1]) < 2 &&
       Math.abs(a[2] - b[2]) < 2;
-    const lum = (c: RGBA): number => {
-      const f = (v: number): number => {
-        const s = v / 255;
-        return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    // APCA（WCAG 3 草案的感知对比度，0.0.98G-4g 常数）：返回 Lc 的绝对值，0–106
+    const apca = (text: RGBA, bg: RGBA): number => {
+      const y = (c: RGBA): number => {
+        const v =
+          0.2126729 * (c[0] / 255) ** 2.4 +
+          0.7151522 * (c[1] / 255) ** 2.4 +
+          0.072175 * (c[2] / 255) ** 2.4;
+        return v > 0.022 ? v : v + (0.022 - v) ** 1.414;
       };
-      return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+      const yt = y(text);
+      const yb = y(bg);
+      if (Math.abs(yb - yt) < 0.0005) return 0;
+      const s = yb > yt ? (yb ** 0.56 - yt ** 0.57) * 1.14 : (yb ** 0.65 - yt ** 0.62) * 1.14;
+      if (Math.abs(s) < 0.1) return 0;
+      return (Math.abs(s) - 0.027) * 100;
     };
     const over = (top: RGBA, bottom: RGBA): RGBA => {
       const a = top[3];
@@ -405,22 +411,28 @@ export function pageChecks(opt: PageCheckOptions): RawViolation[] {
       if (!fg) continue;
       const bg = backdrop(el);
       const text = over(fg, bg);
-      const l1 = lum(text);
-      const l2 = lum(bg);
-      const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      const lc = apca(text, bg);
       const size = parseFloat(cs.fontSize);
-      const large = size >= 24 || (size >= 18.66 && +cs.fontWeight >= 600);
-      // tertiary / quaternary 是辅助文字（标签、元信息、编号），按 DESIGN.md 只用在小标签上
-      const auxText = aux.some((a) => same(a, fg));
-      const need = auxText ? 2 : large ? 3 : 4.5;
-      if (ratio + 0.005 >= need) continue;
-      const label = `「${ownText(el).slice(0, 16)}」对比度 ${ratio.toFixed(2)}，需要 ${need}${auxText ? '（辅助文字）' : ''}`;
-      // 已知问题（DESIGN.md · Colors · 已知问题）：雾粉实色底上的白字；说明文字放在浅底上（约 4.2）
-      if (same(fg, onPrimary) && same(bg, blushSolid))
-        report('contrast', el, `${label}（已知问题：雾粉实色底白字）`, 'warn');
-      else if (same(fg, desc) && ratio >= 4)
-        report('contrast', el, `${label}（已知问题：浅底上的说明文字）`, 'warn');
-      else report('contrast', el, label);
+      const weight = +cs.fontWeight;
+      // 门槛（DESIGN.md · Colors · 对比度）：长文正文（ink-prose）75，界面文字 60，大字和 tertiary 标签 45，quaternary 占位 / 单位 / 装饰元信息 30
+      const large = size >= 36 || (size >= 24 && weight >= 600);
+      const role = same(fg, quaternary)
+        ? 'quaternary'
+        : same(fg, tertiary)
+          ? 'tertiary'
+          : large
+            ? '大字'
+            : same(fg, prose)
+              ? '长文'
+              : '';
+      const need =
+        role === 'quaternary' ? 30 : role === 'tertiary' || role === '大字' ? 45 : role ? 75 : 60;
+      if (lc + 0.05 >= need) continue;
+      report(
+        'contrast',
+        el,
+        `「${ownText(el).slice(0, 16)}」感知对比度 Lc ${lc.toFixed(1)}，需要 ${need}${role ? `（${role}）` : ''}`,
+      );
     }
   }
 

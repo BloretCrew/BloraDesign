@@ -121,7 +121,8 @@
   }
 
   .bd-avatar[data-tone='rose'] {
-    --bd-avatar-bg: var(--bd-rose-fill);
+    /* 蔷薇墨字在 rose.fill 上 Lc 58，略浅一点到 62（DESIGN.md · Colors · 对比度） */
+    --bd-avatar-bg: color-mix(in srgb, var(--bd-rose-fill) 70%, var(--bd-rose-soft));
     --bd-avatar-ink: var(--bd-rose-ink);
   }
 

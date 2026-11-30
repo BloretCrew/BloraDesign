@@ -25,7 +25,7 @@ blora rules                                     # 列出全部规则
 | `native-ui`          | 没有原生外观：`appearance`、`<select>`、日期框、`<summary>` 三角、原生滚动条、`title`             |
 | `hard-color`         | 计算后的颜色都能在 `--bd-*` 变量（或它们的半透明、混合）里找到                                    |
 | `gradient`、`border` | 不用渐变，不画描边和 outline                                                                      |
-| `contrast`           | 正文 ≥ 4.5，大字 ≥ 3，辅助文字（tertiary / quaternary）≥ 2                                        |
+| `contrast`           | APCA 感知对比度 Lc：长文 ≥ 75，界面文字 ≥ 60，大字和 tertiary ≥ 45，quaternary ≥ 30               |
 | `glide`              | 选中滑块和选中项完全重合                                                                          |
 | `overflow`           | 页面不横向滚动，文字不溢出容器                                                                    |
 | `tap-target`         | 手机上可点击区域至少 24 × 24（WCAG 2.2 AA）                                                       |

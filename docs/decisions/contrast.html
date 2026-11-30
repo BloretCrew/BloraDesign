@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>主按钮对比度：更多方案</title>
+    <link rel="stylesheet" href="../../packages/blora-design/dist/blora.css" />
+    <script type="module" src="../../packages/blora-design/dist/blora.js"></script>
+    <style>
+      /* 决策页的临时样式：每个方案只换「放文字的雾粉实色底」——主按钮、按钮计数、步骤条当前点 */
+      .dk {
+        color-scheme: dark;
+        --bd-primary: var(--cortado-rosewater-285);
+        --bd-on-primary: var(--cortado-slate-0);
+        --bd-ink: var(--cortado-slate-50);
+        --bd-ink-secondary: var(--cortado-slate-220);
+        --bd-ink-tertiary: var(--cortado-slate-380);
+        --bd-ink-quaternary: var(--cortado-slate-505);
+        --bd-ink-description: var(--cortado-slate-270);
+        --bd-ink-prose: var(--cortado-slate-155);
+        --bd-canvas: var(--cortado-slate-800);
+        --bd-seam: var(--cortado-slate-775);
+        --bd-tile: var(--cortado-slate-745);
+        --bd-tile-tint: var(--cortado-slate-730);
+        --bd-tray: var(--cortado-slate-755);
+        --bd-well: var(--cortado-slate-765);
+        --bd-slot: var(--cortado-slate-670);
+        --bd-slot-hover: var(--cortado-slate-625);
+        --bd-control: var(--cortado-slate-705);
+        --bd-float: var(--cortado-slate-705);
+        --bd-dash: var(--cortado-slate-605);
+        --bd-blush-solid: var(--cortado-rosewater-285);
+        --bd-blush-solid-hover: var(--cortado-rosewater-250);
+        --bd-blush-track: var(--cortado-rosewater-370);
+        --bd-blush-fill: var(--cortado-rosewater-675);
+        --bd-blush-fill-hover: var(--cortado-rosewater-635);
+        --bd-blush-soft: var(--cortado-rosewater-720);
+        --bd-blush-soft-hover: var(--cortado-rosewater-690);
+        --bd-blush-ink: var(--cortado-rosewater-135);
+        --bd-sand-solid: var(--cortado-apricot-255);
+        --bd-sand-fill: var(--cortado-apricot-660);
+        --bd-sand-fill-hover: var(--cortado-apricot-620);
+        --bd-sand-soft: var(--cortado-apricot-715);
+        --bd-sand-ink: var(--cortado-apricot-105);
+        --bd-rose-solid: var(--cortado-flamingo-350);
+        --bd-rose-fill: var(--cortado-flamingo-675);
+        --bd-rose-fill-hover: var(--cortado-flamingo-640);
+        --bd-rose-soft: var(--cortado-flamingo-725);
+        --bd-rose-ink: var(--cortado-flamingo-135);
+        --bd-shadow-tile: none;
+        --bd-shadow-cell: none;
+        --bd-shadow-control: 0 1px 3px color-mix(in srgb, var(--cortado-slate-815) 24%, transparent);
+        --bd-shadow-float:
+          0 16px 38px color-mix(in srgb, var(--cortado-slate-815) 46%, transparent),
+          0 2px 8px color-mix(in srgb, var(--cortado-slate-815) 26%, transparent);
+        --bd-shadow-focus: 0 0 0 3px color-mix(in srgb, var(--bd-blush-solid) 30%, transparent);
+        --bd-scrim: color-mix(in srgb, var(--cortado-slate-815) 46%, transparent);
+        color-scheme: dark;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+      .spec {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px;
+        border-radius: var(--bd-radius-tray);
+        background: var(--bd-tile);
+        box-shadow: inset 0 0 0 6px var(--bd-canvas);
+        padding: 18px;
+        color: var(--bd-ink);
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .spec .bd-steps {
+        grid-auto-columns: minmax(0, 1fr);
+      }
+      .spec .bd-button[data-variant='primary'] {
+        --bd-button-bg: var(--o-bg);
+        --bd-button-bg-hover: var(--o-hover);
+        --bd-button-ink: var(--o-ink);
+        font-weight: var(--o-weight, var(--bd-text-button-weight));
+      }
+      .spec .bd-button[data-variant='primary'] svg {
+        color: var(--o-icon);
+      }
+      .spec :is(.bd-steps, [data-part='count']) {
+        --bd-blush-solid: var(--o-bg);
+        --bd-on-primary: var(--o-ink);
+      }
+      [data-opt='A'] .spec:not(.dk) {
+        --o-bg: #dc8a78;
+        --o-ink: #ffffff;
+        --o-hover: #d27e6c;
+        --o-icon: currentColor;
+      }
+      [data-opt='A'] .spec.dk {
+        --o-bg: #dc8a78;
+        --o-ink: #ffffff;
+        --o-hover: #e79785;
+        --o-icon: currentColor;
+      }
+      [data-opt='E'] .spec:not(.dk) {
+        --o-bg: #292b36;
+        --o-ink: #ffffff;
+        --o-hover: #303446;
+        --o-icon: #dc8a78;
+      }
+      [data-opt='E'] .spec.dk {
+        --o-bg: #eceef6;
+        --o-ink: #20222c;
+        --o-hover: #dce0e8;
+        --o-icon: #824b43;
+      }
+      [data-opt='F'] .spec:not(.dk) {
+        --o-bg: #824b43;
+        --o-ink: #ffffff;
+        --o-hover: #764038;
+        --o-icon: currentColor;
+      }
+      [data-opt='F'] .spec.dk {
+        --o-bg: #dc8a78;
+        --o-ink: #20222c;
+        --o-hover: #e79785;
+        --o-icon: currentColor;
+      }
+      [data-opt='G'] .spec:not(.dk) {
+        --o-bg: #c2553f;
+        --o-ink: #ffffff;
+        --o-hover: #b04a35;
+        --o-icon: currentColor;
+      }
+      [data-opt='G'] .spec.dk {
+        --o-bg: #c2553f;
+        --o-ink: #ffffff;
+        --o-hover: #b04a35;
+        --o-icon: currentColor;
+      }
+      [data-opt='H'] .spec:not(.dk) {
+        --o-bg: #dc8a78;
+        --o-ink: #472119;
+        --o-hover: #d27e6c;
+        --o-icon: currentColor;
+      }
+      [data-opt='H'] .spec.dk {
+        --o-bg: #dc8a78;
+        --o-ink: #472119;
+        --o-hover: #e79785;
+        --o-icon: currentColor;
+      }
+      [data-opt='I'] .spec:not(.dk) {
+        --o-bg: #d27e6c;
+        --o-ink: #ffffff;
+        --o-hover: #c87563;
+        --o-icon: currentColor;
+        --o-weight: 600;
+      }
+      [data-opt='I'] .spec.dk {
+        --o-bg: #d27e6c;
+        --o-ink: #ffffff;
+        --o-hover: #c87563;
+        --o-icon: currentColor;
+        --o-weight: 600;
+      }
+      [data-opt='C4'] .spec:not(.dk) {
+        --o-bg: #b36c60;
+        --o-ink: #ffffff;
+        --o-hover: #a96357;
+        --o-icon: currentColor;
+      }
+      [data-opt='C4'] .spec.dk {
+        --o-bg: #b36c60;
+        --o-ink: #ffffff;
+        --o-hover: #a96357;
+        --o-icon: currentColor;
+      }
+      [data-opt='B'] .spec:not(.dk) {
+        --o-bg: #dc8a78;
+        --o-ink: #292b36;
+        --o-hover: #d27e6c;
+        --o-icon: currentColor;
+      }
+      [data-opt='B'] .spec.dk {
+        --o-bg: #dc8a78;
+        --o-ink: #292b36;
+        --o-hover: #e79785;
+        --o-icon: currentColor;
+      }
+      [data-opt='C'] .spec:not(.dk) {
+        --o-bg: #a9645a;
+        --o-ink: #ffffff;
+        --o-hover: #9a5a51;
+        --o-icon: currentColor;
+      }
+      [data-opt='C'] .spec.dk {
+        --o-bg: #a9645a;
+        --o-ink: #ffffff;
+        --o-hover: #9a5a51;
+        --o-icon: currentColor;
+      }
+      [data-opt='D'] .spec:not(.dk) {
+        --o-bg: var(--bd-blush-fill);
+        --o-ink: var(--bd-blush-ink);
+        --o-hover: var(--bd-blush-fill-hover);
+        --o-icon: currentColor;
+      }
+      [data-opt='D'] .spec.dk {
+        --o-bg: var(--bd-blush-fill);
+        --o-ink: var(--bd-blush-ink);
+        --o-hover: var(--bd-blush-fill-hover);
+        --o-icon: currentColor;
+      }
+      .cr {
+        font-family: var(--bd-font-mono);
+        font-size: 12px;
+        color: var(--bd-ink-tertiary);
+      }
+      .cr b {
+        color: var(--bd-ink);
+        font-weight: 600;
+      }
+      .note {
+        font-size: 13px;
+        color: var(--bd-ink-description);
+      }
+      [data-cols='3'] .pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .opt {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <svg hidden>
+      <symbol
+        id="i-plus"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </symbol>
+    </svg>
+    <main class="bd-page" style="max-width: 1320px; margin: 12px auto; padding: 0 12px">
+      <header class="bd-tile" data-variant="page">
+        <p data-part="eyebrow">Contrast · options</p>
+        <h1>主按钮对比度：更多方案</h1>
+        <p>
+          现在白字在雾粉上只有 2.64:1，正文要求
+          4.5:1。每个方案左边浅色、右边深色；只换「放文字的雾粉实色底」：主按钮、按钮计数、步骤条当前点。进度条、星轨环、圆点这些不放字的地方都保持雾粉。可以把鼠标放到主按钮上看悬停色。
+        </p>
+      </header>
+      <section class="bd-mosaic" data-cols="3">
+        <article class="bd-tile opt" data-opt="I">
+          <header class="bd-head">
+            <h2>I · 折中 3:1</h2>
+            <p>底色换成现在的悬停色 #D27E6C，白字加粗到 600</p>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">新</span></div>
+          </header>
+          <div class="pair">
+            <div class="spec">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+            <div class="spec dk">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">
+            WCAG 浅色 <b>3.03</b> : 1 · 深色 <b>3.03</b> : 1 · 不达标（正文要求 4.5）<br />感知对比度
+            APCA Lc 浅色 <b>62</b> · 深色 <b>62</b>（越大越清楚；按钮文字建议 ≥ 60）
+          </p>
+          <p class="note">
+            看起来和现状几乎一样。只达到 3:1（WCAG 对大字和图形的要求），正文 4.5
+            仍不达标，只能算「改善」。
+          </p>
+        </article>
+        <article class="bd-tile opt" data-opt="C4">
+          <header class="bd-head">
+            <h2>C4 · 加深到 4:1</h2>
+            <p>和 C 同一方向加深，停在 4:1：#B36C60 + 白字</p>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">新</span></div>
+          </header>
+          <div class="pair">
+            <div class="spec">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+            <div class="spec dk">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">
+            WCAG 浅色 <b>4.02</b> : 1 · 深色 <b>4.02</b> : 1 · 不达标（正文要求 4.5）<br />感知对比度
+            APCA Lc 浅色 <b>73</b> · 深色 <b>73</b>（越大越清楚；按钮文字建议 ≥ 60）
+          </p>
+          <p class="note">
+            介于 I 和 C 之间。悬停色正好落在 C 附近。比 C 浅一档；4:1 达到 3:1 的大字标准，离正文
+            4.5 还差一点。需要在 Cortado 新增一档。
+          </p>
+        </article>
+        <article class="bd-tile opt" data-opt="C">
+          <header class="bd-head">
+            <h2>C · 加深底色</h2>
+            <p>只降亮度到白字达标</p>
+            <div data-part="end"><span class="bd-pill">11-27 看过</span></div>
+          </header>
+          <div class="pair">
+            <div class="spec">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+            <div class="spec dk">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">
+            WCAG 浅色 <b>4.51</b> : 1 · 深色 <b>4.51</b> : 1 · 达标（正文要求 4.5）<br />感知对比度
+            APCA Lc 浅色 <b>77</b> · 深色 <b>77</b>（越大越清楚；按钮文字建议 ≥ 60）
+          </p>
+          <p class="note">偏棕。</p>
+        </article>
+      </section>
+      <section class="bd-mosaic" data-cols="2">
+        <article class="bd-tile opt" data-opt="A">
+          <header class="bd-head">
+            <h2>A · 现状</h2>
+            <p>雾粉实色底 + 白字</p>
+            <div data-part="end"><span class="bd-pill">基准</span></div>
+          </header>
+          <div class="pair">
+            <div class="spec">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+            <div class="spec dk">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">
+            WCAG 浅色 <b>2.64</b> : 1 · 深色 <b>2.64</b> : 1 · 不达标（正文要求 4.5）<br />感知对比度
+            APCA Lc 浅色 <b>56</b> · 深色 <b>56</b>（越大越清楚；按钮文字建议 ≥ 60）
+          </p>
+          <p class="note">不达标。作为对照放在第一个。</p>
+        </article>
+        <article class="bd-tile opt" data-opt="E">
+          <header class="bd-head">
+            <h2>E · 墨色主按钮</h2>
+            <p>主按钮用墨色，雾粉退到图标、圆点、进度这些点缀上</p>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">新</span></div>
+          </header>
+          <div class="pair">
+            <div class="spec">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+            <div class="spec dk">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">
+            WCAG 浅色 <b>14.1</b> : 1 · 深色 <b>13.7</b> : 1 · 达标（正文要求 4.5）<br />感知对比度
+            APCA Lc 浅色 <b>104</b> · 深色 <b>93</b>（越大越清楚；按钮文字建议 ≥ 60）
+          </p>
+          <p class="note">
+            对比度最高，也最「克制」；深色模式反过来用浅色胶囊。代价是主按钮不再是粉色，品牌色存在感变弱。全部用现有颜色。
+          </p>
+        </article>
+      </section>
+      <section class="bd-mosaic" data-cols="2">
+        <article class="bd-tile opt" data-opt="F">
+          <header class="bd-head">
+            <h2>F · 酒红底</h2>
+            <p>底色用现有的雾粉墨色 #824B43，白字</p>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">新</span></div>
+          </header>
+          <div class="pair">
+            <div class="spec">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+            <div class="spec dk">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">
+            WCAG 浅色 <b>6.92</b> : 1 · 深色 <b>5.99</b> : 1 · 达标（正文要求 4.5）<br />感知对比度
+            APCA Lc 浅色 <b>89</b> · 深色 <b>50</b>（越大越清楚；按钮文字建议 ≥ 60）
+          </p>
+          <p class="note">
+            还是粉棕一系，比 C 深很多、更沉稳。深色模式里酒红看不清，改成雾粉底 +
+            深字。底色是现有颜色，只新增悬停色。
+          </p>
+        </article>
+        <article class="bd-tile opt" data-opt="G">
+          <header class="bd-head">
+            <h2>G · 珊瑚加深</h2>
+            <p>色相不变，加深的同时提高饱和度，白字刚好达标</p>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">新</span></div>
+          </header>
+          <div class="pair">
+            <div class="spec">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+            <div class="spec dk">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">
+            WCAG 浅色 <b>4.50</b> : 1 · 深色 <b>4.50</b> : 1 · 达标（正文要求 4.5）<br />感知对比度
+            APCA Lc 浅色 <b>76</b> · 深色 <b>76</b>（越大越清楚；按钮文字建议 ≥ 60）
+          </p>
+          <p class="note">
+            和 C 一样是加深，但 C 只降亮度所以发棕发灰；这里同时加饱和度，颜色更鲜，偏珊瑚 /
+            砖红。需要在 Cortado 新增两档。
+          </p>
+        </article>
+      </section>
+      <section class="bd-mosaic" data-cols="2">
+        <article class="bd-tile opt" data-opt="H">
+          <header class="bd-head">
+            <h2>H · 酒红字</h2>
+            <p>雾粉底不变，字改成同色相的深酒红 #472119</p>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">新</span></div>
+          </header>
+          <div class="pair">
+            <div class="spec">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+            <div class="spec dk">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">
+            WCAG 浅色 <b>5.30</b> : 1 · 深色 <b>5.30</b> : 1 · 达标（正文要求 4.5）<br />感知对比度
+            APCA Lc 浅色 <b>47</b> · 深色 <b>47</b>（越大越清楚；按钮文字建议 ≥ 60）
+          </p>
+          <p class="note">
+            和 B
+            思路一样（底色不动、字变深），但字是带粉的深酒红而不是蓝灰墨色，和底色同一色系，没有 B
+            那种「脏」的感觉。需要新增一档字色。
+          </p>
+        </article>
+        <article class="bd-tile opt" data-opt="B">
+          <header class="bd-head">
+            <h2>B · 深墨字</h2>
+            <p>底色不变，字改成墨色</p>
+            <div data-part="end"><span class="bd-pill">11-27 看过</span></div>
+          </header>
+          <div class="pair">
+            <div class="spec">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+            <div class="spec dk">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">
+            WCAG 浅色 <b>5.32</b> : 1 · 深色 <b>5.32</b> : 1 · 达标（正文要求 4.5）<br />感知对比度
+            APCA Lc 浅色 <b>47</b> · 深色 <b>47</b>（越大越清楚；按钮文字建议 ≥ 60）
+          </p>
+          <p class="note">上次的推荐，当时没选。</p>
+        </article>
+      </section>
+      <section class="bd-mosaic" data-cols="1">
+        <article class="bd-tile opt" data-opt="D">
+          <header class="bd-head">
+            <h2>D · 柔和主按钮</h2>
+            <p>雾粉浅底 + 雾粉墨字</p>
+            <div data-part="end"><span class="bd-pill">11-27 看过</span></div>
+          </header>
+          <div class="pair">
+            <div class="spec">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+            <div class="spec dk">
+              <div class="row">
+                <button type="button" class="bd-button" data-variant="primary">
+                  <svg data-icon width="16" height="16" aria-hidden="true">
+                    <use href="#i-plus" /></svg
+                  >新建实例
+                </button>
+                <button type="button" class="bd-button" data-variant="blush">导入</button>
+                <button type="button" class="bd-button">
+                  待审批<span data-part="count">3</span>
+                </button>
+              </div>
+              <div class="bd-steps">
+                <button type="button"><span data-part="title">校验</span></button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">灰度</span>
+                </button>
+                <button type="button"><span data-part="title">全量</span></button>
+              </div>
+            </div>
+          </div>
+          <p class="cr">
+            WCAG 浅色 <b>5.00</b> : 1 · 深色 <b>8.25</b> : 1 · 达标（正文要求 4.5）<br />感知对比度
+            APCA Lc 浅色 <b>63</b> · 深色 <b>73</b>（越大越清楚；按钮文字建议 ≥ 60）
+          </p>
+          <p class="note">和现在的次主按钮（「导入」）撞了，次主需要另外设计。</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
