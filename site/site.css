@@ -81,3 +81,17 @@
 [data-site='main'] {
   display: contents;
 }
+
+/* 文档里的表格（Markdown 生成的托盘表格）：第一列是短标签，不折行 */
+[data-site='table'] :is(th, td):first-child {
+  white-space: nowrap;
+}
+
+/* 表格里较长的行内代码：在空格处换行，词里面不断开 */
+[data-site='table'] code[data-site='wrap'] {
+  white-space: normal;
+
+  > span {
+    white-space: nowrap;
+  }
+}

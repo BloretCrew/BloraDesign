@@ -199,6 +199,82 @@ const slug = (s, used) => {
 };
 const inline = (text) => marked.parseInline(text);
 
+/* ------------------------------------------------------------------ 表格 */
+
+/** 估算一段文字的显示宽度（px）：中文 13、英文 7.2、等宽代码 7.3 */
+function textWidth(text, code = false) {
+  let w = 0;
+  for (const ch of text)
+    w += /[\u2E80-\u9FFF\uFF00-\uFFEF\u3000-\u303F]/.test(ch) ? 13 : code ? 7.3 : 7.2;
+  return w;
+}
+
+/** 单元格：总宽度，以及不能断开的最长一段（行内代码整段、或者短标签整段） */
+function measureCell(raw) {
+  const plain = raw.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\*\*|__/g, '');
+  // 行内代码在空格处可以换行（属性之间），一段里最长的「词」不能断开
+  const codes = [...plain.matchAll(/`([^`]+)`/g)].flatMap((m) =>
+    m[1].split(' ').map((w) => textWidth(w, true)),
+  );
+  const words = plain
+    .replace(/`[^`]+`/g, ' ')
+    .split(/[\s，、；。：,;]+/)
+    .filter(Boolean)
+    .map((t) => (/^[\x21-\x7E]+$/.test(t) ? textWidth(t) : 0));
+  const total = textWidth(plain.replace(/`/g, ''));
+  // 很短的内容（「2 × 2」「默认 1」）整段不断开
+  return { total, unit: total <= 90 ? total : Math.max(0, ...codes, ...words) };
+}
+
+/**
+ * Markdown 表格 → 托盘表格（bd-table data-variant="tray"）：每行一个白色小格。
+ * 列宽按内容估算：每列至少放得下最长的一段不能断开的内容（行内代码、英文词；第一列是整段标签），
+ * 其余空间按各列文字量分配。整张表放不下时（手机）在 bd-scroll 里横向滚动，不把字挤成竖排。
+ */
+marked.use({
+  renderer: {
+    table(token) {
+      const rows = [token.header, ...token.rows];
+      const cols = token.header.map((_, c) => {
+        const cells = rows.map((r) => measureCell(r[c]?.text ?? ''));
+        const first = c === 0;
+        const min =
+          Math.ceil(
+            Math.max(
+              ...cells.map((m) => (first ? Math.min(m.total, 180) : Math.min(m.unit, 260))),
+              28,
+            ),
+          ) + 26;
+        // 比例只看正文各行（表头只决定最小宽度）
+        const body = cells.slice(1);
+        const weight = Math.max(1, Math.round(Math.max(...body.map((m) => m.total)) / 40));
+        return { min, weight: Math.min(weight, 12) };
+      });
+      const template = cols.map((c) => `minmax(${c.min}px, ${c.weight}fr)`).join(' ');
+      const minWidth = cols.reduce((n, c) => n + c.min, 0) + 10;
+      const cell = (tag, c) => {
+        const align = c.align ? ` data-align="${c.align === 'right' ? 'end' : c.align}"` : '';
+        // 代码在空格处换行、词里面不断开（不在 data- 这样的连字符后面断）
+        const body = this.parser
+          .parseInline(c.tokens)
+          .replace(/<code>([\s\S]*?)<\/code>/g, (_, code) =>
+            code.includes(' ')
+              ? `<code data-site="wrap">${code
+                  .split(' ')
+                  .map((w) => `<span>${w}</span>`)
+                  .join(' ')}</code>`
+              : `<code>${code}</code>`,
+          );
+        return `<${tag}${align}>${body}</${tag}>`;
+      };
+      return `<div class="bd-scroll" data-site="table"><table class="bd-table" data-variant="tray" style="--bd-table-columns: ${template}; min-width: ${minWidth}px">
+<thead><tr>${token.header.map((c) => cell('th', c)).join('')}</tr></thead>
+<tbody>${token.rows.map((r) => `<tr>${r.map((c) => cell('td', c)).join('')}</tr>`).join('\n')}</tbody>
+</table></div>\n`;
+    },
+  },
+});
+
 /** 代码块：bd-code，右上角复制 */
 function codeBlock(text, lang = 'html', caption = lang) {
   return `<figure class="bd-code">

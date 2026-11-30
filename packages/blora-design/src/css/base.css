@@ -49,13 +49,16 @@
     line-height: var(--bd-text-body-leading);
   }
 
-  /* 数值：等宽、表格数字（DESIGN.md · Typography · value-mono） */
+  /* 数值：等宽、表格数字（DESIGN.md · Typography · value-mono）。
+     代码按原样显示：不用等宽字体的连字（JetBrains Mono 会把 -> 、-< 、!= 画成箭头和符号） */
   data,
   code,
   kbd,
-  samp {
+  samp,
+  pre {
     font-family: var(--bd-font-mono);
     font-variant-numeric: tabular-nums;
+    font-variant-ligatures: none;
   }
 
   data {
