@@ -1,7 +1,7 @@
 ---
 title: 写法
 eyebrow: Guide
-summary: 一个元素一个 bd- 类名；变体用 data-*；状态用 ARIA；事件叫 bd-<动作>。图标、运行时接口和在 Vue / React 里怎么用。
+summary: 一个元素一个 bd- 类名；变体用 data-*；状态用 ARIA；事件叫 `bd-<动作>`。图标、运行时接口和在 Vue / React 里怎么用。
 ---
 
 ## 类名和属性

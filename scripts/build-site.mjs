@@ -198,6 +198,14 @@ const slug = (s, used) => {
   return id;
 };
 const inline = (text) => marked.parseInline(text);
+/** 一句话说明（summary）：只认行内 Markdown，反引号外面的 <标签> 当文字显示，不当成 HTML */
+const inlineSummary = (text) =>
+  inline(
+    text
+      .split(/(`[^`]*`)/)
+      .map((part, i) => (i % 2 ? part : part.replace(/</g, '&lt;').replace(/>/g, '&gt;')))
+      .join(''),
+  );
 
 /* ------------------------------------------------------------------ 表格 */
 
@@ -547,7 +555,7 @@ export function build() {
         pageHead({
           eyebrow: (doc.meta.eyebrow ?? '').replace('__VERSION__', `v${PKG.version}`),
           title: esc(doc.meta.title),
-          summary: inline(doc.meta.summary ?? ''),
+          summary: inlineSummary(doc.meta.summary ?? ''),
         }) + withToc(toc, fixLinks(html, depth)),
     });
     writeFileSync(join(OUT, name === 'index' ? 'index.html' : `guides/${name}.html`), page);
@@ -587,7 +595,7 @@ export function build() {
         pageHead({
           eyebrow: esc(group),
           title: `${esc(meta.title)} <code>bd-${esc(name)}</code>`,
-          summary: inline(meta.summary ?? ''),
+          summary: inlineSummary(meta.summary ?? ''),
           end: `<a class="bd-button" data-variant="ghost" href="${name}.md">${icon('file-text', 14)}<span>Markdown</span></a>`,
         }) + withToc(toc, fixLinks(html + rules, 1) + pager),
     });
@@ -615,7 +623,7 @@ export function build() {
       .filter((n) => docs.has(n))
       .map(
         (n) =>
-          `<a class="bd-item" href="${n}.html"><div><span>${esc(docs.get(n).meta.title)} <code>bd-${n}</code></span><small>${inline(docs.get(n).meta.summary ?? '').replace(/<\/?p>/g, '')}</small></div><span data-part="go">${icon('chevron-right', 14)}</span></a>`,
+          `<a class="bd-item" href="${n}.html"><div><span>${esc(docs.get(n).meta.title)} <code>bd-${n}</code></span><small>${inlineSummary(docs.get(n).meta.summary ?? '').replace(/<\/?p>/g, '')}</small></div><span data-part="go">${icon('chevron-right', 14)}</span></a>`,
       )
       .join('\n');
     return `<article class="bd-tile"><header class="bd-head"><h2>${esc(g)}</h2><p>${names.length} 个组件</p></header><nav class="bd-tray" aria-label="${esc(g)}">${rows}</nav></article>`;

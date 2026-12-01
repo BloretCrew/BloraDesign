@@ -27,6 +27,9 @@ describe('文档站', () => {
       it('有中文名和一句话说明；design 指向 DESIGN.md 里存在的一节', () => {
         expect(doc.meta.title).toBeTruthy();
         expect(doc.meta.summary).toBeTruthy();
+        // 写到 HTML 标签时要放进反引号，否则在页头和索引里会被当成真的元素（比如一个能展开的 <details>）
+        const bare = (doc.meta.summary ?? '').replace(/`[^`]*`/g, '');
+        expect(bare, '反引号外面不能有 <标签>').not.toMatch(/<[a-z!/]/i);
         if (doc.meta.design) expect(() => designSection(doc.meta.design ?? '')).not.toThrow();
       });
 
