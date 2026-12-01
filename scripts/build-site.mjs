@@ -595,7 +595,21 @@ export function build() {
     writeFileSync(join(OUT, 'components', `${name}.md`), doc.source);
   });
 
-  /* 组件索引：每组一个格子，托盘里一行一个组件 */
+  /* 组件索引：每组一个格子，托盘里一行一个组件。
+     两列瀑布流：每列上下叠放（bd-stack），格子保持自己的高度；按估算高度把各组分到两列，让两列尽量一样高
+     （每列里保持分组原来的先后）。窄屏变成一列时先左列、后右列 */
+  // 估算高度：每行一个组件、行高基本一致；标题约占两行
+  const weight = ([, names]) => 2 + names.filter((n) => docs.has(n)).length;
+  const weights = GROUPS.map(weight);
+  const total = weights.reduce((a, b) => a + b, 0);
+  let left = 1;
+  let best = Infinity;
+  // 分组不多（< 16），逐个试所有分法；第一组固定在左列
+  for (let mask = 1; mask < 1 << GROUPS.length; mask += 2) {
+    const sum = weights.reduce((acc, w, i) => (mask & (1 << i) ? acc + w : acc), 0);
+    const gap = Math.abs(total - 2 * sum);
+    if (gap < best) [best, left] = [gap, mask];
+  }
   const tiles = GROUPS.map(([g, names]) => {
     const rows = names
       .filter((n) => docs.has(n))
@@ -620,7 +634,7 @@ export function build() {
           title: '组件',
           summary: `${order.length} 个组件。每个组件一页：实时示例、可复制的 HTML、写法、对照和规范。`,
         }) +
-        `<section class="bd-mosaic" data-cols="2" data-align="start">${tiles.join('\n')}</section>`,
+        `<section class="bd-mosaic" data-cols="2" data-align="start"><div class="bd-stack">${tiles.filter((_, i) => left & (1 << i)).join('\n')}</div><div class="bd-stack">${tiles.filter((_, i) => !(left & (1 << i))).join('\n')}</div></section>`,
     }),
   );
 
