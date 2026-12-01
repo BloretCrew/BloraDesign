@@ -7,7 +7,7 @@ description: >-
   外角 20、缝角 6；雾粉 / 暖杏 / 蔷薇三组柔色表达状态；用编号、托盘、星轨环和等宽字
   建立精致感。框架：npm 包 @bloret-crew/blora-design（一份 CSS + 一个自动接管的运行时）。
 colors:
-  primary: '#C47364'
+  primary: '#CB7868'
   on-primary: '#FFFFFF'
   ink: '#292B36'
   ink-secondary: '#5C5F77'
@@ -28,7 +28,7 @@ colors:
   dash: '#D7D5E2'
   blush:
     solid: '#DC8A78'
-    solid-hover: '#BA6A5B'
+    solid-hover: '#C47364'
     track: '#E0A39A'
     fill: '#F2D5CF'
     fill-hover: '#F0C6C6'
@@ -51,7 +51,7 @@ colors:
 # 并检查 light 一栏的色值与上面 colors 完全一致。键名是 colors 里的路径（blush.solid）
 cortado:
   light:
-    primary: rosewater-360
+    primary: rosewater-340
     on-primary: slate-0
     ink: slate-710
     ink-secondary: slate-510
@@ -71,7 +71,7 @@ cortado:
     float: slate-0
     dash: slate-125
     blush.solid: rosewater-285
-    blush.solid-hover: rosewater-390
+    blush.solid-hover: rosewater-360
     blush.track: rosewater-230
     blush.fill: rosewater-105
     blush.fill-hover: rosewater-140
@@ -89,7 +89,7 @@ cortado:
     rose.soft: flamingo-60
     rose.ink: flamingo-510
   dark:
-    primary: rosewater-360
+    primary: rosewater-340
     on-primary: slate-0
     ink: slate-50
     ink-secondary: slate-155
@@ -109,7 +109,7 @@ cortado:
     float: slate-705
     dash: slate-605
     blush.solid: rosewater-285
-    blush.solid-hover: rosewater-390
+    blush.solid-hover: rosewater-360
     blush.track: rosewater-370
     blush.fill: rosewater-675
     blush.fill-hover: rosewater-635
@@ -414,7 +414,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 
 |                                                          | 默认外观                   | 高对比模式（`cortado.*-contrast`、`elevation.*-contrast`） |
 | -------------------------------------------------------- | -------------------------- | ---------------------------------------------------------- |
-| 主色 primary（主按钮、按钮计数、步骤条当前点、日期两端） | #C47364 + 白字 600，3.51:1 | #AD6256，4.51:1；进度条、开关这些图形也用它（浅色）        |
+| 主色 primary（主按钮、按钮计数、步骤条当前点、日期两端） | #CB7868 + 白字 600，3.27:1 | #AD6256，4.51:1；进度条、开关这些图形也用它（浅色）        |
 | 标签 ink-tertiary                                        | #85899B，约 3.1–3.5:1      | 与说明同深，≥ 4.5:1                                        |
 | 单位、占位、右上标签 ink-quaternary                      | #ACB0BE，约 2:1            | 与标签同深，≥ 4.5:1                                        |
 | 输入框、勾选框、开关的边界                               | 没有（零描边）             | 1px 内边界（`--bd-shadow-edge`），3:1                      |
@@ -423,7 +423,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 
 其余文字（正文、次要正文、说明、长文、状态标签、链接）在默认外观里也必须达到 4.5:1。`blora check` 对默认外观按以上规则检查，三处有意的例外只报提醒；再在高对比模式下各查一轮浅色、深色，必须完全达标。写组件时：边界、选中底这类「平时不画」的东西用 `--bd-shadow-edge` / `--bd-shadow-ring`，平时它们是透明的。
 
-**白字只放在 primary 上**：按钮计数、步骤条当前点、日期范围两端这些「实色底上放字」的地方都用 primary；不放字的进度条、星轨环、圆点、开关用 blush.solid #DC8A78。主按钮悬停 #BA6A5B（blush.solid-hover）。蔷薇墨字放在 rose.fill 上 APCA 只有 Lc 58：需要在蔷薇底上放字时，底色用 `color-mix(in srgb, var(--bd-rose-fill) 70%, var(--bd-rose-soft))`（头像、日程事件就是这样）。
+**白字只放在 primary 上**：按钮计数、步骤条当前点、日期范围两端这些「实色底上放字」的地方都用 primary；不放字的进度条、星轨环、圆点、开关用 blush.solid #DC8A78。主按钮悬停 #C47364（blush.solid-hover）。蔷薇墨字放在 rose.fill 上 APCA 只有 Lc 58：需要在蔷薇底上放字时，底色用 `color-mix(in srgb, var(--bd-rose-fill) 70%, var(--bd-rose-soft))`（头像、日程事件就是这样）。
 
 `pnpm lint:design`（Google design.md lint，只认默认外观）会对主按钮报对比度警告，这是预期的。
 

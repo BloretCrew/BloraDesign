@@ -170,8 +170,8 @@ importers:
         specifier: workspace:*
         version: link:packages/check
       '@bloret-crew/cortado':
-        specifier: ^0.1.1
-        version: 0.1.1
+        specifier: ^0.1.2
+        version: 0.1.2
       '@bloret-crew/stylelint-config-blora':
         specifier: workspace:*
         version: link:packages/stylelint-config
@@ -227,8 +227,8 @@ importers:
   packages/blora-design:
     dependencies:
       '@bloret-crew/cortado':
-        specifier: ^0.1.1
-        version: 0.1.1
+        specifier: ^0.1.2
+        version: 0.1.2
     devDependencies:
       '@fontsource-variable/inter':
         specifier: ^5.3.0
@@ -288,8 +288,8 @@ importers:
 
 packages:
 
-  '@bloret-crew/cortado@0.1.1':
-    resolution: {integrity: sha512-IkqU2JYmGc/+3YspCiHnCWY0njhAaCmzi+8yZ+wmxTGyMaranpRSJ5AitV0iMoGY5dcNfHgJ6MJXBBy/oqCVkQ==}
+  '@bloret-crew/cortado@0.1.2':
+    resolution: {integrity: sha512-RWEaoRtA5P0smXjWVXjbQjpCOBk/TLynXZcoQT7gPTcBZXjJJdWjRbodwoc0Y8I1DzIO81eFuLDs9B1D3MhpRg==}
 
   '@cacheable/memory@2.2.0':
     resolution: {integrity: sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==}
@@ -1693,7 +1693,7 @@ packages:
 
 snapshots:
 
-  '@bloret-crew/cortado@0.1.1': {}
+  '@bloret-crew/cortado@0.1.2': {}
 
   '@cacheable/memory@2.2.0':
     dependencies:

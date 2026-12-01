@@ -1,5 +1,5 @@
 packages:
   - packages/*
 minimumReleaseAgeExclude:
-  - '@bloret-crew/cortado@0.1.0 || 0.1.1'
+  - '@bloret-crew/cortado@0.1.0 || 0.1.1 || 0.1.2'
   - vite@8.4.0

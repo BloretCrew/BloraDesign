@@ -128,8 +128,8 @@
 - 主按钮对比度与无障碍标准（对比页：`docs/decisions/contrast.html`，五轮）：
   - 标准：**WCAG 2 AA 为主**（法规引用的都是它），**APCA 为辅**（补 WCAG 2 在深色模式和中等亮度底色上的偏差）。`blora check` 两个都查。
   - 按 Apple 的做法分两层：默认外观保留柔和配色，主按钮白字、标签（tertiary）、单位和占位（quaternary）三处有意低于 4.5:1，只报提醒；系统「增强对比度」或 `<html data-contrast="more">` 时切到**高对比模式**，完全达到 WCAG 2 AA（主色、灰阶加深，输入框 / 勾选框 / 开关加边界，选中底加外圈，焦点实色框）。`blora check` 在高对比模式下各查一轮浅色、深色，必须达标。
-  - 默认主色 primary #C47364（rosewater-360，白字 3.51:1，600），悬停 #BA6A5B；高对比模式 #AD6256（rosewater-420，4.51:1）。按钮计数、步骤条当前点、日期两端这些放白字的实色底都用 primary；进度条、环、圆点仍是 blush.solid。说明文字 ink-description 加深两档到 #626880，所有浅底上都达标。
-  - Cortado 0.1.1 新增 rosewater-360 / 390 / 420 / 450 和 apricot-345（高对比模式的暖杏图形色）。
+  - 默认主色 primary #CB7868（rosewater-340，白字 3.27:1，600），悬停 #C47364（rosewater-360）；高对比模式 #AD6256（rosewater-420，4.51:1）。按钮计数、步骤条当前点、日期两端这些放白字的实色底都用 primary；进度条、环、圆点仍是 blush.solid。说明文字 ink-description 加深两档到 #626880，所有浅底上都达标。
+  - Cortado 0.1.1 新增 rosewater-360 / 390 / 420 / 450 和 apricot-345（高对比模式的暖杏图形色），0.1.2 新增 rosewater-340。
   - 深色模式的灰阶按 APCA 偏暗，各提亮一档：secondary slate-155、description slate-195、prose slate-125、tertiary slate-290、quaternary slate-385。
   - 浅色的蔷薇头像、日程里的蔷薇事件：蔷薇墨字在 rose.fill 上只有 Lc 58，底色改成 rose.fill 和 rose.soft 七三混合（看起来几乎一样），Lc 62。
 
