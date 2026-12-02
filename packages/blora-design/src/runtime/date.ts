@@ -10,6 +10,7 @@
  *   </div>
  * data-mode：single 选一天（选完关闭）；range 选起止（先点起点再点终点，选完关闭）。
  * 值写在 data-value（YYYY-MM-DD，区间用 / 分隔），变化时发出 bd-change（detail.value）。
+ * 页面脚本改 data-value（受控时就靠这个更新），触发按钮和日历跟着重画。
  * 键盘：方向键按天 / 周移动，PageUp / PageDown 换月，Enter 选中，Esc 关闭。
  */
 import { define } from './core';
@@ -44,14 +45,11 @@ export function registerDate(): void {
     let view = new Date((start ?? new Date()).getFullYear(), (start ?? new Date()).getMonth(), 1);
     let focusDay: Date = start ?? new Date();
 
+    const valueNow = (): string =>
+      range ? (start && end ? `${iso(start)}/${iso(end)}` : '') : start ? iso(start) : '';
+
     const write = (): void => {
-      const value = range
-        ? start && end
-          ? `${iso(start)}/${iso(end)}`
-          : ''
-        : start
-          ? iso(start)
-          : '';
+      const value = valueNow();
       host.dataset.value = value;
       if (hidden) hidden.value = value;
       if (text) {
@@ -197,7 +195,24 @@ export function registerDate(): void {
     render();
     panel.addEventListener('click', onClick);
     panel.addEventListener('keydown', onKey);
+    // 受控（data-bd-controlled）或页面脚本直接改 data-value 时：按新值重画触发按钮和日历
+    const mo = new MutationObserver(() => {
+      const next = host.dataset.value ?? '';
+      if (next === valueNow()) return;
+      const [x, y] = next.split('/');
+      start = parse(x);
+      end = range ? parse(y) : null;
+      if (start) {
+        view = new Date(start.getFullYear(), start.getMonth(), 1);
+        focusDay = start;
+      }
+      write();
+      render();
+    });
+    mo.observe(host, { attributes: true, attributeFilter: ['data-value'] });
+
     return () => {
+      mo.disconnect();
       offPop();
       panel.removeEventListener('click', onClick);
       panel.removeEventListener('keydown', onKey);

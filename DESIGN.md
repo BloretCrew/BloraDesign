@@ -256,6 +256,8 @@ elevation:
     focus: 0 0 0 3px {blush.solid 22%}
     edge: inset 0 0 0 1px transparent
     ring: 0 0 0 0 transparent
+    invalid: inset 0 0 0 1px transparent
+    focus-invalid: 0 0 0 3px {rose.solid 24%}
     scrim: '{slate-780 24%}'
   dark:
     tile: none
@@ -265,16 +267,22 @@ elevation:
     focus: 0 0 0 3px {blush.solid 30%}
     edge: inset 0 0 0 1px transparent
     ring: 0 0 0 0 transparent
+    invalid: inset 0 0 0 1px transparent
+    focus-invalid: 0 0 0 3px {rose.solid 32%}
     scrim: '{slate-815 46%}'
   # 高对比模式：控件边界（edge，画在输入框、勾选框、开关里面）、选中底外圈（ring）、实色焦点框
   light-contrast:
     focus: 0 0 0 2px {primary 100%}
     edge: inset 0 0 0 1px {slate-365 100%}
     ring: 0 0 0 1.5px {slate-365 100%}
+    invalid: inset 0 0 0 1px {rose.ink 100%}
+    focus-invalid: 0 0 0 2px {rose.ink 100%}
   dark-contrast:
     focus: 0 0 0 2px {primary 100%}
     edge: inset 0 0 0 1px {slate-385 100%}
     ring: 0 0 0 1.5px {slate-385 100%}
+    invalid: inset 0 0 0 1px {rose.ink 100%}
+    focus-invalid: 0 0 0 2px {rose.ink 100%}
 components:
   tile:
     backgroundColor: '{colors.tile}'
@@ -584,7 +592,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
   - 组内项本来是透明底：滑块直接垫在下面。
   - 组内项各自有底色（分页、页签）：做成托盘——整组一块凹槽底、项透明，托盘圆角 = 项圆角 + 3（同心）。
   - 托盘列表（收件箱、日程条目）的小格是不透明白底，滑块会被挡住：选中底改为淡入淡出。
-  - 多状态的进度（`bd-steps`）不用滑块：底色渐变，圆点内容变化时从 0.55 倍弹回原尺寸。
+  - 多状态的进度（`bd-steps`）不用滑块：底色渐变，圆点内容变化时从 0.55 倍弹回原尺寸。整个流程走完时在 `bd-steps` 上写 `data-complete`，每一步都是已完成。
   - JS 加载前，选中项用自己的底色显示选中态；运行时接管后换成滑块，不闪。
   - **遮罩式**：滑块上盖着一层「整组都是选中样式」的副本，按滑块的形状裁切。滑块里面是选中样式（文字、图标、计数的颜色和字重），外面是普通样式；滑到两项之间时，一项被切成两半，各显示各的样式。真正的各项始终是普通样式，副本放在封闭的 shadow root 里，不出现在页面 DOM 中。目录树不用遮罩（选中样式写在父级）。
   - **可以拖动**：用鼠标按住当前项拖动，滑块跟着指针走；松手时停在最近的一项上并选中它（等同点击，链接会跳转）。目录树不能拖动；触屏上不拖动（避免和滚动冲突）；开启「减少动效」时不拖动。
@@ -817,7 +825,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 ### 表格与列表
 
 - **数据表 `bd-table`**：真正的 `<table>`（保留表格语义），无横线。悬停整行凹槽底；第一列放 `.bd-checkbox` 即为勾选列，点整行也能勾选，选中的行自动标 `aria-selected="true"`、雾粉浅底，相邻的选中行连成一块；表头的复选框是全选（部分选中时显示半选）。数值列写 `data-align="end"`；可排序的表头写 `aria-sort="none"` 并在里面放 `<button>`，点击后按这一列排序（数字按数值），行连续移动到新位置。
-- **批量操作栏 `bd-bulk`**：写 `data-for="表格 id"`，有选中行时展开、没有时收起（高度过渡），`<span data-part="count">` 显示选中数，`data-part="clear"` 的按钮清空选择。
+- **批量操作栏 `bd-bulk`**：紧挨着放在表格前面（隔开放时写 `data-for="表格 id"`），有选中行时展开、没有时收起（高度过渡），`<span data-part="count">` 显示选中数，`data-part="clear"` 的按钮清空选择。
 - **连贯列表 `bd-list`**：`role="listbox"` + `role="option" aria-selected`，相邻的选中项连成一块；右侧的等宽元信息写 `<span data-part="meta">`。
 - **单元格**：主列写 `<strong>名称</strong><small>ID</small>`（两行，等宽 ID；有这种行时上下内边距收紧，行高 50）；其余列是次级墨色 13px；规格写 `<code>`，时间写 `<time>`；用量写 `<span data-part="meter"><span class="bd-progress">…</span>12%</span>`；行尾进入详情的箭头写 `<a data-part="go">`。列宽用 `<colgroup>` 的 `<col style="width: …">`。
 - **托盘表格**：对比表、DNS 记录写 `<table class="bd-table" data-variant="tray" style="--bd-table-columns: 1.25fr repeat(4, 1fr)">`：表头是托盘外的一行标签，每个 `<tbody>` 是一个托盘、每一行是一个白色小格；分组名写成 `<tbody data-part="group"><tr><th colspan="5">计算与部署</th></tr></tbody>`，是托盘上方的小标签；`data-align="center"` 让第一列以外的列居中（对比表）。
@@ -850,7 +858,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 - 只读字段：`<div class="bd-input" data-readonly><code>…</code><button data-part="copy"></button></div>`，凹槽底 + ink-secondary 文字；不要做成禁用的灰色。
 - 输入框单个宽度上限约 360px（搜索框除外）。帮助中心这类主搜索用 `bd-input data-size="lg"`（46 高，右侧可嵌一颗按钮）。字段多、格子又够宽时可以用 `bd-form data-cols="3"` 固定三列。
 
-**输入框 `bd-input`**：38 高、12 圆角、凹槽底；聚焦时变白并有雾粉光晕。可以直接写在 `<input>` 上，也可以是包着图标、`<input>` 和小按钮的外壳。小按钮：`data-part="clear"`（有内容才出现，点击清空）、`"reveal"`（显示 / 隐藏密码，放「睁眼」「闭眼」两个图标）、`"copy"`（复制，发出 `bd-copy`）。前后缀拼接用 `bd-input-group`，两端是 `<span data-part="addon">`，中间的输入框圆角收成 4。多行文本用 `<textarea class="bd-textarea">`。
+**输入框 `bd-input`**：38 高、12 圆角、凹槽底；聚焦时变白并有雾粉光晕。可以直接写在 `<input>` 上，也可以是包着图标、`<input>` 和小按钮的外壳。小按钮：`data-part="clear"`（有内容才出现，点击清空）、`"reveal"`（显示 / 隐藏密码，放「睁眼」「闭眼」两个图标）、`"copy"`（复制，发出 `bd-copy`）。前后缀拼接用 `bd-input-group`，两端是 `<span data-part="addon">`，中间的输入框圆角收成 4。多行文本用 `<textarea class="bd-textarea">`。校验失败的控件写 `aria-invalid="true"`：蔷薇浅底、聚焦时蔷薇光晕（错误原因写在 `bd-field` 的 `data-part="error"` 里）；禁用写 `disabled`：整体淡到 50%。只读要复制的值用 `data-readonly`，不要用禁用代替。
 
 **选择器 `bd-select`**（替代 `<select>`）：触发按钮 `data-part="trigger"` 里放 `<span data-part="value">` 和箭头；面板 `data-part="panel" popover` 里放 `role="listbox"` 和 `role="option"`（`data-value`、`aria-selected`）。有 `<input data-part="search">` 就能搜索，`<p data-part="empty">` 是无结果提示；`aria-multiselectable="true"` 是多选，触发按钮里显示可移除的标签，相邻的选中项连成一块。可选的 `<input type="hidden">` 会同步值，方便表单提交。
 
@@ -874,7 +882,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 - 格子内边距仍用 16 / 18，不因为是长文就加大。
 - 段落之间 10，块（列表、代码、提示、表格）之前后 14，章节之间 28。28 是唯一大于 14 的间距，只用在长文里，不算违反空白预算。
 - 屏幕更宽时，多出的宽度给右侧栏（文章信息、相关链接），不在正文两侧留白。
-- 提示 / 注意框：凹槽底 + 开头一个状态标签（提示、注意），不用整块彩色底。
+- 提示 / 注意框：浅底（tile-tint）+ 开头一个状态标签（提示、注意），不用整块彩色底。
 - 代码块 `bd-code`：12 圆角、凹槽底、右上角复制按钮。正文里的表格按托盘语法（托盘表格）。
 - 搜索结果里命中的词用 `<mark>`：雾粉 fill 底、4 圆角。
 
@@ -909,8 +917,8 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 ### 小块
 
 - `bd-kbd`：快捷键，19 高，白底浮起，可放图标和字母。
-- `bd-tag`：雾粉浅底标签，可在里面放一个移除按钮（写 `aria-label`）。`data-shape="square"` 是方角标签块（21 高、6 圆角，默认中性，`data-tone="blush|sand"`，`data-size="lg"` 28 高），用在看板卡片、技能、分类上。
-- `bd-avatar`：34px 圆形头像，`data-tone` 选底色；`data-size="sm"` 是 24px（卡片、规格行里的参与人）。相邻的头像自动叠放（7px，小号 6px），叠放时有一圈格子色描边分隔（这是唯一允许的「描边」，用投影画；单独的头像不画）；末尾的 `<span data-part="more">+3</span>` 表示还有几位。托盘小格里的头像是 7 圆角。
+- `bd-tag`：雾粉浅底标签，可在里面放一个移除按钮（写 `aria-label`）。`data-shape="square"` 是方角标签块（21 高、6 圆角，默认中性，`data-tone="blush|sand"`，`data-size="lg"` 28 高），用在看板卡片、技能、分类上。一组标签用 `<div data-part="tags">` 包住：横排、间距 6、自动换行。
+- `bd-avatar`：34px 圆形头像，`data-tone` 选底色；`data-size="sm"` 是 24px（卡片、规格行里的参与人）。相邻的头像自动叠放（7px，小号 6px），叠放时有一圈格子色描边分隔（这是唯一允许的「描边」，用投影画；单独的头像不画）；末尾的 `<span data-part="more">+3</span>` 表示还有几位；一组头像用 `<span>` 包住，自动横排、不被压扁。托盘小格里的头像是 7 圆角。
 
 ### 状态标签（Pill）
 

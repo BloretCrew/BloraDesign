@@ -23,15 +23,23 @@ function table(el: HTMLElement): () => void {
   const rows = (): HTMLTableRowElement[] => [...body.rows];
   const boxOf = (r: HTMLTableRowElement): HTMLInputElement | null =>
     r.querySelector('.bd-checkbox');
-  const bulk = tbl.id
-    ? document.querySelector<HTMLElement>(`.bd-bulk[data-for="${tbl.id}"]`)
-    : null;
+  // 批量操作栏：data-for 写表格 id；没写 data-for 时，用紧挨在表格（或包着它的 bd-scroll）前面的那一条
+  const before = (tbl.parentElement?.matches('.bd-scroll') ? tbl.parentElement : tbl)
+    .previousElementSibling;
+  const bulk =
+    (tbl.id ? document.querySelector<HTMLElement>(`.bd-bulk[data-for="${tbl.id}"]`) : null) ??
+    (before instanceof HTMLElement && before.matches('.bd-bulk:not([data-for])') ? before : null);
 
   const sync = (): void => {
     const sel = rows().filter((r) => boxOf(r)?.checked);
     for (const r of rows()) if (boxOf(r)) r.setAttribute('aria-selected', String(sel.includes(r)));
     if (all) {
-      all.checked = sel.length > 0 && sel.length === rows().filter(boxOf).length;
+      // 勾选框禁用的行不能选，不算在「全选」里
+      const selectable = rows().filter((r) => {
+        const b = boxOf(r);
+        return b && !b.disabled;
+      });
+      all.checked = sel.length > 0 && selectable.every((r) => boxOf(r)?.checked);
       all.indeterminate = sel.length > 0 && !all.checked;
     }
     if (bulk) {
@@ -50,7 +58,7 @@ function table(el: HTMLElement): () => void {
     if (box === all)
       for (const r of rows()) {
         const b = boxOf(r);
-        if (b) b.checked = all.checked;
+        if (b && !b.disabled) b.checked = all.checked;
       }
     sync();
     emit(tbl, { selected: rows().filter((r) => boxOf(r)?.checked) });
@@ -61,7 +69,7 @@ function table(el: HTMLElement): () => void {
     if (t.closest('a, button, input, select, textarea, label, [role="button"]')) return;
     const row = t.closest('tr');
     const box = row && body.contains(row) ? boxOf(row as HTMLTableRowElement) : null;
-    if (!box) return;
+    if (!box || box.disabled) return;
     box.checked = !box.checked;
     box.dispatchEvent(new Event('change', { bubbles: true }));
   };

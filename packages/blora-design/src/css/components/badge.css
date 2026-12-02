@@ -185,4 +185,20 @@
     border-radius: var(--bd-radius-cell);
     font-size: 12.5px;
   }
+
+  /* 头像叠放组：用一个 <span> 包住相邻的几个头像（和末尾的「+3」），整组横排居中、不被压扁 */
+  span:has(> .bd-avatar + .bd-avatar) {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+
+  /* 一组标签（推荐词、技能、过滤条件）：<div data-part="tags"> 里放几个 bd-tag，横排、放不下换行 */
+  [data-part='tags']:has(> .bd-tag) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
 }

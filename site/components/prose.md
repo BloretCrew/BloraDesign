@@ -33,7 +33,7 @@ summary: 文档正文、文章、更新说明这类要读完的内容。普通�
 
 ## 提示和注意
 
-提示框写 `<aside>`：凹槽底，开头一个 [bd-pill](components/pill.md) 状态标签，后面一段 `<p>`。不把整块染成彩色。提示用暖杏或雾粉，注意（会出问题的情况）用蔷薇。
+提示框写 `<aside>`：浅底（tile-tint），开头一个 [bd-pill](components/pill.md) 状态标签，后面一段 `<p>`。不把整块染成彩色。提示用暖杏或雾粉，注意（会出问题的情况）用蔷薇。
 
 ```html preview
 <div class="bd-prose">

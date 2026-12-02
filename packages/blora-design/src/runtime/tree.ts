@@ -1,15 +1,20 @@
 /**
  * 目录树 bd-tree：点击节点选中（aria-selected，选中底连续滑动）；点文件夹展开 / 收起（高度过渡）；
  * 键盘：上下移动、右展开 / 进入、左收起 / 回到上级、Enter / 空格选中。
+ * 键盘焦点落在 role="treeitem" 上（读屏软件读出层级、展开状态），焦点框画在这一行的 data-part="node" 上。
  */
 import { define } from './core';
 import { glide } from './glide';
 import { reducedMotion } from './motion';
 
 const NODE = '[data-part="node"]';
+const ITEM = '[role="treeitem"]';
 
-function visibleNodes(tree: HTMLElement): HTMLElement[] {
-  return [...tree.querySelectorAll<HTMLElement>(NODE)].filter((n) => n.offsetParent !== null);
+/** 看得见的节点（收起的文件夹里的不算），按显示顺序 */
+function visibleItems(tree: HTMLElement): HTMLElement[] {
+  return [...tree.querySelectorAll<HTMLElement>(ITEM)].filter(
+    (i) => i.querySelector<HTMLElement>(`:scope > ${NODE}`)?.offsetParent != null,
+  );
 }
 
 function toggle(item: HTMLElement, open?: boolean): void {
@@ -68,10 +73,12 @@ export function registerTree(): void {
     };
 
     const syncFocus = (): void => {
-      const nodes = [...tree.querySelectorAll<HTMLElement>(NODE)];
-      const active =
-        tree.querySelector<HTMLElement>(`[aria-selected="true"] > ${NODE}`) ?? nodes[0];
-      for (const n of nodes) n.tabIndex = n === active ? 0 : -1;
+      const items = [...tree.querySelectorAll<HTMLElement>(ITEM)];
+      const active = tree.querySelector<HTMLElement>(`${ITEM}[aria-selected="true"]`) ?? items[0];
+      for (const i of items) i.tabIndex = i === active ? 0 : -1;
+      tree
+        .querySelectorAll<HTMLElement>(`${NODE}[tabindex]`)
+        .forEach((n) => n.removeAttribute('tabindex'));
     };
     syncFocus();
 
@@ -85,14 +92,13 @@ export function registerTree(): void {
     };
 
     const onKey = (e: KeyboardEvent): void => {
-      const node = (e.target as Element | null)?.closest<HTMLElement>(NODE);
-      const item = node?.parentElement;
-      if (!node || !item) return;
-      const nodes = visibleNodes(tree);
-      const i = nodes.indexOf(node);
+      const item = e.target instanceof HTMLElement && e.target.matches(ITEM) ? e.target : null;
+      if (!item || !tree.contains(item)) return;
+      const nodes = visibleItems(tree);
+      const i = nodes.indexOf(item);
       const focus = (n: HTMLElement | undefined): void => {
         if (!n) return;
-        for (const x of nodes) x.tabIndex = -1;
+        for (const x of tree.querySelectorAll<HTMLElement>(ITEM)) x.tabIndex = -1;
         n.tabIndex = 0;
         n.focus();
       };
@@ -111,12 +117,7 @@ export function registerTree(): void {
           break;
         case 'ArrowLeft':
           if (isFolder && open) toggle(item, false);
-          else
-            focus(
-              item.parentElement
-                ?.closest('[role="treeitem"]')
-                ?.querySelector<HTMLElement>(`:scope > ${NODE}`) ?? undefined,
-            );
+          else focus(item.parentElement?.closest<HTMLElement>(ITEM) ?? undefined);
           break;
         case 'Enter':
         case ' ':

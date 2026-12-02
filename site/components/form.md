@@ -159,15 +159,56 @@ summary: 字段网格。按格子内容宽度自动排成三列、两列或一�
 </form>
 ```
 
+## 开关行
+
+表单里的开关（「扣款失败时换卡重试」「接收每周报告」）不做成带标签的字段，而是一行条目：左边设置名和一行说明，右边开关。几行开关放进一个托盘，写 `data-span="full"` 占满一行，跟在普通字段后面。
+
+```html preview
+<form class="bd-form" novalidate>
+  <div class="bd-field">
+    <label data-part="label" for="switch-form-email">账单邮箱</label>
+    <input class="bd-input" id="switch-form-email" type="email" value="billing@blora.dev" />
+  </div>
+  <div class="bd-field">
+    <label data-part="label" for="switch-form-limit">月度预算（元）</label>
+    <input class="bd-input" id="switch-form-limit" inputmode="numeric" value="5000" />
+  </div>
+  <ul class="bd-tray" data-span="full">
+    <li class="bd-item">
+      <div>
+        <span>扣款失败时换卡重试</span><small>主卡扣款失败后，24 小时内用备用卡再试一次</small>
+      </div>
+      <button
+        type="button"
+        class="bd-switch"
+        role="switch"
+        aria-checked="true"
+        aria-label="扣款失败时换卡重试"
+      ></button>
+    </li>
+    <li class="bd-item">
+      <div><span>超出预算时提醒</span><small>本月用量到预算的 80% 和 100% 时发邮件</small></div>
+      <button
+        type="button"
+        class="bd-switch"
+        role="switch"
+        aria-checked="false"
+        aria-label="超出预算时提醒"
+      ></button>
+    </li>
+  </ul>
+</form>
+```
+
 ## 写法
 
-| 写在哪             | 写法                                                                                   |
-| ------------------ | -------------------------------------------------------------------------------------- |
-| `<form>`           | `class="bd-form" novalidate`；不提交的展示型表单也可以用 `<div class="bd-form">`       |
-| 子元素             | 每个字段一个 `<div class="bd-field">`；整行的开关条目可以放 `bd-item data-span="full"` |
-| `data-cols`        | `3`：固定三列（格子 ≤ 480 时仍是一列）；不写按格子宽度自动排                           |
-| 子元素 `data-span` | `2` 跨两列、`full` 占满一行                                                            |
-| 保存按钮           | 不放进字段网格，写在格子的收束行 `<footer data-part="foot">` 里                        |
+| 写在哪             | 写法                                                                                      |
+| ------------------ | ----------------------------------------------------------------------------------------- |
+| `<form>`           | `class="bd-form" novalidate`；不提交的展示型表单也可以用 `<div class="bd-form">`          |
+| 子元素             | 每个字段一个 `<div class="bd-field">`；开关行放进 `<ul class="bd-tray" data-span="full">` |
+| `data-cols`        | `3`：固定三列（格子 ≤ 480 时仍是一列）；不写按格子宽度自动排                              |
+| 子元素 `data-span` | `2` 跨两列、`full` 占满一行                                                               |
+| 保存按钮           | 不放进字段网格，写在格子的收束行 `<footer data-part="foot">` 里                           |
 
 `bd-form` 只管排版：字段之间的间距是组间距 14，标签、控件、提示的写法见 [bd-field](components/field.md)。表单改动后需要一条「保存 / 撤销」的条用 [bd-savebar](components/savebar.md)。
 

@@ -103,6 +103,7 @@ summary: 代替原生日期框和系统日期面板：外观和选择器一样�
 - 点触发按钮打开日历浮层，和触发按钮右对齐，下方放不下时翻到上方；点外面或按 Esc 关闭。
 - 打开时焦点落在选中的那天（没有值时是今天）。←→ 按天、↑↓ 按周移动，PageUp / PageDown 换月，Enter 或空格选中。
 - 选完（单选点一天，区间点完终点）时组件上发出可取消的 `bd-change`，`detail.value` 和 `data-value` 格式相同；调用 `preventDefault()` 就不改。随后运行时更新 `data-value`、触发按钮的文字、天数标签和隐藏 `<input>`，关闭浮层。
+- 写 `data-bd-controlled` 时运行时只发事件、不改值；业务确认后自己改 `data-value`，触发按钮、日历和隐藏 `<input>` 跟着更新。页面脚本直接改 `data-value`（比如「最近 7 天」这类快捷按钮）也一样。
 
 ```html preview
 <div class="bd-form">

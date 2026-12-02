@@ -1,11 +1,6 @@
 /* team 页面模式：由对应 demo 页整理 */
 @layer bd.patterns {
-  /* 头像叠放组：<span data-pattern="avatar-stack"> 里放几个 bd-avatar data-size="sm"，末尾可跟 <span data-part="more">+1</span>；整组横排居中、不被压扁 */
-  [data-pattern='avatar-stack'] {
-    display: inline-flex;
-    align-items: center;
-    flex-shrink: 0;
-  }
+  /* 头像叠放组的横排、居中、不被压扁已在核心（badge.css）：<span> 包住相邻的 bd-avatar 即可；这里只管它在卡片里的位置 */
 
   /* 看板指标行：<section class="bd-mosaic" data-pattern="board-metrics"> 里几个指标格；标签与数值间 6、数值与说明间 2 */
   [data-pattern='board-metrics'] > .bd-tile {

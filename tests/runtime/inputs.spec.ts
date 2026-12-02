@@ -148,3 +148,24 @@ test('日期区间：先点起点再点终点，天数和文字更新，键盘�
   await page.keyboard.press('ArrowDown');
   await expect(panel.locator('[data-date="2026-12-16"]')).toBeFocused();
 });
+
+test('单选选择器：触发按钮的名字是「字段名：当前值」，读屏能听到选了什么', async ({ page }) => {
+  await page.goto(SEL);
+  const trigger = page.locator('#single [data-part="trigger"]');
+  await expect(trigger).toHaveAttribute('aria-label', /^区域：亚太香港星轨区/);
+});
+
+test('日期：页面脚本改 data-value（受控更新），触发按钮、天数和隐藏输入框跟着变', async ({
+  page,
+}) => {
+  await page.goto(SEL);
+  await page.locator('#date').evaluate((el) => {
+    el.setAttribute('data-value', '2026-10-01/2026-10-07');
+  });
+  const trigger = page.locator('#date [data-part="trigger"]');
+  await expect(trigger).toContainText('2026-10-01 → 10-07');
+  await expect(trigger.locator('[data-part="badge"]')).toHaveText('7 天窗口');
+  await expect(page.locator('#date input[type="hidden"]')).toHaveValue('2026-10-01/2026-10-07');
+  await trigger.click();
+  await expect(page.locator('#date [data-part="title"]')).toHaveText('2026 年 10 月');
+});

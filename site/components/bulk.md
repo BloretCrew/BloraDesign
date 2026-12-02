@@ -6,7 +6,7 @@ summary: 表格上方的一条雾粉浅底操作栏：有勾选的行时展开�
 
 ## 跟着勾选展开
 
-`bd-bulk` 写 `data-for="表格 id"`，和一张带勾选列的 [bd-table](components/table.md) 配对。运行时接管之后它先收起；勾选任意一行时高度展开，`<span data-part="count">` 里的数字跟着变；全部取消时收起。勾选下面的实例试试。
+`bd-bulk` 放在一张带勾选列的 [bd-table](components/table.md) 前面，和它配对（隔开放时写 `data-for="表格 id"`）。运行时接管之后它先收起；勾选任意一行时高度展开，`<span data-part="count">` 里的数字跟着变；全部取消时收起。勾选下面的实例试试。
 
 ```html preview
 <div class="bd-bulk" data-for="bulk-demo-instances">
@@ -68,7 +68,7 @@ summary: 表格上方的一条雾粉浅底操作栏：有勾选的行时展开�
 </script>
 ```
 
-表格和批量栏靠 `id` 配对：真实页面里写 `<table class="bd-table" id="instances">` 和 `<div class="bd-bulk" data-for="instances">`。同一页有多张表时，每张表的 `id` 不同，各配一条批量栏。
+批量栏紧挨着放在表格（或包着表格的 [bd-scroll](components/scroll.md)）前面时，不用写 `data-for`，自动和这张表配对。两者隔开放时靠 `id` 配对：`<table class="bd-table" id="instances">` 和 `<div class="bd-bulk" data-for="instances">`。
 
 ## 批量栏里的按钮
 

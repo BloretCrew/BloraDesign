@@ -6,6 +6,31 @@
  * 拇指：外圈雾粉浅底，悬停 / 拖动时外圈放大；读数气泡悬停 / 拖动时出现
  */
 @layer bd.components {
+  /* 运行时接管之前：先用 --bd-value 画出轨道和填充，不是一片空白（拇指和刻度等运行时画） */
+  .bd-slider:empty {
+    justify-content: center;
+    height: 28px;
+
+    &::before {
+      content: '';
+      height: 7px;
+      border-radius: var(--bd-radius-pill);
+      background: var(--bd-slot);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: var(--bd-value, 0%);
+      height: 7px;
+      margin-top: -3.5px;
+      border-radius: var(--bd-radius-pill);
+      background: var(--bd-blush-track);
+    }
+  }
+
   .bd-slider {
     --bd-thumb: 22px;
     --bd-thumb-core: 15px;

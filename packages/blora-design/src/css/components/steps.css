@@ -1,5 +1,6 @@
 /*
  * 步骤条 bd-steps：一排步骤块，当前步骤写 aria-current="step"，它之前的步骤自动显示为已完成（不需要额外标记）。
+ *   整个流程都完成了：去掉 aria-current，在 bd-steps 上写 data-complete，每一步都显示为已完成。
  *   <div class="bd-steps"><button><span data-part="title">镜像校验</span><span data-part="desc">SHA256 已签名</span></button>…</div>
  * 圆点里是序号（CSS 计数器），已完成显示对勾；状态变化时颜色渐变、圆点从 0.55 倍弹回（DESIGN.md · Motion）
  */
@@ -71,17 +72,20 @@
     }
 
     /* 当前步骤之前的都已完成：暖杏，圆点里是对勾 */
-    > :has(~ [aria-current='step']) {
+    > :has(~ [aria-current='step']),
+    &[data-complete] > * {
       background: var(--bd-sand-soft);
       color: var(--bd-sand-ink);
     }
 
-    > :has(~ [aria-current='step'])::before {
+    > :has(~ [aria-current='step'])::before,
+    &[data-complete] > ::before {
       content: '';
       background: var(--bd-sand-solid);
     }
 
-    > :has(~ [aria-current='step'])::after {
+    > :has(~ [aria-current='step'])::after,
+    &[data-complete] > ::after {
       content: '';
       position: absolute;
       top: 50%;

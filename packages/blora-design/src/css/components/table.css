@@ -57,6 +57,20 @@
       cursor: pointer;
     }
 
+    /* 勾选框禁用的行：不能点选，其余照常 */
+    tbody tr:has(.bd-checkbox:disabled) {
+      cursor: default;
+    }
+
+    /* 当前行（主从视图里正在看的那一行）：aria-current="true"，雾粉浅底，主列雾粉墨色 */
+    tbody tr[aria-current]:not([aria-current='false']) > td {
+      background: var(--bd-blush-soft);
+    }
+
+    tbody tr[aria-current]:not([aria-current='false']) > td > strong {
+      color: var(--bd-blush-ink);
+    }
+
     tbody tr[aria-selected='true'] > td {
       background: var(--bd-blush-soft);
     }

@@ -191,6 +191,124 @@ summary: 真正的 `<table>`，保留表格语义。默认是无横线的数据�
 </table>
 ```
 
+## 单元格里的下拉、不能勾选的行
+
+单元格里可以直接放 [bd-select](components/select.md)（改角色、改状态），触发按钮的 `aria-label` 写清是哪一行的哪一项。某一行不能被勾选（所有者、受保护的资源）时，在它的复选框上写 `disabled`：这一行点不中，「全选」也不会选它。
+
+```html preview
+<table class="bd-table" aria-label="成员">
+  <colgroup>
+    <col style="width: 38px" />
+    <col />
+    <col style="width: 180px" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th><input type="checkbox" class="bd-checkbox" aria-label="全选" /></th>
+      <th>成员</th>
+      <th>角色</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><input type="checkbox" class="bd-checkbox" aria-label="选择 林舟" disabled /></td>
+      <td><strong>林舟</strong><small>lin.zhou@blora.dev</small></td>
+      <td>
+        <div class="bd-select">
+          <button type="button" data-part="trigger" aria-label="林舟 的角色">
+            <span data-part="value">所有者</span>
+            <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div data-part="panel" popover>
+            <div role="listbox" aria-label="林舟 的角色">
+              <div role="option" data-value="owner" aria-selected="true">所有者</div>
+              <div role="option" data-value="admin">管理员</div>
+              <div role="option" data-value="member">成员</div>
+              <div role="option" data-value="viewer">只读</div>
+            </div>
+          </div>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td><input type="checkbox" class="bd-checkbox" aria-label="选择 沈其" /></td>
+      <td><strong>沈其</strong><small>shen.qi@blora.dev</small></td>
+      <td>
+        <div class="bd-select">
+          <button type="button" data-part="trigger" aria-label="沈其 的角色">
+            <span data-part="value">管理员</span>
+            <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div data-part="panel" popover>
+            <div role="listbox" aria-label="沈其 的角色">
+              <div role="option" data-value="owner">所有者</div>
+              <div role="option" data-value="admin" aria-selected="true">管理员</div>
+              <div role="option" data-value="member">成员</div>
+              <div role="option" data-value="viewer">只读</div>
+            </div>
+          </div>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td><input type="checkbox" class="bd-checkbox" aria-label="选择 宋晴" /></td>
+      <td><strong>宋晴</strong><small>song.qing@blora.dev</small></td>
+      <td>
+        <div class="bd-select">
+          <button type="button" data-part="trigger" aria-label="宋晴 的角色">
+            <span data-part="value">成员</span>
+            <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div data-part="panel" popover>
+            <div role="listbox" aria-label="宋晴 的角色">
+              <div role="option" data-value="owner">所有者</div>
+              <div role="option" data-value="admin">管理员</div>
+              <div role="option" data-value="member" aria-selected="true">成员</div>
+              <div role="option" data-value="viewer">只读</div>
+            </div>
+          </div>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+```
+
+## 当前行
+
+主从视图里，左边列表正在右边打开的那一行写 `aria-current="true"`：雾粉浅底，主列变成雾粉墨色。当前行只有一行；它和勾选是两回事，不要用 `aria-selected` 代替。
+
+```html preview
+<table class="bd-table" aria-label="部署记录">
+  <thead>
+    <tr>
+      <th>版本</th>
+      <th data-align="end">耗时</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>v2.14.0</strong><small>a3f9c21</small></td>
+      <td data-align="end"><data>48 秒</data></td>
+    </tr>
+    <tr aria-current="true">
+      <td><strong>v2.13.2</strong><small>9be04d7</small></td>
+      <td data-align="end"><data>52 秒</data></td>
+    </tr>
+    <tr>
+      <td><strong>v2.13.1</strong><small>17c2e80</small></td>
+      <td data-align="end"><data>1 分 06 秒</data></td>
+    </tr>
+  </tbody>
+</table>
+```
+
 ## 托盘表格
 
 对比表、DNS 记录这类界面表格写 `data-variant="tray"`：表头是托盘外的一行标签，`<tbody>` 是托盘，每一行是一个白色小格。列宽写在表格上：`style="--bd-table-columns: …"`（grid 列模板）。
@@ -308,6 +426,9 @@ summary: 真正的 `<table>`，保留表格语义。默认是无横线的数据�
 | 单元格内容       | `<code>` 规格、`<time>` 时间、`bd-pill` 状态、`<span data-part="muted">` 次要文字                 |
 | 用量             | `<span data-part="meter"><span class="bd-progress" aria-valuenow>…</span>42%</span>`              |
 | 行尾             | `<a href data-part="go" aria-label>` 进入详情                                                     |
+| 不能勾选的行     | 这一行的复选框写 `disabled`：点不中，「全选」跳过它                                               |
+| 当前行           | `<tr aria-current="true">`：主从视图里正在打开的那一行                                            |
+| 单元格里的下拉   | 直接放 `bd-select`，触发按钮的 `aria-label` 写清是哪一行                                          |
 | 分组（托盘表格） | `<tbody data-part="group"><tr><th colspan="列数">分组名</th></tr></tbody>`                        |
 
 选中状态由运行时根据复选框写到行上，不需要手写 `aria-selected`。一列可选的名称用 [bd-list](components/list.md)，三五条带说明的条目用 [bd-tray](components/tray.md)。

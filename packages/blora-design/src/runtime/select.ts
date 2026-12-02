@@ -31,6 +31,8 @@ export function registerSelect(): void {
     const multi = list.getAttribute('aria-multiselectable') === 'true';
     const placeholder = host.dataset.placeholder ?? '请选择…';
     trigger.setAttribute('aria-haspopup', 'listbox');
+    // 触发按钮上的 aria-label 是字段名（「默认区域」），会盖住按钮里的文字：读屏时把当前值接在后面
+    const fieldName = trigger.getAttribute('aria-label');
 
     const options = (): HTMLElement[] => [...list.querySelectorAll<HTMLElement>(OPTION)];
     const visible = (): HTMLElement[] =>
@@ -49,6 +51,11 @@ export function registerSelect(): void {
     const render = (): void => {
       const sel = selected();
       if (hidden) hidden.value = sel.map(valueOf).join(',');
+      if (fieldName)
+        trigger.setAttribute(
+          'aria-label',
+          `${fieldName}：${sel.length ? sel.map(labelOf).join('、') : placeholder}`,
+        );
       if (!valueBox) return;
       if (!multi) {
         // 选项里带圆点、图标时原样带到触发按钮里（勾选标记除外）；纯文字选项只写文字

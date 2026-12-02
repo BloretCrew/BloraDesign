@@ -55,6 +55,21 @@ summary: 雾粉浅底的胶囊标签，表示已选的筛选条件、关键词�
 <span class="bd-tag" data-shape="square" data-size="lg" data-tone="blush">Rust</span>
 ```
 
+## 一组标签
+
+几个标签放在一起（推荐词、技能、过滤条件）时，用 `<div data-part="tags">` 包起来：横排、间距 6、放不下自动换行，不用自己写布局。
+
+```html preview
+<div data-part="tags">
+  <button type="button" class="bd-tag" data-shape="square" data-size="lg">域名</button>
+  <button type="button" class="bd-tag" data-shape="square" data-size="lg">环境变量</button>
+  <button type="button" class="bd-tag" data-shape="square" data-size="lg">回滚</button>
+  <button type="button" class="bd-tag" data-shape="square" data-size="lg">发票</button>
+  <button type="button" class="bd-tag" data-shape="square" data-size="lg">自定义域名</button>
+  <button type="button" class="bd-tag" data-shape="square" data-size="lg">构建缓存</button>
+</div>
+```
+
 ## 写法
 
 | 写在哪       | 写法                                                                              |
@@ -64,6 +79,7 @@ summary: 雾粉浅底的胶囊标签，表示已选的筛选条件、关键词�
 | `data-shape` | `square`：方角标签块（21 高、6 圆角）                                             |
 | `data-tone`  | 只对方角块生效：`blush` `sand`；不写是中性                                        |
 | `data-size`  | `lg`：方角块 28 高                                                                |
+| 一组标签     | `<div data-part="tags">` 包住：横排、间距 6、自动换行                             |
 
 移除按钮没有内置行为：点击时由你从列表里去掉这个条件。[bd-select](components/select.md) 的多选会自己生成可移除的标签，不用手写。
 

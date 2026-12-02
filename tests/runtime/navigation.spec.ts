@@ -117,16 +117,14 @@ test('目录树：展开收起有高度过渡，选中文件时滑块跟随，�
     )
     .toBe('0');
 
-  // 键盘：焦点在第一个文件夹上，下移、Enter 选中
-  await page.locator('#tree > li').first().locator(':scope > [data-part="node"]').focus();
+  // 键盘：焦点在第一个文件夹（role="treeitem"）上，下移、Enter 选中
+  await page.locator('#tree > li').first().focus();
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   await expect(page.locator('#tree [aria-selected="true"]')).toContainText('config-keys.json');
   await page.keyboard.press('ArrowLeft');
-  await expect(
-    page.locator('#tree > li').first().locator(':scope > [data-part="node"]'),
-  ).toBeFocused();
+  await expect(page.locator('#tree > li').first()).toBeFocused();
   await page.keyboard.press('ArrowLeft');
   await expect(page.locator('#tree > li').first()).toHaveAttribute('aria-expanded', 'false');
 });

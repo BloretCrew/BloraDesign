@@ -43,6 +43,24 @@ summary: 多步流程的进度：一排步骤块，当前步骤雾粉，它之�
 </div>
 ```
 
+## 全部完成
+
+整个流程走完以后，去掉 `aria-current`，在 `bd-steps` 上写 `data-complete`：每一步都显示为已完成（暖杏、对勾）。
+
+```html preview
+<div class="bd-steps" data-complete>
+  <button type="button">
+    <span data-part="title">镜像校验</span><span data-part="desc">SHA256 已签名</span>
+  </button>
+  <button type="button">
+    <span data-part="title">灰度发布</span><span data-part="desc">5% 流量 · 无异常</span>
+  </button>
+  <button type="button">
+    <span data-part="title">全量切流</span><span data-part="desc">10:42 完成</span>
+  </button>
+</div>
+```
+
 ## 写法
 
 | 写在哪   | 写法                                                                    |
@@ -50,6 +68,7 @@ summary: 多步流程的进度：一排步骤块，当前步骤雾粉，它之�
 | 容器     | `<div class="bd-steps">`                                                |
 | 每一步   | 直接子元素 `<button type="button">`                                     |
 | 当前步骤 | `aria-current="step"`；之前的步骤自动显示为已完成，不需要另外标记       |
+| 全部完成 | 去掉 `aria-current`，在 `bd-steps` 上写 `data-complete`                 |
 | 内部     | `<span data-part="title">` 标题、`<span data-part="desc">` 说明（可选） |
 | 序号     | 圆点里的数字由 CSS 计数器生成，已完成的步骤换成对勾；不写进标记         |
 

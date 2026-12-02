@@ -79,4 +79,13 @@
       transform: rotate(-90deg);
     }
   }
+
+  /* 键盘焦点在 role="treeitem" 上（整棵子树那么大），焦点框只画在这一行 */
+  .bd-tree [role='treeitem']:focus-visible {
+    box-shadow: none;
+  }
+
+  .bd-tree [role='treeitem']:focus-visible > [data-part='node'] {
+    box-shadow: var(--bd-shadow-focus);
+  }
 }

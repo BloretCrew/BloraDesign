@@ -2,7 +2,7 @@
  * 单选组（分段控件、页签、分页、导航…）的共同行为：
  * - 选中状态写在 ARIA 上：role="radio" 用 aria-checked，role="tab" 用 aria-selected，普通按钮用 aria-pressed；
  * - 点击切换选中项并发出可取消的 bd-change 事件；组上写 data-bd-controlled 时只发事件、不改状态；
- * - 键盘：整组只有当前项可以 Tab 进入，方向键 / Home / End 在组内移动并选中；
+ * - 键盘：整组只有当前项可以 Tab 进入，方向键 / Home / End 在组内移动并选中（链接只移动焦点，Enter 打开）；
  * - 选中底是连续滑动的滑块（glide）。
  */
 import type { Cleanup } from './core';
@@ -104,7 +104,10 @@ export function choice(host: HTMLElement, opt: ChoiceOptions): Cleanup {
     else return;
     e.preventDefault();
     const target = all[to];
-    if (target) select(target, true);
+    if (!target) return;
+    // 链接（导航、分页里的 <a href>）：方向键只移动焦点，Enter 照常打开；不在没打开的页面上标「当前」
+    if (target.matches('a[href]')) target.focus();
+    else select(target, true);
   };
 
   const mo = new MutationObserver(syncTabIndex);

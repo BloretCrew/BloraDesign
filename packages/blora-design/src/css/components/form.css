@@ -125,6 +125,45 @@
     color: var(--bd-ink-secondary);
   }
 
+  /* 校验失败：控件写 aria-invalid="true"（DESIGN.md · Components · 表单）。蔷薇浅底，聚焦时蔷薇光晕；
+     高对比模式下再加一圈蔷薇墨色边界。错误原因写在 bd-field 的 data-part="error" 里，不只靠颜色 */
+  :is(
+    .bd-input:has(> :is(input, textarea)[aria-invalid='true']),
+    :is(input, textarea).bd-input[aria-invalid='true'],
+    .bd-textarea[aria-invalid='true'],
+    :is(.bd-select, .bd-date) > [data-part='trigger'][aria-invalid='true']
+  ) {
+    background: var(--bd-rose-soft);
+    box-shadow: var(--bd-shadow-invalid);
+  }
+
+  :is(
+    .bd-input:has(> :is(input, textarea)[aria-invalid='true']),
+    :is(input, textarea).bd-input[aria-invalid='true'],
+    .bd-textarea[aria-invalid='true']
+  ):is(:focus-within, :focus-visible),
+  :is(.bd-select, .bd-date)
+    > [data-part='trigger'][aria-invalid='true']:is(:focus-visible, [aria-expanded='true']) {
+    background: var(--bd-control);
+    box-shadow: var(--bd-shadow-invalid), var(--bd-shadow-focus-invalid);
+  }
+
+  /* 禁用：和开关、勾选框一样整体淡到 50%，不能点 */
+  :is(
+    .bd-input:has(> :is(input, textarea):disabled),
+    .bd-input[aria-disabled='true'],
+    :is(input, textarea).bd-input:disabled,
+    .bd-textarea:disabled,
+    :is(.bd-select, .bd-date) > [data-part='trigger']:disabled
+  ) {
+    opacity: 0.5;
+    cursor: not-allowed;
+
+    > * {
+      cursor: not-allowed;
+    }
+  }
+
   .bd-input[data-readonly] > :is(data, code, span:not([data-part])) {
     overflow: hidden;
     text-overflow: ellipsis;

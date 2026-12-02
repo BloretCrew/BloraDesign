@@ -40,7 +40,7 @@ summary: 表单里的一个字段：标签在上、控件在中、一行提示�
 
 ## 错误
 
-校验失败时把提示换成 `<p data-part="error">`（雾玫瑰墨色），控件写 `aria-invalid="true"`，并用 `aria-describedby` 指向错误文字，屏幕阅读器才会读出来。错误和提示不同时出现。
+校验失败时把提示换成 `<p data-part="error">`（蔷薇墨色），控件写 `aria-invalid="true"`，并用 `aria-describedby` 指向错误文字，屏幕阅读器才会读出来。错误和提示不同时出现。写了 `aria-invalid` 的输入框、文本框、选择器和日期的触发按钮变成蔷薇浅底，聚焦时是蔷薇光晕（高对比模式下再加一圈蔷薇墨色边界）；错误原因一定要写成文字，不能只靠颜色。
 
 ```html preview
 <div class="bd-form">
