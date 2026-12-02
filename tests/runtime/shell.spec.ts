@@ -1,4 +1,6 @@
 /** 构图层与运行时：圆角规则、编号、选中滑块、侧栏收起、滚动滑块、段落末尾不留孤字 */
+import pixelmatch from 'pixelmatch';
+import { PNG } from 'pngjs';
 import { expect, test, type Page } from '@playwright/test';
 
 const PAGE = '/recipes/patterns/console-overview.html';
@@ -343,5 +345,10 @@ test('页面后来加的样式：选中滑块的遮罩副本跟着换上新样�
   const early = await fresh.locator('.bd-rail').screenshot({ animations: 'disabled' });
   await fresh.close();
 
-  expect(Buffer.compare(later, early)).toBe(0);
+  // 无头浏览器里 iframe 和顶层页面的抗锯齿可能差几个像素；出问题时整个选中项错位，差几百上千个像素
+  const a = PNG.sync.read(later);
+  const b = PNG.sync.read(early);
+  expect([a.width, a.height]).toEqual([b.width, b.height]);
+  const bad = pixelmatch(a.data, b.data, null, a.width, a.height, { threshold: 0.2 });
+  expect(bad).toBeLessThan(120);
 });
