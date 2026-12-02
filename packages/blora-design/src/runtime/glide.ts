@@ -70,6 +70,56 @@ function documentStyles(): { sheets: CSSStyleSheet[]; links: string[] } {
   return styleCache;
 }
 
+/**
+ * 页面后来加载、删掉或改写了样式（按需加载的路由、Vue / React 注入的 <style>、晚到的 <link>），
+ * 遮罩副本要换上新的样式表，否则副本的尺寸和真实各项对不上。所有滑块共用一个监听。
+ * （直接用 CSSOM insertRule 改样式的不会触发 DOM 变化，这种情况监听不到。）
+ */
+const styleListeners = new Set<() => void>();
+let styleWatch: MutationObserver | null = null;
+
+const isStyleNode = (n: Node): boolean =>
+  n instanceof HTMLStyleElement || (n instanceof HTMLLinkElement && /\bstylesheet\b/i.test(n.rel));
+
+function stylesChanged(): void {
+  styleCache = null;
+  styleListeners.forEach((fn) => fn());
+}
+
+function watchStyles(fn: () => void): () => void {
+  styleListeners.add(fn);
+  if (!styleWatch) {
+    styleWatch = new MutationObserver((records) => {
+      for (const m of records) {
+        const t = m.target instanceof Element ? m.target : m.target.parentElement;
+        if (
+          t instanceof HTMLStyleElement ||
+          [...m.addedNodes, ...m.removedNodes].some(isStyleNode)
+        ) {
+          stylesChanged();
+          return;
+        }
+      }
+    });
+    styleWatch.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+    // <link> 加载完才读得到规则
+    document.addEventListener(
+      'load',
+      (e) => {
+        if (e.target instanceof Node && isStyleNode(e.target)) stylesChanged();
+      },
+      true,
+    );
+  }
+  return () => {
+    styleListeners.delete(fn);
+  };
+}
+
 /** 组本身透明时，遮罩副本要垫上真正露出来的底色（往上找第一个不透明的背景） */
 function backdrop(el: Element): string {
   for (let e: Element | null = el; e; e = e.parentElement) {
@@ -321,9 +371,19 @@ export function glide(host: HTMLElement, opt: GlideOptions): Cleanup {
   host.addEventListener('scroll', onScroll, { passive: true });
   // 深色模式切换时，透明组的垫底色要重新取
   const themeMo = new MutationObserver(() => schedule(true));
-  themeMo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  themeMo.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme', 'data-contrast'],
+  });
   const scheme = matchMedia('(prefers-color-scheme: dark)');
   scheme.addEventListener('change', onResize);
+  const contrast = matchMedia('(prefers-contrast: more)');
+  contrast.addEventListener('change', onResize);
+  // 页面样式变了：遮罩副本换上新样式表，滑块按新尺寸重新定位
+  const unwatchStyles = watchStyles(() => {
+    if (useMask) buildMask();
+    schedule(true);
+  });
 
   /* ---------- 拖拽 ---------- */
   let press: {
@@ -480,6 +540,8 @@ export function glide(host: HTMLElement, opt: GlideOptions): Cleanup {
     ro.disconnect();
     themeMo.disconnect();
     scheme.removeEventListener('change', onResize);
+    contrast.removeEventListener('change', onResize);
+    unwatchStyles();
     window.removeEventListener('resize', onResize);
     window.removeEventListener('pagehide', onLeave);
     host.removeEventListener('scroll', onScroll);

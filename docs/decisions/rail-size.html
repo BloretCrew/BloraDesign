@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>侧栏尺寸：三档对比</title>
+    <link rel="stylesheet" href="../../packages/blora-design/dist/blora.css" />
+    <script type="module" src="../../packages/blora-design/dist/blora.js"></script>
+    <style>
+      /* 决策页：同一个控制台页面放三遍，每遍往页面里注入一档侧栏尺寸 */
+      .frame {
+        width: 100%;
+        height: 620px;
+        border-radius: var(--bd-radius-tray);
+        background: var(--bd-canvas);
+      }
+      .cr {
+        font-family: var(--bd-font-mono);
+        font-size: 12px;
+        color: var(--bd-ink-tertiary);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="bd-page" style="max-width: 1440px; margin: 12px auto; padding: 0 12px">
+      <header class="bd-tile" data-variant="page">
+        <p data-part="eyebrow">Rail · size</p>
+        <h1>侧栏尺寸：三档对比</h1>
+        <p>
+          同一个控制台页面，只换侧栏的尺寸。现在侧栏导航项 44 高、图标 19，比页面里的分区导航（36
+          高、图标 15）、按钮（35 高）大一档。收起时导航项仍是正圆，侧栏圆角跟着变（同心）。
+        </p>
+      </header>
+      <section class="bd-mosaic" data-cols="1" id="frames"></section>
+    </main>
+    <script type="module">
+      const SIZES = [
+        { key: 'A', name: '现在', item: 44, icon: 19, font: 13.5, brand: 15.5, width: 208 },
+        { key: 'B', name: '小一号', item: 40, icon: 18, font: 13.5, brand: 15, width: 204 },
+        { key: 'C', name: '和分区导航一样', item: 36, icon: 16, font: 13, brand: 14.5, width: 200 },
+      ];
+      const css = (s) => `
+        .bd-app { --bd-rail-width: ${s.width}px; --bd-rail-collapsed: ${s.item + 20}px; }
+        .bd-rail { --bd-rail-icon: ${s.icon}px; --bd-radius-rail: ${s.item / 2 + 10}px; }
+        .bd-rail :is(a, button):not([data-part]), .bd-rail [data-part='collapse'] { height: ${s.item}px; font-size: ${s.font}px; }
+        .bd-rail [data-part='logo'] { width: ${s.item}px; height: ${s.item}px; }
+        .bd-rail > [data-part='brand'] { font-size: ${s.brand}px; }`;
+      const host = document.getElementById('frames');
+      for (const s of SIZES) {
+        const tile = document.createElement('article');
+        tile.className = 'bd-tile';
+        tile.innerHTML = `<header class="bd-head"><h2>${s.key} · ${s.name}</h2><p>导航项 ${s.item} 高 · 图标 ${s.icon} · 文字 ${s.font} · 侧栏宽 ${s.width}、收起 ${s.item + 20}、圆角 ${s.item / 2 + 10}</p></header>`;
+        const frame = document.createElement('iframe');
+        frame.className = 'frame';
+        frame.title = `侧栏尺寸 ${s.key}`;
+        frame.src = '../../recipes/pages/console.html';
+        frame.addEventListener('load', () => {
+          const style = frame.contentDocument.createElement('style');
+          style.textContent = css(s);
+          frame.contentDocument.head.append(style);
+        });
+        tile.append(frame);
+        host.append(tile);
+      }
+    </script>
+  </body>
+</html>

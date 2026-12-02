@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>页面加载后才加入的样式</title>
+    <style>
+      body {
+        margin: 0;
+      }
+      iframe {
+        display: block;
+        width: 1380px;
+        height: 900px;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 和按需加载的样式一样：子页面跑起来之后，才往它的 <head> 里加一段改侧栏尺寸的样式 -->
+    <iframe src="../../recipes/pages/console.html" title="控制台"></iframe>
+    <script>
+      const frame = document.querySelector('iframe');
+      frame.addEventListener('load', () => {
+        const doc = frame.contentDocument;
+        const s = doc.createElement('style');
+        s.textContent = window.LATE_CSS ?? '';
+        doc.head.append(s);
+        document.body.dataset.injected = '';
+      });
+    </script>
+  </body>
+</html>

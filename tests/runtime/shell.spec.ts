@@ -307,3 +307,41 @@ test('文档站：点本页目录，选中底连续滑动，不重新载入页�
   expect(r.same).toBe(true);
   expect(r.distinct).toBeGreaterThan(4);
 });
+
+test('页面后来加的样式：选中滑块的遮罩副本跟着换上新样式，和一开始就有这段样式时完全一样', async ({
+  page,
+  browser,
+}) => {
+  // 按需加载的路由、Vue / React 注入的 <style>：页面已经跑起来之后才到
+  const CSS = `
+    .bd-app { --bd-rail-width: 200px; --bd-rail-collapsed: 56px; }
+    .bd-rail { --bd-rail-icon: 16px; --bd-radius-rail: 28px; }
+    .bd-rail :is(a, button):not([data-part]) { height: 36px; font-size: 13px; }`;
+
+  await page.setViewportSize({ width: 1380, height: 900 });
+  await page.addInitScript((css) => {
+    (window as unknown as { LATE_CSS: string }).LATE_CSS = css;
+  }, CSS);
+  await page.goto('/tests/fixtures/late-style.html');
+  await page.waitForSelector('body[data-injected]', { state: 'attached' });
+  await page.waitForTimeout(1200);
+  const later = await page
+    .frameLocator('iframe')
+    .locator('.bd-rail')
+    .screenshot({ animations: 'disabled' });
+
+  // 对照：这段样式直接写在页面的 <head> 里，运行时启动之前就在
+  const fresh = await browser.newPage({ viewport: { width: 1380, height: 900 } });
+  const url = new URL('/recipes/pages/console.html', page.url()).href;
+  await fresh.route(url, async (route) => {
+    const res = await route.fetch();
+    const html = (await res.text()).replace('</head>', `<style>${CSS}</style></head>`);
+    await route.fulfill({ response: res, body: html });
+  });
+  await fresh.goto(url);
+  await fresh.waitForTimeout(1200);
+  const early = await fresh.locator('.bd-rail').screenshot({ animations: 'disabled' });
+  await fresh.close();
+
+  expect(Buffer.compare(later, early)).toBe(0);
+});
