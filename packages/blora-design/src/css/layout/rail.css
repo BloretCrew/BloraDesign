@@ -1,14 +1,14 @@
 /*
- * 侧栏 bd-rail：胶囊形，外圆角 32，里面的 Logo、导航项、选中底都是 32 − 10 = 22（DESIGN.md · Shapes · 侧栏是胶囊形）
+ * 侧栏 bd-rail：胶囊形，外圆角 30，里面的 Logo、导航项、选中底都是 30 − 10 = 20（DESIGN.md · Shapes · 侧栏是胶囊形）
  * 导航项是侧栏里没有 data-part 的 <a> / <button>，当前项写 aria-current="page"
  */
 @layer bd.layout {
   .bd-rail {
     --bd-rail-pad: 10px;
-    --bd-rail-icon: 19px;
-    /* 收起时导航项是 44×44 的正圆，图标居中：(64 − 20 − 19) / 2 */
+    --bd-rail-icon: 18px;
+    /* 收起时导航项是 40×40 的正圆，图标居中：(60 − 20 − 18) / 2 */
     --bd-rail-icon-x: calc(
-      (var(--bd-rail-collapsed, 64px) - var(--bd-rail-pad) * 2 - var(--bd-rail-icon)) / 2
+      (var(--bd-rail-collapsed, 60px) - var(--bd-rail-pad) * 2 - var(--bd-rail-icon)) / 2
     );
     --bd-radius-rail-item: calc(var(--bd-radius-rail) - var(--bd-rail-pad));
     --bd-glide-bg: var(--bd-blush-soft);
@@ -33,7 +33,7 @@
     gap: 12px;
     padding-bottom: 18px;
     white-space: nowrap;
-    font-size: 15.5px;
+    font-size: 15px;
     font-weight: 650;
     letter-spacing: -0.01em;
     color: var(--bd-ink);
@@ -43,8 +43,8 @@
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     border-radius: var(--bd-radius-rail-item);
     background: var(--bd-blush-soft);
     color: var(--bd-blush-solid);
@@ -82,7 +82,7 @@
     gap: 10px;
     flex-shrink: 0;
     width: 100%;
-    height: 44px;
+    height: 40px;
     padding: 0 10px 0 var(--bd-rail-icon-x);
     overflow: hidden;
     border-radius: var(--bd-radius-rail-item);

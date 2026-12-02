@@ -10,6 +10,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
+import { LEGACY_RAIL } from './legacy-rail';
 
 const FONTS = `
 @font-face { font-family: Inter; font-weight: 100 900; src: url(/packages/blora-design/dist/fonts/inter-latin-wght-normal.woff2) format('woff2-variations'); }
@@ -88,6 +89,7 @@ const ours = (p: string) => `/recipes/pages/${p.replace(/^demo-/, '')}.html`;
 async function shoot(page: Page, url: string, scene: string | undefined, ref: boolean) {
   await page.goto(url);
   if (ref) await page.addStyleTag({ content: FONTS });
+  else await page.addStyleTag({ content: LEGACY_RAIL });
   await page.addStyleTag({ content: QUIET });
   if (scene) {
     await page.evaluate((s) => (window as unknown as { go: (s: string) => void }).go(s), scene);

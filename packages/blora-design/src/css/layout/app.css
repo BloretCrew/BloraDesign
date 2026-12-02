@@ -4,8 +4,8 @@
  */
 @layer bd.layout {
   .bd-app {
-    --bd-rail-width: 208px;
-    --bd-rail-collapsed: 64px;
+    --bd-rail-width: 204px;
+    --bd-rail-collapsed: 60px;
 
     display: grid;
     grid-template-columns: var(--bd-rail-width) minmax(0, 1fr);

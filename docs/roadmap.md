@@ -132,6 +132,8 @@
   - Cortado 0.1.1 新增 rosewater-360 / 390 / 420 / 450 和 apricot-345（高对比模式的暖杏图形色），0.1.2 新增 rosewater-340。
   - 深色模式的灰阶按 APCA 偏暗，各提亮一档：secondary slate-155、description slate-195、prose slate-125、tertiary slate-290、quaternary slate-385。
   - 浅色的蔷薇头像、日程里的蔷薇事件：蔷薇墨字在 rose.fill 上只有 Lc 58，底色改成 rose.fill 和 rose.soft 七三混合（看起来几乎一样），Lc 62。
+- 侧栏比其他组件大一档（对比页：`docs/decisions/rail-size.html`）：缩小一号，导航项 44 → 40、图标 19 → 18、品牌名 15.5 → 15、宽 208 → 204、收起 64 → 60、外圆角 32 → 30（里面 20，仍然同心）。和参考页比对时，测试把侧栏临时还原成参考页的尺寸（`tests/visual/legacy-rail.ts`），页面其余部分照常逐像素比对。
+- 选中滑块：页面后来加载、改写样式时（按需加载的路由、Vue / React 注入的 `<style>`），遮罩副本换上新样式表；以前副本一直用启动时的样式，尺寸会对不上。
 
 **已定（2026-11-27，对比页：`docs/decisions/phase-1.html`）**
 

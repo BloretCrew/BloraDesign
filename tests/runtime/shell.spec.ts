@@ -130,19 +130,19 @@ test('收起侧栏：宽度连续变化，刷新后保持收起且不播放过�
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await page.waitForTimeout(500);
   expect(await page.locator('.bd-rail').evaluate((el) => el.getBoundingClientRect().width)).toBe(
-    64,
+    60,
   );
   // 过渡结束后对齐；机器负载高时过渡可能晚一点结束，所以轮询等待
   await expect.poll(() => glideOffset(page), { timeout: 2000 }).toEqual([0, 0, 0, 0]);
   await page.reload();
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   expect(await page.locator('.bd-rail').evaluate((el) => el.getBoundingClientRect().width)).toBe(
-    64,
+    60,
   );
   await toggle.click();
   await page.waitForTimeout(500);
   expect(await page.locator('.bd-rail').evaluate((el) => el.getBoundingClientRect().width)).toBe(
-    208,
+    204,
   );
 });
 

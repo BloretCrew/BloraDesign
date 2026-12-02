@@ -9,6 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { diff } from './compare';
+import { LEGACY_RAIL } from './legacy-rail';
 
 const METRICS = readFileSync(new URL('./shell-metrics.js', import.meta.url), 'utf8');
 // 参考页没有打包字体：注入框架自带的同一套字体，两边用同样的字形比较
@@ -23,6 +24,7 @@ type M = any;
 async function measure(page: Page, url: string, kind: 'reference' | 'framework'): Promise<M> {
   await page.goto(url);
   if (kind === 'reference') await page.addStyleTag({ content: FONTS });
+  else await page.addStyleTag({ content: LEGACY_RAIL });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(600);
   await page.addScriptTag({ content: METRICS });
