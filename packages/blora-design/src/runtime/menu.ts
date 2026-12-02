@@ -115,10 +115,30 @@ function contextMenu(zone: HTMLElement): (() => void) | undefined {
     panel.setAttribute('data-placement', top < y ? 'top-start' : 'bottom-start');
     panel.querySelector<HTMLElement>(ITEM)?.focus();
   };
+  // 右键按下时就会触发 contextmenu；Safari 在随后的松开时把刚打开的浮层当成「点了外面」关掉。
+  // 所以按着右键时，等松开以后再打开（键盘的菜单键 / Shift+F10 没有按下这一步，立刻打开）
+  let rightDown = false;
+  const onDown = (e: PointerEvent): void => {
+    rightDown = e.button === 2;
+  };
   const onContext = (e: MouseEvent): void => {
     if (panel.contains(e.target as Node)) return;
     e.preventDefault();
-    open(e.clientX, e.clientY);
+    const { clientX: x, clientY: y } = e;
+    if (!rightDown) {
+      open(x, y);
+      return;
+    }
+    let done = false;
+    const later = (): void => {
+      if (done) return;
+      done = true;
+      rightDown = false;
+      removeEventListener('pointerup', later, true);
+      setTimeout(() => open(x, y));
+    };
+    addEventListener('pointerup', later, true);
+    setTimeout(later, 600);
   };
   const onClickZone = (e: MouseEvent): void => {
     if (zone.dataset.trigger !== 'click' || panel.contains(e.target as Node)) return;
@@ -126,11 +146,13 @@ function contextMenu(zone: HTMLElement): (() => void) | undefined {
   };
   const onKey = menuKeys(panel);
   const onClick = menuClick(zone, panel, null);
+  zone.addEventListener('pointerdown', onDown);
   zone.addEventListener('contextmenu', onContext);
   zone.addEventListener('click', onClickZone);
   panel.addEventListener('keydown', onKey);
   panel.addEventListener('click', onClick);
   return () => {
+    zone.removeEventListener('pointerdown', onDown);
     zone.removeEventListener('contextmenu', onContext);
     zone.removeEventListener('click', onClickZone);
     panel.removeEventListener('keydown', onKey);

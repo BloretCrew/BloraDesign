@@ -69,14 +69,20 @@ export function popover(
     opt.onToggle?.(open);
   };
   // 内容变化（搜索过滤、换月）导致面板变高时重新放置
+  // 放到下一帧再摆：在回调里直接改位置，Safari 会报 ResizeObserver 循环
+  let roFrame = 0;
   const ro = new ResizeObserver(() => {
-    if (panel.matches(':popover-open')) place();
+    cancelAnimationFrame(roFrame);
+    roFrame = requestAnimationFrame(() => {
+      if (panel.matches(':popover-open')) place();
+    });
   });
   ro.observe(panel);
   panel.addEventListener('beforetoggle', onBefore);
   panel.addEventListener('toggle', onToggle);
 
   return () => {
+    cancelAnimationFrame(roFrame);
     ro.disconnect();
     panel.removeAttribute('data-bd-floating');
     panel.removeEventListener('beforetoggle', onBefore);

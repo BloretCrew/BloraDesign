@@ -135,6 +135,11 @@
 - 侧栏比其他组件大一档（对比页：`docs/decisions/rail-size.html`）：缩小一号，导航项 44 → 40、图标 19 → 18、品牌名 15.5 → 15、宽 208 → 204、收起 64 → 60、外圆角 32 → 30（里面 20，仍然同心）。和参考页比对时，测试把侧栏临时还原成参考页的尺寸（`tests/visual/legacy-rail.ts`），页面其余部分照常逐像素比对。
 - 选中滑块：页面后来加载、改写样式时（按需加载的路由、Vue / React 注入的 `<style>`），遮罩副本换上新样式表；以前副本一直用启动时的样式，尺寸会对不上。
 - 深浅色和主题设定（样稿：`docs/decisions/theme-menu.html`）：顶栏右边一个深浅色切换按钮（`data-bd-display="theme"`，一键切换），旁边「主题设定」浮层（配色分段 + 高对比模式开关）。运行时 `display.ts` 负责切换、记住选择（`bd-display`）、跟随系统，页面不再自己写切换脚本；文档站和四个示例页面的顶栏都换成了这一套。
+- 跨浏览器：运行时行为测试在 Chromium、Firefox、WebKit（Safari 的引擎）里各跑一遍（和参考页的逐像素比对仍只在 Chromium，字体渲染各引擎不同）。WebKit 查出并修掉三个真问题：
+  - 选中滑块副本里的样式表以页面地址为基准，`@font-face` 的相对地址解析错，Safari 去请求不存在的字体（404）。副本改用原样式表的地址做基准，并且不再复制字体声明。
+  - 右键菜单在 Safari 里一闪就关：右键按下时打开，松开时被当成「点了外面」。改成按着右键时等松开再打开。
+  - 滚动滑块、浮层的 ResizeObserver 回调里直接改布局，Safari 报「ResizeObserver loop completed with undelivered notifications」。改成下一帧再改。
+  - 本机（macOS 27）上 Playwright 的 Firefox 启动不了，Firefox 只在 CI（Linux）上跑。
 - 组件缺口（第 ④ 阶段留下的）：
   - 输入框、文本框、选择器和日期的触发按钮支持 `aria-invalid`（蔷薇浅底、蔷薇光晕，高对比模式加边界）和 `disabled`（淡到 50%）；新增投影变量 `invalid`、`focus-invalid`。
   - 头像叠放组、一组标签进了核心：`<span>` 包住相邻的头像自动横排、不被压扁；`<div data-part="tags">` 横排换行。

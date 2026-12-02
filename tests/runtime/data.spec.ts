@@ -77,8 +77,15 @@ test('进度条：aria-valuenow 同步到宽度', async ({ page }) => {
   ).toBe('68%');
 });
 
-test('代码块：复制时去掉命令提示符，按钮短暂显示「已复制」', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('代码块：复制时去掉命令提示符，按钮短暂显示「已复制」', async ({
+  page,
+  context,
+  browserName,
+}) => {
+  // 剪贴板权限的名字各浏览器不同：WebKit 没有 clipboard-write，Firefox 不需要授权
+  if (browserName === 'chromium')
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  if (browserName === 'webkit') await context.grantPermissions(['clipboard-read']);
   await page.goto(DATA);
   await page.locator('#code [data-part="copy"]').click();
   await expect(page.locator('#code [data-part="copy"] > span')).toHaveText('已复制');

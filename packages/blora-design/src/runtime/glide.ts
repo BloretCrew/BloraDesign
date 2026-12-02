@@ -58,8 +58,14 @@ function documentStyles(): { sheets: CSSStyleSheet[]; links: string[] } {
   const links: string[] = [];
   for (const s of list) {
     try {
-      const text = [...s.cssRules].map((r) => r.cssText).join('\n');
-      const c = new CSSStyleSheet();
+      // 字体已经由页面加载，副本里不用再声明一遍
+      const text = [...s.cssRules]
+        .filter((r) => !(r instanceof CSSFontFaceRule))
+        .map((r) => r.cssText)
+        .join('\n');
+      // 复制出来的样式表默认以页面地址为基准，样式表里的相对 url() 会解析错（Safari 会去请求不存在的地址）：
+      // 用原样式表自己的地址做基准
+      const c = new CSSStyleSheet({ baseURL: s.href ?? document.baseURI });
       c.replaceSync(text);
       sheets.push(c);
     } catch {

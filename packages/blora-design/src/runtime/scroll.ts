@@ -117,8 +117,13 @@ function thumb(scroller: HTMLElement, axis: Axis, page: boolean): Cleanup {
     scroller.addEventListener('pointerleave', onLeave);
   }
 
-  // 内容尺寸变化（加载更多、展开折叠）时重新计算
-  const ro = new ResizeObserver(update);
+  // 内容尺寸变化（加载更多、展开折叠）时重新计算。放到下一帧：在回调里直接改尺寸，
+  // Safari 会报「ResizeObserver loop completed with undelivered notifications」
+  let roFrame = 0;
+  const ro = new ResizeObserver(() => {
+    cancelAnimationFrame(roFrame);
+    roFrame = requestAnimationFrame(update);
+  });
   ro.observe(scroller);
   for (const child of scroller.children) if (child !== el) ro.observe(child);
   const mo = new MutationObserver(() => {
@@ -135,6 +140,7 @@ function thumb(scroller: HTMLElement, axis: Axis, page: boolean): Cleanup {
       scroller.removeEventListener('pointerenter', onEnter);
       scroller.removeEventListener('pointerleave', onLeave);
     }
+    cancelAnimationFrame(roFrame);
     ro.disconnect();
     mo.disconnect();
     el.remove();
