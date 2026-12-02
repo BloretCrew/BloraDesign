@@ -1,18 +1,5 @@
-// 文档站自己的两件事：深色模式切换（记在 localStorage 里）；站内换页不刷新（只换页面主体，侧栏留在原地，选中底直接滑过去）
-const KEY = 'bd-site-theme';
-const html = document.documentElement;
-const saved = localStorage.getItem(KEY);
-if (saved) html.dataset.theme = saved;
-
-document.addEventListener('click', (e) => {
-  const btn = e.target instanceof Element && e.target.closest('[data-site="theme"]');
-  if (!btn) return;
-  const dark =
-    html.dataset.theme === 'dark' ||
-    (!html.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
-  html.dataset.theme = dark ? 'light' : 'dark';
-  localStorage.setItem(KEY, html.dataset.theme);
-});
+// 文档站自己的事：站内换页不刷新（只换页面主体，侧栏留在原地，选中底直接滑过去）。
+// 深浅色和高对比模式由运行时处理（顶栏的 data-bd-display 控件）
 
 /* ---------------- 站内换页 ---------------- */
 

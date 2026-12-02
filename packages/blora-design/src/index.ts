@@ -9,6 +9,7 @@ import { registerData } from './runtime/data';
 import { registerChart } from './runtime/chart';
 import { registerDate } from './runtime/date';
 import { registerDialogs } from './runtime/dialog';
+import { registerDisplay } from './runtime/display';
 import { registerFeedback } from './runtime/feedback';
 import { registerForm } from './runtime/form';
 import { registerMenus } from './runtime/menu';
@@ -33,6 +34,7 @@ export { confirm, toast } from './runtime/feedback';
 export type { ConfirmOptions, ToastOptions } from './runtime/feedback';
 
 if (typeof document !== 'undefined') {
+  registerDisplay();
   registerRail();
   registerScroll();
   registerSegmented();

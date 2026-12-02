@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>深浅色按钮与主题设定菜单：样稿</title>
+    <link rel="stylesheet" href="../../packages/blora-design/dist/blora.css" />
+    <script type="module" src="../../packages/blora-design/dist/blora.js"></script>
+    <style>
+      /* 样稿专用，定稿后收进框架：按下的切换按钮用雾粉浅底 + 雾粉墨色 */
+      .bd-button[aria-pressed='true'] {
+        --bd-button-bg: var(--bd-blush-soft);
+        --bd-button-bg-hover: var(--bd-blush-soft-hover);
+        --bd-button-ink: var(--bd-blush-ink);
+      }
+      [data-sample='panel'] {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 300px;
+        padding: 14px;
+      }
+      [data-sample='label'] {
+        font-size: var(--bd-text-label-size);
+        font-weight: var(--bd-text-label-weight);
+        color: var(--bd-ink-tertiary);
+      }
+      [data-sample='panel'] .bd-segmented {
+        align-self: stretch;
+        grid-auto-columns: minmax(0, 1fr);
+      }
+      [data-sample='panel'] .bd-segmented > button {
+        justify-content: center;
+        gap: 6px;
+      }
+      [data-sample='panel'] .bd-item small {
+        overflow: visible;
+        white-space: normal;
+        text-overflow: clip;
+      }
+    </style>
+  </head>
+  <body>
+    <svg hidden>
+      <symbol
+        id="i-palette"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+        <path
+          d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"
+        />
+      </symbol>
+      <symbol
+        id="i-monitor"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect width="20" height="14" x="2" y="3" rx="2" />
+        <path d="M8 21h8" />
+        <path d="M12 17v4" />
+      </symbol>
+      <symbol
+        id="i-sun"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2" />
+        <path d="M12 20v2" />
+        <path d="m4.93 4.93 1.41 1.41" />
+        <path d="m17.66 17.66 1.41 1.41" />
+        <path d="M2 12h2" />
+        <path d="M20 12h2" />
+        <path d="m6.34 17.66-1.41 1.41" />
+        <path d="m19.07 4.93-1.41 1.41" />
+      </symbol>
+      <symbol
+        id="i-moon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </symbol>
+      <symbol
+        id="i-contrast"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 18a6 6 0 0 0 0-12v12z" fill="currentColor" />
+      </symbol>
+      <symbol
+        id="i-bell"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+        <path
+          d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"
+        />
+      </symbol>
+    </svg>
+    <main class="bd-page" style="max-width: 1100px; margin: 12px auto; padding: 0 12px">
+      <header class="bd-topbar">
+        <nav class="bd-breadcrumb" aria-label="位置">
+          <span>Blora Labs</span><span aria-current="page">总览</span>
+        </nav>
+        <div data-part="end">
+          <button
+            type="button"
+            class="bd-button"
+            data-shape="icon"
+            aria-label="切换深色模式"
+            data-tip="深色模式"
+            id="theme"
+          >
+            <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-moon" /></svg>
+          </button>
+          <div class="bd-popover" id="settings">
+            <button
+              type="button"
+              class="bd-button"
+              data-shape="icon"
+              data-part="trigger"
+              aria-label="主题设定"
+              data-tip="主题设定"
+            >
+              <svg data-icon width="15" height="15" aria-hidden="true">
+                <use href="#i-palette" />
+              </svg>
+            </button>
+            <div data-part="panel" popover>
+              <div data-sample="panel">
+                <span data-sample="label" id="scheme-label">配色</span>
+                <div
+                  class="bd-segmented"
+                  role="radiogroup"
+                  aria-labelledby="scheme-label"
+                  id="scheme"
+                >
+                  <button type="button" role="radio" aria-checked="true" data-value="system">
+                    <svg data-icon width="14" height="14" aria-hidden="true">
+                      <use href="#i-monitor" /></svg
+                    >跟随系统
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-value="light">
+                    <svg data-icon width="14" height="14" aria-hidden="true">
+                      <use href="#i-sun" /></svg
+                    >浅色
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-value="dark">
+                    <svg data-icon width="14" height="14" aria-hidden="true">
+                      <use href="#i-moon" /></svg
+                    >深色
+                  </button>
+                </div>
+                <ul class="bd-tray">
+                  <li class="bd-item">
+                    <span data-part="icon" data-tone="blush">
+                      <svg data-icon width="15" height="15" aria-hidden="true">
+                        <use href="#i-contrast" />
+                      </svg>
+                    </span>
+                    <div>
+                      <strong id="contrast-label">高对比模式</strong>
+                      <small
+                        >加深文字、边界和焦点，更容易看清。系统开启「增强对比度」时自动打开。</small
+                      >
+                    </div>
+                    <span data-part="end">
+                      <button
+                        type="button"
+                        class="bd-switch"
+                        role="switch"
+                        aria-checked="false"
+                        aria-labelledby="contrast-label"
+                        id="contrast"
+                      ></button>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="bd-button" data-shape="icon" data-dot aria-label="通知">
+            <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-bell" /></svg>
+          </button>
+          <span class="bd-avatar" data-tone="sand">RH</span>
+        </div>
+      </header>
+      <header class="bd-tile" data-variant="page">
+        <p data-part="eyebrow">Theme & contrast · draft</p>
+        <h1>深浅色按钮与主题设定菜单（样稿）</h1>
+        <p>
+          顶栏右边：月亮 /
+          太阳按钮直接切换深浅色；旁边的调色板按钮是「主题设定」，点开是配色（跟随系统 / 浅色 /
+          深色）和高对比模式开关。选择都会记住，可以直接点着试。
+        </p>
+        <div data-part="end">
+          <button type="button" class="bd-button" data-variant="primary">新建实例</button>
+        </div>
+      </header>
+      <section class="bd-mosaic" data-cols="2">
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>表单</h2>
+            <p>高对比模式下输入框、开关会有边界</p>
+          </header>
+          <form class="bd-form">
+            <label class="bd-field"
+              ><span>实例名称</span><input class="bd-input" placeholder="例如 api-gateway-prod"
+            /></label>
+            <div class="bd-field">
+              <span id="seg-l">计费周期</span>
+              <div class="bd-segmented" role="radiogroup" aria-labelledby="seg-l">
+                <button type="button" role="radio" aria-checked="true">按月</button>
+                <button type="button" role="radio" aria-checked="false">按年</button>
+              </div>
+            </div>
+          </form>
+        </article>
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>用量</h2>
+            <p>标签、单位在高对比模式下加深</p>
+          </header>
+          <dl class="bd-stats">
+            <div>
+              <dt>在线实例</dt>
+              <dd>21<small>台</small></dd>
+            </div>
+            <div>
+              <dt>请求量</dt>
+              <dd>1.28<small>M</small></dd>
+            </div>
+            <div>
+              <dt>平均延迟</dt>
+              <dd>11.8<small>ms</small></dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+    </main>
+    <script type="module">
+      // 打开页面时先展开主题设定，方便看
+      setTimeout(() => document.querySelector('#settings [data-part="trigger"]').click(), 500);
+      // 样稿里的行为，定稿后收进运行时：深浅色写 data-theme，高对比写 data-contrast，都记在 localStorage
+      const html = document.documentElement;
+      const KEY = 'bd-display';
+      const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}');
+      const systemDark = matchMedia('(prefers-color-scheme: dark)');
+      const systemMore = matchMedia('(prefers-contrast: more)');
+      const theme = document.getElementById('theme');
+      const contrast = document.getElementById('contrast');
+      const apply = () => {
+        if (saved.theme) html.dataset.theme = saved.theme;
+        else delete html.dataset.theme;
+        if (saved.contrast) html.dataset.contrast = saved.contrast;
+        else delete html.dataset.contrast;
+        const dark = saved.theme ? saved.theme === 'dark' : systemDark.matches;
+        theme.setAttribute('aria-label', dark ? '切换浅色模式' : '切换深色模式');
+        theme.dataset.tip = dark ? '浅色模式' : '深色模式';
+        theme.querySelector('use').setAttribute('href', dark ? '#i-sun' : '#i-moon');
+        const more = saved.contrast ? saved.contrast === 'more' : systemMore.matches;
+        contrast.setAttribute('aria-checked', String(more));
+        document
+          .querySelectorAll('#scheme [role="radio"]')
+          .forEach((b) =>
+            b.setAttribute('aria-checked', String(b.dataset.value === (saved.theme ?? 'system'))),
+          );
+      };
+      const save = () => {
+        localStorage.setItem(KEY, JSON.stringify(saved));
+        apply();
+      };
+      theme.addEventListener('click', () => {
+        const dark = saved.theme ? saved.theme === 'dark' : systemDark.matches;
+        saved.theme = dark ? 'light' : 'dark';
+        save();
+      });
+      contrast.addEventListener('click', () => {
+        // 开关的运行时先翻转 aria-checked，这里读到的是新状态
+        saved.contrast = contrast.getAttribute('aria-checked') === 'true' ? 'more' : 'normal';
+        save();
+      });
+      document.getElementById('scheme').addEventListener('bd-change', (e) => {
+        if (e.detail.value === 'system') delete saved.theme;
+        else saved.theme = e.detail.value;
+        save();
+      });
+      systemDark.addEventListener('change', apply);
+      systemMore.addEventListener('change', apply);
+      apply();
+    </script>
+  </body>
+</html>

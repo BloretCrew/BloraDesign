@@ -16,9 +16,22 @@ summary: 页面最上面的一条：左边面包屑或当前位置，右边全�
     <span aria-current="page">web-edge-03</span>
   </nav>
   <div data-part="end">
-    <button type="button" class="bd-button" data-shape="icon" aria-label="切换深色模式">
+    <button
+      type="button"
+      class="bd-button"
+      data-shape="icon"
+      data-bd-display="theme"
+      aria-label="深色模式"
+      data-tip="深色模式"
+    >
       <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </svg>
+      <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+        />
       </svg>
     </button>
     <button type="button" class="bd-button" data-shape="icon" data-dot aria-label="通知，有未读">
@@ -33,6 +46,79 @@ summary: 页面最上面的一条：左边面包屑或当前位置，右边全�
   </div>
 </header>
 ```
+
+## 深浅色和主题设定
+
+顶栏右边放两个东西，运行时负责切换和记住选择，页面不写脚本：
+
+- **深浅色切换按钮**：`data-bd-display="theme"`，里面放月亮、太阳两个图标，点一下在浅色和深色之间切换。运行时用 `aria-pressed` 表示现在是深色（所以名字写「深色模式」），深色时显示太阳。
+- **主题设定**：`<div class="bd-popover" data-bd-display="settings">`，调色板图标按钮点开。上面是配色分段 `data-bd-display="scheme"`（跟随系统 / 浅色 / 深色，`data-value` 写 `system` / `light` / `dark`），下面托盘里一行**高对比模式**：图标、一句说明、开关 `data-bd-display="contrast"`。
+
+选择记在 `localStorage`（键名 `bd-display`），写到 `<html>` 的 `data-theme` / `data-contrast` 上；没选过的跟随系统（深色模式、「增强对比度」）。页面上几处控件的状态始终一致。引入运行时的 `<script>` 写 `blocking="render"`，打开页面的第一帧就是用户选过的配色。
+
+```html canvas
+<header class="bd-topbar">
+  <span class="bd-pill" data-tone="blush">Blora Cloud</span>
+  <div data-part="end">
+    <div class="bd-popover" data-bd-display="settings">
+      <button
+        type="button"
+        class="bd-button"
+        data-shape="icon"
+        data-part="trigger"
+        aria-label="主题设定"
+        data-tip="主题设定"
+      >
+        <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+          <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+          <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+          <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+          <path
+            d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"
+          />
+        </svg>
+      </button>
+      <div data-part="panel" popover>
+        <span data-part="label">配色</span>
+        <div class="bd-segmented" role="radiogroup" aria-label="配色" data-bd-display="scheme">
+          <button type="button" role="radio" aria-checked="true" data-value="system">
+            跟随系统
+          </button>
+          <button type="button" role="radio" aria-checked="false" data-value="light">浅色</button>
+          <button type="button" role="radio" aria-checked="false" data-value="dark">深色</button>
+        </div>
+        <ul class="bd-tray">
+          <li class="bd-item">
+            <span data-part="icon" data-tone="blush">
+              <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 18a6 6 0 0 0 0-12v12z" fill="currentColor" />
+              </svg>
+            </span>
+            <div>
+              <strong>高对比模式</strong>
+              <small>加深文字、边界和焦点，更容易看清。系统开启「增强对比度」时自动打开。</small>
+            </div>
+            <span data-part="end">
+              <button
+                type="button"
+                class="bd-switch"
+                role="switch"
+                aria-checked="false"
+                aria-label="高对比模式"
+                data-bd-display="contrast"
+              ></button>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+```
+
+上面这个例子只放了主题设定（深浅色切换按钮见第一个例子）。在文档站里点开它，切换会作用到整个页面，和顶栏上的是同一套状态。
 
 ## 全局搜索
 
@@ -84,14 +170,16 @@ summary: 页面最上面的一条：左边面包屑或当前位置，右边全�
 
 ## 写法
 
-| 写在哪            | 写法                                                                                     |
-| ----------------- | ---------------------------------------------------------------------------------------- |
-| `<header>`        | `class="bd-topbar"`，[bd-page](components/page.md) 的第一个孩子                          |
-| 左边              | [bd-breadcrumb](components/breadcrumb.md)、一个 [bd-pill](components/pill.md) 或一段标题 |
-| `data-part="end"` | 右边的一组东西，自动靠右                                                                 |
-| 搜索框            | `<label class="bd-input" data-part="search">`：240 宽，≤1100 是 190，≤640 隐藏           |
-| 搜索按钮          | `<button class="bd-button" data-shape="icon" data-part="search">`：只在 ≤640 出现        |
-| 头像              | [bd-avatar](components/avatar.md)，在顶栏里是 35 × 35                                    |
+| 写在哪            | 写法                                                                                                                                          |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<header>`        | `class="bd-topbar"`，[bd-page](components/page.md) 的第一个孩子                                                                               |
+| 左边              | [bd-breadcrumb](components/breadcrumb.md)、一个 [bd-pill](components/pill.md) 或一段标题                                                      |
+| `data-part="end"` | 右边的一组东西，自动靠右                                                                                                                      |
+| 搜索框            | `<label class="bd-input" data-part="search">`：240 宽，≤1100 是 190，≤640 隐藏                                                                |
+| 搜索按钮          | `<button class="bd-button" data-shape="icon" data-part="search">`：只在 ≤640 出现                                                             |
+| 头像              | [bd-avatar](components/avatar.md)，在顶栏里是 35 × 35                                                                                         |
+| 深浅色切换        | `<button class="bd-button" data-shape="icon" data-bd-display="theme">`，月亮、太阳两个图标                                                    |
+| 主题设定          | `<div class="bd-popover" data-bd-display="settings">`：配色分段（`data-bd-display="scheme"`）+ 高对比模式开关（`data-bd-display="contrast"`） |
 
 在 [bd-app](components/app.md) 里，≤900 时顶栏排在最上面，侧栏变成的横向导航条紧跟在它下面。页面标题不放在顶栏里，写在下面的页头格（`bd-tile data-variant="page"`，见 [bd-tile](components/tile.md)）。
 

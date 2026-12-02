@@ -185,6 +185,26 @@ const esc = (s) =>
     .replace(/"/g, '&quot;');
 const icon = (name, size = 15) =>
   `<svg data-icon width="${size}" height="${size}" aria-hidden="true"><use href="#i-${name}" /></svg>`;
+/** 顶栏右边：深浅色切换按钮 + 主题设定（配色、高对比模式），写法见 site/components/topbar.md */
+const DISPLAY = `<button type="button" class="bd-button" data-shape="icon" data-bd-display="theme" aria-label="深色模式" data-tip="深色模式">${icon('moon')}${icon('sun')}</button>
+            <div class="bd-popover" data-bd-display="settings">
+              <button type="button" class="bd-button" data-shape="icon" data-part="trigger" aria-label="主题设定" data-tip="主题设定">${icon('palette')}</button>
+              <div data-part="panel" popover>
+                <span data-part="label">配色</span>
+                <div class="bd-segmented" role="radiogroup" aria-label="配色" data-bd-display="scheme">
+                  <button type="button" role="radio" aria-checked="true" data-value="system">${icon('monitor', 14)}跟随系统</button>
+                  <button type="button" role="radio" aria-checked="false" data-value="light">${icon('sun', 14)}浅色</button>
+                  <button type="button" role="radio" aria-checked="false" data-value="dark">${icon('moon', 14)}深色</button>
+                </div>
+                <ul class="bd-tray">
+                  <li class="bd-item">
+                    <span data-part="icon" data-tone="blush">${icon('contrast')}</span>
+                    <div><strong>高对比模式</strong><small>加深文字、边界和焦点，更容易看清。系统开启「增强对比度」时自动打开。</small></div>
+                    <span data-part="end"><button type="button" class="bd-switch" role="switch" aria-checked="false" aria-label="高对比模式" data-bd-display="contrast"></button></span>
+                  </li>
+                </ul>
+              </div>
+            </div>`;
 const slug = (s, used) => {
   let base =
     s
@@ -461,7 +481,7 @@ function shell({ title, depth, active, crumbs, body, description }) {
             ${crumbs.map(([text, href], i) => (i === crumbs.length - 1 ? `<span aria-current="page">${esc(text)}</span>` : `<a href="${up}${href}">${esc(text)}</a>`)).join('\n            ')}
           </nav>
           <div data-part="end">
-            <button type="button" class="bd-button" data-shape="icon" aria-label="切换深色模式" data-site="theme">${icon('moon')}</button>
+            ${DISPLAY}
             <a class="bd-button" data-shape="icon" href="${REPO}" aria-label="GitHub 仓库">${icon('github')}</a>
           </div>
         </header>

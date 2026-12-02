@@ -46,6 +46,35 @@
         <path d="M7 11V7a5 5 0 0 1 10 0v4" />
       </symbol>
       <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2" />
+        <path d="M12 20v2" />
+        <path d="m4.93 4.93 1.41 1.41" />
+        <path d="m17.66 17.66 1.41 1.41" />
+        <path d="M2 12h2" />
+        <path d="M20 12h2" />
+        <path d="m6.34 17.66-1.41 1.41" />
+        <path d="m19.07 4.93-1.41 1.41" />
+      </symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24">
+        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+        <path
+          d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"
+        />
+      </symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24">
+        <rect width="20" height="14" x="2" y="3" rx="2" />
+        <path d="M8 21h8" />
+        <path d="M12 17v4" />
+      </symbol>
+      <symbol id="i-contrast" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 18a6 6 0 0 0 0-12v12z" fill="currentColor" />
+      </symbol>
       <symbol id="i-moon" viewBox="0 0 24 24">
         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
       </symbol>
@@ -274,11 +303,77 @@
               type="button"
               class="bd-button"
               data-shape="icon"
-              aria-label="切换深色模式"
-              id="themeBtn"
+              data-bd-display="theme"
+              aria-label="深色模式"
+              data-tip="深色模式"
             >
               <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-moon" /></svg>
+              <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-sun" /></svg>
             </button>
+            <div class="bd-popover" data-bd-display="settings">
+              <button
+                type="button"
+                class="bd-button"
+                data-shape="icon"
+                data-part="trigger"
+                aria-label="主题设定"
+                data-tip="主题设定"
+              >
+                <svg data-icon width="15" height="15" aria-hidden="true">
+                  <use href="#i-palette" />
+                </svg>
+              </button>
+              <div data-part="panel" popover>
+                <span data-part="label">配色</span>
+                <div
+                  class="bd-segmented"
+                  role="radiogroup"
+                  aria-label="配色"
+                  data-bd-display="scheme"
+                >
+                  <button type="button" role="radio" aria-checked="true" data-value="system">
+                    <svg data-icon width="14" height="14" aria-hidden="true">
+                      <use href="#i-monitor" /></svg
+                    >跟随系统
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-value="light">
+                    <svg data-icon width="14" height="14" aria-hidden="true">
+                      <use href="#i-sun" /></svg
+                    >浅色
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-value="dark">
+                    <svg data-icon width="14" height="14" aria-hidden="true">
+                      <use href="#i-moon" /></svg
+                    >深色
+                  </button>
+                </div>
+                <ul class="bd-tray">
+                  <li class="bd-item">
+                    <span data-part="icon" data-tone="blush">
+                      <svg data-icon width="15" height="15" aria-hidden="true">
+                        <use href="#i-contrast" />
+                      </svg>
+                    </span>
+                    <div>
+                      <strong>高对比模式</strong>
+                      <small
+                        >加深文字、边界和焦点，更容易看清。系统开启「增强对比度」时自动打开。</small
+                      >
+                    </div>
+                    <span data-part="end">
+                      <button
+                        type="button"
+                        class="bd-switch"
+                        role="switch"
+                        aria-checked="false"
+                        aria-label="高对比模式"
+                        data-bd-display="contrast"
+                      ></button>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
             <button
               type="button"
               class="bd-button"
@@ -1929,12 +2024,6 @@
               `${s.getAttribute('aria-label')}：已${s.getAttribute('aria-checked') === 'true' ? '开启' : '关闭'}`,
             ),
           );
-      });
-
-      /* ---------------- 深色模式 ---------------- */
-      $('#themeBtn').addEventListener('click', () => {
-        const html = document.documentElement;
-        html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
       });
 
       /* ---------------- 启动 ---------------- */

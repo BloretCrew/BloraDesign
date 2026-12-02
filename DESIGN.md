@@ -410,7 +410,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 - **WCAG 2 AA**：文字 4.5:1，大字（≥ 24px，或 ≥ 18.66px 且字重 ≥ 700）3:1；控件边界、状态、理解内容必需的图形 3:1。
 - **APCA**（WCAG 3 草案里的感知对比度 Lc）：补 WCAG 2 公式的偏差。WCAG 2 对深色模式的灰字和中等亮度的底不准（深色模式的说明文字按 WCAG 2 有 6.6:1，按 APCA 只有 Lc 52，肉眼也偏暗），所以文字还要满足：长文正文（ink-prose）Lc ≥ 75，界面文字 ≥ 60，大字和 ink-tertiary ≥ 45，ink-quaternary ≥ 30。深色模式的灰阶就是按这组门槛提亮的。
 
-**默认外观与高对比模式**（和 Apple 系统界面的做法一样）：默认外观保留这套柔和的配色，有三处有意低于 4.5:1；系统打开「增强对比度」（`prefers-contrast: more`），或页面写 `<html data-contrast="more">` 时切换到高对比模式，完全达到 WCAG 2 AA。`data-contrast="normal"` 可以在页面上关掉它。
+**默认外观与高对比模式**（和 Apple 系统界面的做法一样）：默认外观保留这套柔和的配色，有三处有意低于 4.5:1；系统打开「增强对比度」（`prefers-contrast: more`），或页面写 `<html data-contrast="more">` 时切换到高对比模式，完全达到 WCAG 2 AA。`data-contrast="normal"` 可以在页面上关掉它。用户在顶栏「主题设定」里打开或关掉高对比模式（Components · 顶栏），选择会被记住。
 
 |                                                          | 默认外观                   | 高对比模式（`cortado.*-contrast`、`elevation.*-contrast`） |
 | -------------------------------------------------------- | -------------------------- | ---------------------------------------------------------- |
@@ -708,6 +708,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 ```
 
 - **侧栏**：底部用量 `data-part="note"` 里是 `<span>` 标签、`<data>` 数值和一条 `bd-progress`。导航项是 `bd-rail` 里没有 `data-part` 的 `<a>` / `<button>`，当前项写 `aria-current="page"`。链接的 `aria-current` 由页面或路由设置；按钮型导航项由运行时在点击时切换（加 `data-bd-controlled` 则只发 `bd-change` 事件）。收起状态写在收起按钮的 `aria-expanded` 上，运行时会记住用户的选择；≤1280 自动收起、不能手动展开；≤900 同一份标记变成横向导航条，不需要另写移动端导航。导航项是链接的多页面网站，换页时选中底也从上一页的位置连续滑到新位置（运行时在离开页面时记下位置，新页面从那里滑过去；引入运行时的脚本写 `blocking="render"`，新页面第一帧就有选中底）。
+- **深浅色和主题设定**：顶栏右边放两个东西。一是深浅色切换按钮 `<button class="bd-button" data-shape="icon" data-bd-display="theme" aria-label="深色模式">`，里面放月亮、太阳两个图标，点一下切换；运行时用 `aria-pressed` 表示现在是深色，深色时显示太阳。二是「主题设定」`<div class="bd-popover" data-bd-display="settings">`，调色板图标按钮点开：配色分段 `data-bd-display="scheme"`（`data-value` 为 `system` / `light` / `dark`），下面托盘里一行高对比模式（图标、说明、开关 `data-bd-display="contrast"`）。深浅色放在外面，一键切换；高对比模式放在主题设定里，入口在顶栏上、点一下就能找到（Colors · 对比度）。运行时把选择记在 `localStorage`（键名 `bd-display`）、写到 `<html>` 的 `data-theme` / `data-contrast` 上，没选过的跟随系统；页面不写脚本。
 - **拼图**：`data-cols` 1–6 决定列数，`--bd-columns` 只在桌面列数下生效，用来设定列宽比例。`data-grow` 让这一行撑满剩余高度（只用于弹性内容），`data-align="start"` 让格子顶部对齐、底边参差（看板），`data-index="none"` 让这一行不编号（同类卡片），`data-grow="fit"` 让这一行正好填满窗口剩余高度、不被内容撑高（主从视图：收件箱，两栏各自滚动）。上下叠放的格子用 `bd-stack` 包起来放进拼图，最后一个格子吃掉剩余高度。
 - **格子**：`data-grow` 的子元素跟随格子长高；`data-density="compact"` 用紧凑内边距（可写在格子或任意祖先上）。收束行 `<footer data-part="foot">` 固定在底部，两端对齐：左边一行说明 `<p>`（可带 13px 图标）或一组按钮 `data-part="actions"`，右边等宽标签 `data-part="tag"`、分页或文字链接 `<a data-part="link">`（雾粉墨色，悬停时箭头往外挪）。`data-variant="tint"` 是一条浅底说明条，`data-align="start"` 左对齐排开（一组复选框）；收束元素本身是一个组件（上传区、步骤条）时直接在组件上写 `data-part="foot"`。格子里的说明段落直接写 `<p>`（13 / ink-description），导语写 `<p data-part="lead">`，一组按钮写 `data-part="actions"`；整个格子可点时用 `<a class="bd-tile">`（悬停浅底）。
 - **步骤卡**：`<article class="bd-tile" data-variant="step">`，`<span data-part="index">2</span>`（24px 圆，`data-state="current"` 雾粉、`"done"` 暖杏并放对勾图标）+ `<header>`（标题 + 状态标签）+ 一段说明 + 收束行。同排步骤卡写 `bd-mosaic data-index="none"`。

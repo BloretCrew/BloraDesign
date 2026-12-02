@@ -148,42 +148,27 @@ document.querySelector('#view').addEventListener('bd-change', (e) => {
 });
 ```
 
-## 深色模式
+## 深色模式和高对比模式
 
-默认跟随系统。要让用户手动切换，在 `<html>` 上写 `data-theme="dark"` 或 `"light"`，所有颜色变量随之切换；记住用户的选择由页面自己做。
+默认跟随系统。要让用户自己选，在顶栏右边放深浅色切换按钮和「主题设定」（写法见 [bd-topbar](components/topbar.md) · 深浅色和主题设定）：深浅色一键切换，高对比模式和「跟随系统」在主题设定里。运行时负责切换、记住选择（`localStorage` 键名 `bd-display`）并写到 `<html>` 的 `data-theme` / `data-contrast` 上，页面不写脚本。
 
 ```html
 <button
   type="button"
   class="bd-button"
   data-shape="icon"
-  aria-label="切换深色模式"
-  data-theme-toggle
+  data-bd-display="theme"
+  aria-label="深色模式"
+  data-tip="深色模式"
 >
-  <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-  </svg>
+  <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-moon" /></svg>
+  <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-sun" /></svg>
 </button>
-<script type="module">
-  const html = document.documentElement;
-  document.querySelector('[data-theme-toggle]').addEventListener('click', () => {
-    const dark = html.dataset.theme
-      ? html.dataset.theme === 'dark'
-      : matchMedia('(prefers-color-scheme: dark)').matches;
-    html.dataset.theme = dark ? 'light' : 'dark';
-  });
-</script>
 ```
 
-## 高对比模式
+页面自己决定配色时，直接在 `<html>` 上写 `data-theme="dark"` 或 `"light"`；所有颜色变量随之切换。
 
-默认外观有三处有意低于 WCAG 2 的 4.5:1：主按钮的白字、标签（tertiary）、单位和占位（quaternary）。用户在系统里打开「增强对比度」时，页面自动切换到高对比模式：主色更深一档，这些灰字加深到 4.5:1，输入框、勾选框、开关加上边界，选中底加外圈，焦点改成实色框。不需要写任何代码。
-
-产品必须通过 WCAG 2 AA 审核时，在 `<html>` 上写 `data-contrast="more"`，让所有用户都看到高对比模式；写 `data-contrast="normal"` 则不跟随系统。细节见 DESIGN.md · Colors · 对比度。
-
-```html
-<html lang="zh-CN" data-contrast="more"></html>
-```
+**高对比模式**：默认外观有三处有意低于 WCAG 2 的 4.5:1：主按钮的白字、标签（tertiary）、单位和占位（quaternary）。用户在系统里打开「增强对比度」，或在主题设定里打开高对比模式时，页面切换到高对比模式：主色更深一档，这些灰字加深到 4.5:1，输入框、勾选框、开关加上边界，选中底加外圈，焦点改成实色框。产品必须通过 WCAG 2 AA 审核时，在 `<html>` 上写 `data-contrast="more"`，让所有用户默认就是高对比模式。细节见 DESIGN.md · Colors · 对比度。
 
 ## 在 Vue / React 里用
 

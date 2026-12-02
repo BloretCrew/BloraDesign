@@ -6,6 +6,7 @@
  *   bd-popover     触发按钮 + 任意内容的浮层
  *   bd-popconfirm  原位确认：标题、说明、取消 / 确认（data-part="cancel" / "confirm"）
  *   悬浮提示：任何元素写 data-tip="文字"（不要用 title，它会露出浏览器原生的提示框）
+ *   深浅色与主题设定：顶栏上的 [data-bd-display="theme"] 按钮、bd-popover[data-bd-display="settings"] 面板（运行时见 display.ts）
  * 面板的底座、定位和展开动画见 overlay.css；这里只管面板里的内容
  */
 @layer bd.components {
@@ -198,6 +199,51 @@
     .bd-tooltip:popover-open {
       opacity: 0;
       transform: translateY(3px);
+    }
+  }
+
+  /* ---- 深浅色切换按钮：里面放月亮、太阳两个图标，深色时（aria-pressed="true"）显示太阳 ---- */
+  [data-bd-display='theme']:not([aria-pressed='true']) > svg:nth-of-type(2),
+  [data-bd-display='theme'][aria-pressed='true'] > svg:nth-of-type(1) {
+    display: none;
+  }
+
+  /* ---- 主题设定面板：配色分段 + 高对比模式（托盘里的一行，带说明和开关） ---- */
+  .bd-popover[data-bd-display='settings'] > [data-part='panel'] {
+    width: 300px;
+    padding: 14px;
+    border-radius: 15px;
+
+    > * + * {
+      margin-top: 12px;
+    }
+
+    > [data-part='label'] {
+      display: block;
+      font-size: var(--bd-text-label-size);
+      font-weight: var(--bd-text-label-weight);
+      color: var(--bd-ink-tertiary);
+    }
+
+    > [data-part='label'] + * {
+      margin-top: 6px;
+    }
+
+    > .bd-segmented {
+      display: grid;
+      grid-auto-columns: minmax(0, 1fr);
+      width: 100%;
+
+      > * {
+        justify-content: center;
+        gap: 6px;
+      }
+    }
+
+    .bd-item small {
+      overflow: visible;
+      white-space: normal;
+      text-overflow: clip;
     }
   }
 }
