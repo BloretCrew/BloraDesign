@@ -47,6 +47,12 @@ export const RULES: RuleInfo[] = [
     kind: 'browser',
   },
   {
+    id: 'contrast-ui',
+    title: '高对比模式下控件边界、选中底或焦点框的对比度不到 3:1',
+    section: 'Colors · 对比度',
+    kind: 'browser',
+  },
+  {
     id: 'glide',
     title: '选中滑块没有和选中项对齐',
     section: 'Motion & Micro-interaction',

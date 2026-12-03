@@ -212,8 +212,8 @@ export async function check(options: CheckOptions): Promise<PageReport[]> {
           for (const theme of themes) runs.push({ width, theme, reduced: false });
         if (browserRules.includes('reduced-motion'))
           runs.push({ width: widths[0] ?? 1380, theme: themes[0] ?? 'light', reduced: true });
-        // 高对比模式（系统「增强对比度」）：每个主题在第一个宽度下再查一轮文字对比度，必须完全达到 WCAG 2 AA
-        if (browserRules.includes('contrast'))
+        // 高对比模式（系统「增强对比度」）：每个主题在第一个宽度下再查一轮文字和非文字对比度，必须完全达到 WCAG 2 AA
+        if (browserRules.includes('contrast') || browserRules.includes('contrast-ui'))
           for (const theme of themes)
             runs.push({ width: widths[0] ?? 1380, theme, reduced: false, contrast: true });
         for (const run of runs) {
@@ -233,8 +233,8 @@ export async function check(options: CheckOptions): Promise<PageReport[]> {
           const rules = run.reduced
             ? ['reduced-motion']
             : run.contrast
-              ? ['contrast']
-              : browserRules.filter((r) => r !== 'reduced-motion');
+              ? browserRules.filter((r) => r === 'contrast' || r === 'contrast-ui')
+              : browserRules.filter((r) => r !== 'reduced-motion' && r !== 'contrast-ui');
           const raw = await page.evaluate(pageChecks, {
             width: run.width,
             rules,

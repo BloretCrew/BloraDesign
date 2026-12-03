@@ -26,6 +26,7 @@ blora rules                                     # 列出全部规则
 | `hard-color`         | 计算后的颜色都能在 `--bd-*` 变量（或它们的半透明、混合）里找到                                                                 |
 | `gradient`、`border` | 不用渐变，不画描边和 outline                                                                                                   |
 | `contrast`           | WCAG 2 AA（文字 4.5、大字 3），APCA 辅助（长文 Lc 75、界面文字 60、大字和 tertiary 45、quaternary 30）；另在高对比模式下查一轮 |
+| `contrast-ui`        | 只在高对比模式那一轮：输入框、选择器、开关、勾选框、单选的边界，选中滑块，以及焦点框，和相邻底色至少 3:1（WCAG 2 1.4.11）      |
 | `glide`              | 选中滑块和选中项完全重合                                                                                                       |
 | `overflow`           | 页面不横向滚动，文字不溢出容器                                                                                                 |
 | `tap-target`         | 手机上可点击区域至少 24 × 24（WCAG 2.2 AA）                                                                                    |

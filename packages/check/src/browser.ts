@@ -342,6 +342,47 @@ export function pageChecks(opt: PageCheckOptions): RawViolation[] {
     }
   }
 
+  /* ---------------- 对比度工具 ---------------- */
+  const lum = (c: RGBA): number => {
+    const f = (v: number): number => {
+      const x = v / 255;
+      return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+  };
+  const over = (top: RGBA, bottom: RGBA): RGBA => {
+    const a = top[3];
+    return [
+      top[0] * a + bottom[0] * (1 - a),
+      top[1] * a + bottom[1] * (1 - a),
+      top[2] * a + bottom[2] * (1 - a),
+      1,
+    ];
+  };
+  const backdrop = (el: Element): RGBA => {
+    const layers: RGBA[] = [];
+    for (let e: Element | null = el; e; e = e.parentElement) {
+      const c = parseColor(getComputedStyle(e).backgroundColor);
+      if (c && c[3] > 0) {
+        layers.push(c);
+        if (c[3] >= 1) break;
+      }
+    }
+    let base: RGBA = [255, 255, 255, 1];
+    for (const l of layers.reverse()) base = over(l, base);
+    return base;
+  };
+  const dimmed = (el: Element): boolean => {
+    for (let e: Element | null = el; e; e = e.parentElement)
+      if (+getComputedStyle(e).opacity < 1) return true;
+    return false;
+  };
+  const ratioOf = (a: RGBA, b: RGBA): number => {
+    const l1 = lum(a);
+    const l2 = lum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  };
+
   /* ---------------- 对比度 ---------------- */
   if (want('contrast')) {
     const rootStyle = getComputedStyle(document.documentElement);
@@ -351,13 +392,6 @@ export function pageChecks(opt: PageCheckOptions): RawViolation[] {
     const prose = token('--bd-ink-prose');
     const primary = token('--bd-primary');
     const onPrimary = token('--bd-on-primary');
-    const lum = (c: RGBA): number => {
-      const f = (v: number): number => {
-        const x = v / 255;
-        return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
-      };
-      return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
-    };
     const same = (a: RGBA | null, b: RGBA | null): boolean =>
       !!a &&
       !!b &&
@@ -380,33 +414,6 @@ export function pageChecks(opt: PageCheckOptions): RawViolation[] {
       if (Math.abs(s) < 0.1) return 0;
       return (Math.abs(s) - 0.027) * 100;
     };
-    const over = (top: RGBA, bottom: RGBA): RGBA => {
-      const a = top[3];
-      return [
-        top[0] * a + bottom[0] * (1 - a),
-        top[1] * a + bottom[1] * (1 - a),
-        top[2] * a + bottom[2] * (1 - a),
-        1,
-      ];
-    };
-    const backdrop = (el: Element): RGBA => {
-      const layers: RGBA[] = [];
-      for (let e: Element | null = el; e; e = e.parentElement) {
-        const c = parseColor(getComputedStyle(e).backgroundColor);
-        if (c && c[3] > 0) {
-          layers.push(c);
-          if (c[3] >= 1) break;
-        }
-      }
-      let base: RGBA = [255, 255, 255, 1];
-      for (const l of layers.reverse()) base = over(l, base);
-      return base;
-    };
-    const dimmed = (el: Element): boolean => {
-      for (let e: Element | null = el; e; e = e.parentElement)
-        if (+getComputedStyle(e).opacity < 1) return true;
-      return false;
-    };
     for (const el of all) {
       if (!ownText(el) || !visible(el)) continue;
       // 禁用、有意调淡、纯装饰（命令提示符）、图形标志（role="img"，WCAG 不要求标志文字的对比度）不检查
@@ -427,9 +434,7 @@ export function pageChecks(opt: PageCheckOptions): RawViolation[] {
       const name = `「${ownText(el).slice(0, 16)}」`;
 
       // 主标准 WCAG 2 AA：正文 4.5，大字（≥ 24px，或 ≥ 18.66px 且字重 ≥ 700）3
-      const l1 = lum(text);
-      const l2 = lum(bg);
-      const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      const ratio = ratioOf(text, bg);
       const wcagLarge = size >= 24 || (size >= 18.66 && weight >= 700);
       const wcagNeed = wcagLarge ? 3 : 4.5;
 
@@ -466,6 +471,95 @@ export function pageChecks(opt: PageCheckOptions): RawViolation[] {
       if (intended && !opt.highContrast)
         report('contrast', el, `${label}（默认外观有意如此，高对比模式达标）`, 'warn');
       else report('contrast', el, opt.highContrast ? `${label}（高对比模式）` : label);
+    }
+  }
+
+  /* ---------------- 非文字对比度（WCAG 2 1.4.11）：只在高对比模式那一轮检查 ---------------- */
+  // 默认外观有意不画边界（零描边，DESIGN.md · Colors · 对比度的表格）；高对比模式下，
+  // 输入框、选择器、开关、勾选框、单选的边界，选中滑块，以及焦点框，都要和相邻的底色有 3:1
+  if (want('contrast-ui') && opt.highContrast) {
+    // 计算出来的 box-shadow 拆成一层层：颜色、长度、是否 inset
+    const layers = (
+      text: string,
+    ): { color: RGBA; inset: boolean; blur: number; spread: number }[] => {
+      if (!text || text === 'none') return [];
+      const parts: string[] = [];
+      let depth = 0;
+      let cur = '';
+      for (const ch of text) {
+        if (ch === '(') depth++;
+        if (ch === ')') depth--;
+        if (ch === ',' && !depth) {
+          parts.push(cur);
+          cur = '';
+        } else cur += ch;
+      }
+      parts.push(cur);
+      return parts.flatMap((part) => {
+        const color = parseColor(/(rgba?\([^)]*\)|color\([^)]*\))/.exec(part)?.[1] ?? '');
+        if (!color) return [];
+        const nums =
+          part
+            .replace(/(rgba?\([^)]*\)|color\([^)]*\))/, '')
+            .match(/-?[\d.]+px|\b0\b/g)
+            ?.map((n) => parseFloat(n)) ?? [];
+        return [{ color, inset: /\binset\b/.test(part), blur: nums[2] ?? 0, spread: nums[3] ?? 0 }];
+      });
+    };
+    // 清晰的线（不模糊、至少 1px、不透明）才算边界；柔和的投影不算
+    const lines = (el: Element): RGBA[] =>
+      layers(getComputedStyle(el).boxShadow)
+        .filter((l) => l.blur === 0 && l.spread >= 1 && l.color[3] > 0.02)
+        .map((l) => l.color);
+    probe.style.boxShadow = 'var(--bd-shadow-focus)';
+    const focusColor = layers(getComputedStyle(probe).boxShadow)[0]?.color ?? null;
+    probe.style.boxShadow = '';
+
+    const boundary = (el: Element, outsideOf: Element, label: string, focusable: boolean): void => {
+      const outside = backdrop(outsideOf);
+      const fill = parseColor(getComputedStyle(el).backgroundColor);
+      const candidates: RGBA[] = [];
+      if (fill && fill[3] > 0.02) candidates.push(over(fill, outside));
+      for (const c of lines(el)) candidates.push(over(c, outside));
+      // 控件本身透明（文本框放在页面自己画的输入区里）：边界由外面那一层负责，查那一层
+      if (!candidates.length && outsideOf.parentElement && outsideOf !== document.body) {
+        boundary(outsideOf, outsideOf.parentElement, label, focusable);
+        return;
+      }
+      const best = Math.max(0, ...candidates.map((c) => ratioOf(c, outside)));
+      if (best + 0.005 < 3)
+        report(
+          'contrast-ui',
+          el,
+          `${label}和周围底色的对比度只有 ${best.toFixed(2)}，需要 3（高对比模式）`,
+        );
+      if (focusable && focusColor) {
+        const f = ratioOf(over(focusColor, outside), outside);
+        if (f + 0.005 < 3)
+          report('contrast-ui', el, `焦点框对比度只有 ${f.toFixed(2)}，需要 3（高对比模式）`);
+      }
+    };
+    const CONTROLS: [string, string][] = [
+      ['.bd-input, .bd-textarea', '输入框边界'],
+      [
+        ':is(.bd-select, .bd-date) > [data-part="trigger"], .bd-input-group > [data-part="addon"]',
+        '选择器边界',
+      ],
+      ['.bd-switch', '开关'],
+      ['.bd-checkbox', '勾选框'],
+      ['.bd-radio', '单选'],
+    ];
+    for (const [sel, label] of CONTROLS)
+      for (const el of document.querySelectorAll(sel)) {
+        if (!visible(el) || dimmed(el) || el.closest(':disabled, [aria-disabled="true"]')) continue;
+        if (!el.parentElement) continue;
+        boundary(el, el.parentElement, label, !sel.includes('addon'));
+      }
+    // 选中滑块（分段控件、页签、侧栏、分页、导航）：选中底和整组的底色要分得开
+    for (const pill of document.querySelectorAll('[data-part="glide"]')) {
+      const host = pill.parentElement;
+      if (!host || !visible(host) || +getComputedStyle(pill).opacity < 0.5) continue;
+      boundary(pill, host, '选中底', false);
     }
   }
 

@@ -408,6 +408,8 @@
       padding: 10px 10px 10px 14px;
       border-radius: var(--bd-radius-control);
       background: var(--bd-well);
+      /* 里面的文本框是透明的，边界画在这一层（高对比模式才可见） */
+      box-shadow: var(--bd-shadow-edge);
       transition:
         background-color 0.15s ease,
         box-shadow 0.15s ease;
@@ -415,7 +417,7 @@
 
     > [data-part='reply']:focus-within {
       background: var(--bd-control);
-      box-shadow: var(--bd-shadow-focus);
+      box-shadow: var(--bd-shadow-edge), var(--bd-shadow-focus);
     }
 
     > [data-part='reply'] > .bd-textarea {

@@ -46,6 +46,8 @@ describe('blora check：写错的页面被对应的规则拦下', () => {
     ['gradient', ['gradient']],
     ['border', ['border']],
     ['contrast', ['contrast']],
+    // 高对比模式下输入框没有边界：只有浅底，和格子分不开
+    ['contrast-ui', ['contrast-ui']],
     ['glide', ['glide']],
     ['overflow', ['overflow']],
     ['tap-target', ['tap-target'], { widths: [375] }],
