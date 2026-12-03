@@ -5,4 +5,5 @@ LICENSE
 test-results/
 playwright-report/
 packages/*/src/css/generated/
+tests/__screens__/
 .page-diff/

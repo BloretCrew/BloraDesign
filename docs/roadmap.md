@@ -140,6 +140,8 @@
   - 右键菜单在 Safari 里一闪就关：右键按下时打开，松开时被当成「点了外面」。改成按着右键时等松开再打开。
   - 滚动滑块、浮层的 ResizeObserver 回调里直接改布局，Safari 报「ResizeObserver loop completed with undelivered notifications」。改成下一帧再改。
   - 本机（macOS 27）上 Playwright 的 Firefox 启动不了，Firefox 只在 CI（Linux）上跑。
+- 非文字对比度：`blora check` 新规则 `contrast-ui`，在高对比模式那一轮检查输入框、选择器、开关、勾选框、单选的边界，选中滑块，焦点框，和相邻底色至少 3:1（WCAG 2 1.4.11）。查出协作页收件箱的回复框（透明文本框放在页面自己画的输入区里）在高对比模式下没有边界，已补上。
+- 视觉回归的基准从参考页换成自己的截图：`tests/visual/screens.spec.ts` 给 `recipes/pages/` 的 18 个场景整页截图——浅色 1380 / 1024 / 375，深色、高对比浅色、高对比深色 1380，共 108 张，和 `tests/__screens__/<平台>/` 的基准比对。和参考页比对的三组测试（组件逐项比样式、控制台骨架、整页逐像素）连同为有意改动登记的例外（新主色、加深的说明文字、旧侧栏尺寸）一起删掉。CI 的 Linux 基准提交在仓库里，由「更新截图基准」工作流生成；本机基准不提交。
 - 组件缺口（第 ④ 阶段留下的）：
   - 输入框、文本框、选择器和日期的触发按钮支持 `aria-invalid`（蔷薇浅底、蔷薇光晕，高对比模式加边界）和 `disabled`（淡到 50%）；新增投影变量 `invalid`、`focus-invalid`。
   - 头像叠放组、一组标签进了核心：`<span>` 包住相邻的头像自动横排、不被压扁；`<div data-part="tags">` 横排换行。

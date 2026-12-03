@@ -1,0 +1,32 @@
+name: 更新截图基准
+
+# 有意改了外观之后手动运行：在和 CI 一样的 Linux Chromium 里重新截图，
+# 截图打包成 screens-linux 上传；本机 `pnpm screens:pull` 拉回 tests/__screens__/linux/ 再提交。
+# 推到 screens/ 开头的分支也会运行（新加截图、还没有基准时用）。
+on:
+  workflow_dispatch:
+  push:
+    branches: ['screens/**']
+
+permissions:
+  contents: read
+
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
+      - run: pnpm exec playwright test tests/visual/screens.spec.ts --project chromium --update-snapshots=all
+      - uses: actions/upload-artifact@v6
+        with:
+          name: screens-linux
+          path: tests/__screens__/linux/
+          retention-days: 14

@@ -8,6 +8,10 @@ playwright-report/
 .env*
 .page-diff/
 
+# 本机（macOS）的截图基准：中文字体和 CI 的 Linux 不同，只留在本机
+tests/__screens__/darwin/
+tests/__screens__/win32/
+
 # npm 包里的 AI 入口由 scripts/build-site.mjs 生成
 packages/blora-design/DESIGN.md
 packages/blora-design/llms.txt

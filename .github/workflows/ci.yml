@@ -32,15 +32,13 @@ jobs:
       - name: 安装 Playwright 的 Chromium、Firefox、WebKit
         run: pnpm exec playwright install --with-deps chromium firefox webkit
       # 构建 → 代码检查（JS、CSS、DESIGN.md、格式）→ 类型检查 → 单元测试 → 浏览器测试
-      # （与参考页比对只在 Chromium；运行时行为在 Chromium、Firefox、WebKit 三个引擎里各跑一遍）
+      # （截图比对只在 Chromium；运行时行为在 Chromium、Firefox、WebKit 三个引擎里各跑一遍）
       - run: pnpm verify
       - name: 失败时上传浏览器测试结果
         if: failure()
         uses: actions/upload-artifact@v6
         with:
           name: playwright-node-${{ matrix.node }}
-          path: |
-            test-results/
-            .page-diff/
+          path: test-results/
           include-hidden-files: true
           retention-days: 7
