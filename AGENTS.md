@@ -50,7 +50,7 @@ pnpm check:site   # 用 blora check 检查文档站全部页面（组件的实�
 pnpm verify       # CI 跑的全套：build → 文档站 → lint → typecheck → test → 浏览器测试 → blora check（示例页和文档站）
 ```
 
-提交前跑 `pnpm verify`。浏览器测试的运行时部分在 Chromium、Firefox、WebKit 里各跑一遍；Firefox 本机默认不跑（设 `PW_FIREFOX=1` 才跑），CI 上一定跑。第一次运行前装浏览器：`pnpm exec playwright install chromium firefox webkit`。改 DESIGN.md 后，`pnpm lint:design` 允许出现 orphaned-tokens 警告和主按钮对比度警告（这个 lint 按 WCAG 2 计算；本仓库的对比度标准是 APCA，见 DESIGN.md · Colors · 对比度），不允许出现错误。
+提交前跑 `pnpm verify`。浏览器测试的运行时部分在 Chromium、Firefox、WebKit 里各跑一遍；Firefox 本机默认不跑（设 `PW_FIREFOX=1` 才跑），CI 上一定跑。第一次运行前装浏览器：`pnpm exec playwright install chromium firefox webkit`。改 DESIGN.md 后，`pnpm lint:design` 允许出现 orphaned-tokens 警告和主按钮对比度警告（默认外观的主按钮白字有意低于 4.5:1，高对比模式才完全达到 WCAG 2 AA，见 DESIGN.md · Colors · 对比度），不允许出现错误。
 
 ## 发布
 

@@ -1,4 +1,6 @@
 /** 不出现原生控件外观（DESIGN.md · Components · 不出现原生控件）：重置样式把原生外观全部去掉 */
+import pixelmatch from 'pixelmatch';
+import { PNG } from 'pngjs';
 import { expect, test } from '@playwright/test';
 
 test('原生控件的 appearance 全部为 none，没有默认边框、焦点框和滚动条', async ({ page }) => {
@@ -8,7 +10,10 @@ test('原生控件的 appearance 全部为 none，没有默认边框、焦点框
     document.querySelectorAll('input, select, textarea, button, progress, meter').forEach((el) => {
       const cs = getComputedStyle(el);
       const name = `${el.tagName.toLowerCase()}${el.getAttribute('type') ? `[${el.getAttribute('type')}]` : ''}`;
-      if (cs.appearance !== 'none') out.push(`${name} appearance=${cs.appearance}`);
+      // Firefox 的数字输入框要靠 textfield 才去掉加减按钮（reset.css），这一项另外用截图检查
+      const ok =
+        cs.appearance === 'none' || (name === 'input[number]' && cs.appearance === 'textfield');
+      if (!ok) out.push(`${name} appearance=${cs.appearance}`);
       if (cs.borderTopStyle !== 'none' && parseFloat(cs.borderTopWidth) > 0)
         out.push(`${name} 有边框`);
     });
@@ -25,4 +30,17 @@ test('原生控件的 appearance 全部为 none，没有默认边框、焦点框
   expect(
     await page.locator('input[type="text"]').evaluate((el) => getComputedStyle(el).outlineStyle),
   ).toBe('none');
+});
+
+test('数字输入框没有原生加减按钮：和内容相同的文本输入框画出来一模一样', async ({ page }) => {
+  await page.goto('/tests/fixtures/native.html');
+  const shot = (sel: string) => page.locator(sel).first().screenshot();
+  await page.evaluate(() => {
+    document.body.innerHTML =
+      '<input id="a" type="text" value="3"><input id="b" type="number" value="3">';
+    for (const el of document.querySelectorAll('input')) el.style.width = '160px';
+  });
+  const [a, b] = [PNG.sync.read(await shot('#a')), PNG.sync.read(await shot('#b'))];
+  expect([b.width, b.height]).toEqual([a.width, a.height]);
+  expect(pixelmatch(a.data, b.data, null, a.width, a.height, { threshold: 0 })).toBe(0);
 });
