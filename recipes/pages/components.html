@@ -136,7 +136,46 @@
             <button type="button" class="bd-button" data-variant="blush" data-bd-open="modal">
               新建集群节点
             </button>
-            <button type="button" class="bd-button" id="theme">深色模式</button>
+            <button
+              type="button"
+              class="bd-button"
+              data-shape="icon"
+              data-bd-display="theme"
+              aria-label="深色模式"
+              data-tip="深色模式"
+            >
+              <svg
+                data-icon
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+              <svg
+                data-icon
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
           </div>
         </header>
 
@@ -1334,15 +1373,6 @@
 
       $('#indet').indeterminate = true;
 
-      // 深色模式
-      const toggleTheme = () => {
-        const html = document.documentElement;
-        const dark = html.dataset.theme !== 'dark';
-        html.dataset.theme = dark ? 'dark' : 'light';
-        $('#theme').textContent = dark ? '浅色模式' : '深色模式';
-      };
-      $('#theme').addEventListener('click', toggleTheme);
-
       // 侧栏：导航项跳到对应的行；「切换为顶栏」不是导航项，不切换选中
       $('.bd-rail').addEventListener('bd-change', (e) => {
         const item = e.detail.item;
@@ -1447,7 +1477,8 @@
         const act = e.detail.item.dataset.action;
         if (act === 'modal') $('#modal').showModal();
         else if (act === 'drawer') $('#drawer').showModal();
-        else if (act === 'theme') toggleTheme();
+        // 深浅色由运行时的切换按钮负责（data-bd-display="theme"），命令面板替它点一下
+        else if (act === 'theme') $('[data-bd-display="theme"]').click();
         else if (act === 'table') $('#sec-4').scrollIntoView({ behavior: 'smooth' });
       });
     </script>

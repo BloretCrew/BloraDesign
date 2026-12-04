@@ -317,45 +317,57 @@ test('文档站：点本页目录，选中底连续滑动，不重新载入页�
   if (!dropsFrames(browserName)) expect(r.distinct).toBeGreaterThan(4);
 });
 
-test('页面后来加的样式：选中滑块的遮罩副本跟着换上新样式，和一开始就有这段样式时完全一样', async ({
-  page,
-  browser,
-}) => {
-  // 按需加载的路由、Vue / React 注入的 <style>：页面已经跑起来之后才到
-  const CSS = `
+const LATE_MODES = {
+  style: '注入的 <style>',
+  insertRule: 'CSS-in-JS 的 insertRule',
+  adopted: '构造样式表 adoptedStyleSheets',
+} as const;
+
+for (const [mode, label] of Object.entries(LATE_MODES))
+  test(`页面后来加的样式（${label}）：选中滑块的遮罩副本跟着换上新样式，和一开始就有这段样式时完全一样`, async ({
+    page,
+    browser,
+  }) => {
+    // 按需加载的路由、Vue / React 注入的 <style>：页面已经跑起来之后才到
+    const CSS = `
     .bd-app { --bd-rail-width: 200px; --bd-rail-collapsed: 56px; }
     .bd-rail { --bd-rail-icon: 16px; --bd-radius-rail: 28px; }
     .bd-rail :is(a, button):not([data-part]) { height: 36px; font-size: 13px; }`;
 
-  await page.setViewportSize({ width: 1380, height: 900 });
-  await page.addInitScript((css) => {
-    (window as unknown as { LATE_CSS: string }).LATE_CSS = css;
-  }, CSS);
-  await page.goto('/tests/fixtures/late-style.html');
-  await page.waitForSelector('body[data-injected]', { state: 'attached' });
-  await page.waitForTimeout(1200);
-  const later = await page
-    .frameLocator('iframe')
-    .locator('.bd-rail')
-    .screenshot({ animations: 'disabled' });
+    await page.setViewportSize({ width: 1380, height: 900 });
+    await page.addInitScript(
+      ([css, m]) => {
+        const w = window as unknown as { LATE_CSS: string; LATE_MODE: string };
+        w.LATE_CSS = css;
+        w.LATE_MODE = m;
+      },
+      [CSS, mode] as const,
+    );
+    await page.goto('/tests/fixtures/late-style.html');
+    await page.waitForSelector('body[data-injected]', { state: 'attached' });
+    await page.waitForTimeout(1200);
+    const later = await page
+      .frameLocator('iframe')
+      .locator('.bd-rail')
+      .screenshot({ animations: 'disabled' });
 
-  // 对照：这段样式直接写在页面的 <head> 里，运行时启动之前就在
-  const fresh = await browser.newPage({ viewport: { width: 1380, height: 900 } });
-  const url = new URL('/recipes/pages/console.html', page.url()).href;
-  await fresh.route(url, async (route) => {
-    const res = await route.fetch();
-    const html = (await res.text()).replace('</head>', `<style>${CSS}</style></head>`);
-    await route.fulfill({ response: res, body: html });
+    // 对照：这段样式直接写在页面的 <head> 里，运行时启动之前就在
+    const fresh = await browser.newPage({ viewport: { width: 1380, height: 900 } });
+    const url = new URL('/recipes/pages/console.html', page.url()).href;
+    await fresh.route(url, async (route) => {
+      const res = await route.fetch();
+      const html = (await res.text()).replace('</head>', `<style>${CSS}</style></head>`);
+      await route.fulfill({ response: res, body: html });
+    });
+    await fresh.goto(url);
+    await fresh.waitForTimeout(1200);
+    const early = await fresh.locator('.bd-rail').screenshot({ animations: 'disabled' });
+    await fresh.close();
+
+    // 无头浏览器里 iframe 和顶层页面的抗锯齿可能差几个像素；出问题时整个选中项错位，差几百上千个像素
+    const a = PNG.sync.read(later);
+    const b = PNG.sync.read(early);
+    expect([a.width, a.height]).toEqual([b.width, b.height]);
+    const bad = pixelmatch(a.data, b.data, null, a.width, a.height, { threshold: 0.2 });
+    expect(bad).toBeLessThan(120);
   });
-  await fresh.goto(url);
-  await fresh.waitForTimeout(1200);
-  const early = await fresh.locator('.bd-rail').screenshot({ animations: 'disabled' });
-  await fresh.close();
-
-  // 无头浏览器里 iframe 和顶层页面的抗锯齿可能差几个像素；出问题时整个选中项错位，差几百上千个像素
-  const a = PNG.sync.read(later);
-  const b = PNG.sync.read(early);
-  expect([a.width, a.height]).toEqual([b.width, b.height]);
-  const bad = pixelmatch(a.data, b.data, null, a.width, a.height, { threshold: 0.2 });
-  expect(bad).toBeLessThan(120);
-});

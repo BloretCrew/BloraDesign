@@ -16,16 +16,38 @@
     </style>
   </head>
   <body>
-    <!-- 和按需加载的样式一样：子页面跑起来之后，才往它的 <head> 里加一段改侧栏尺寸的样式 -->
+    <!-- 和按需加载的样式一样：子页面跑起来之后才加一段改侧栏尺寸的样式（LATE_MODE：style / insertRule / adopted） -->
     <iframe src="../../recipes/pages/console.html" title="控制台"></iframe>
     <script>
       const frame = document.querySelector('iframe');
+      const css = window.LATE_CSS ?? '';
+      const done = () => (document.body.dataset.injected = '');
       frame.addEventListener('load', () => {
         const doc = frame.contentDocument;
-        const s = doc.createElement('style');
-        s.textContent = window.LATE_CSS ?? '';
-        doc.head.append(s);
-        document.body.dataset.injected = '';
+        const win = frame.contentWindow;
+        const mode = window.LATE_MODE ?? 'style';
+        if (mode === 'style') {
+          // 往 <head> 里加一段 <style>（Vue / React 注入样式的常见做法）
+          const s = doc.createElement('style');
+          s.textContent = css;
+          doc.head.append(s);
+          done();
+        } else if (mode === 'insertRule') {
+          // CSS-in-JS（Emotion、styled-components 的生产模式）：先放一个空 <style>，之后用 insertRule 往里加规则，DOM 不再变化
+          const s = doc.createElement('style');
+          doc.head.append(s);
+          setTimeout(() => {
+            for (const rule of css.split('}').filter((r) => r.trim()))
+              s.sheet.insertRule(`${rule}}`, s.sheet.cssRules.length);
+            done();
+          }, 400);
+        } else {
+          // 构造样式表（Lit 等）：document.adoptedStyleSheets，DOM 也不变
+          const sheet = new win.CSSStyleSheet();
+          sheet.replaceSync(css);
+          doc.adoptedStyleSheets = [...doc.adoptedStyleSheets, sheet];
+          done();
+        }
       });
     </script>
   </body>

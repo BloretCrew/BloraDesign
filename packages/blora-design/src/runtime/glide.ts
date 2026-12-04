@@ -46,13 +46,28 @@ interface Box {
 /**
  * 页面的样式表，给遮罩副本的 shadow root 共用。同源的样式表复制成可共享的 CSSStyleSheet（同步生效）；
  * 跨源（CDN）读不到规则的，在 shadow root 里放同一个地址的 <link>（走缓存，加载完之前遮罩先不显示）。
- * 页面样式表的数量变了才重新整理。
+ * 页面直接采用的构造样式表（document.adoptedStyleSheets，Lit 等用）原样共用，它们改了副本里也跟着变。
+ * 样式的「指纹」（样式表列表 + 页面内样式表的规则数）变了才重新整理。
  */
 let styleCache: { key: string; sheets: CSSStyleSheet[]; links: string[] } | null = null;
 
-function documentStyles(): { sheets: CSSStyleSheet[]; links: string[] } {
+/** 样式的指纹：CSS-in-JS 用 insertRule 往 <style> 里加规则时 DOM 不变，规则数会变 */
+function styleKey(): string {
+  const inline = (s: CSSStyleSheet): string => {
+    try {
+      return `inline:${s.cssRules.length}`;
+    } catch {
+      return 'inline:?';
+    }
+  };
+  const doc = [...document.styleSheets].map((s) => s.href ?? inline(s));
+  const adopted = (document.adoptedStyleSheets ?? []).length;
+  return `${doc.join('|')}#${adopted}`;
+}
+
+function documentStyles(): { key: string; sheets: CSSStyleSheet[]; links: string[] } {
   const list = [...document.styleSheets];
-  const key = list.map((s) => s.href ?? `inline:${s.cssRules?.length ?? 0}`).join('|');
+  const key = styleKey();
   if (styleCache?.key === key) return styleCache;
   const sheets: CSSStyleSheet[] = [];
   const links: string[] = [];
@@ -72,6 +87,7 @@ function documentStyles(): { sheets: CSSStyleSheet[]; links: string[] } {
       if (s.href) links.push(s.href);
     }
   }
+  sheets.push(...(document.adoptedStyleSheets ?? []));
   styleCache = { key, sheets, links };
   return styleCache;
 }
@@ -79,7 +95,9 @@ function documentStyles(): { sheets: CSSStyleSheet[]; links: string[] } {
 /**
  * 页面后来加载、删掉或改写了样式（按需加载的路由、Vue / React 注入的 <style>、晚到的 <link>），
  * 遮罩副本要换上新的样式表，否则副本的尺寸和真实各项对不上。所有滑块共用一个监听。
- * （直接用 CSSOM insertRule 改样式的不会触发 DOM 变化，这种情况监听不到。）
+ * 直接用 CSSOM insertRule 改样式的（CSS-in-JS）不会触发 DOM 变化：滑块每次定位前比对样式指纹（styleKey），
+ * 变了就重建副本。这类改动让各项变大变小时，各项的尺寸监听会触发定位，副本随即更新；
+ * 只改颜色、不改尺寸的，到下一次定位（切换选中项、窗口变化）时更新。
  */
 const styleListeners = new Set<() => void>();
 let styleWatch: MutationObserver | null = null;
@@ -169,6 +187,7 @@ export function glide(host: HTMLElement, opt: GlideOptions): Cleanup {
   let shadow: ShadowRoot | null = null;
   let copy: HTMLElement | null = null;
 
+  let builtKey = '';
   const buildMask = (): void => {
     if (!useMask) return;
     if (!mask) {
@@ -181,6 +200,7 @@ export function glide(host: HTMLElement, opt: GlideOptions): Cleanup {
     const root = shadow;
     if (!root) return;
     const styles = documentStyles();
+    builtKey = styles.key;
     root.adoptedStyleSheets = styles.sheets;
     let pending = 0;
     const links = styles.links.map((href) => {
@@ -307,7 +327,7 @@ export function glide(host: HTMLElement, opt: GlideOptions): Cleanup {
   const place = (instant: boolean): void => {
     if (dragging) return;
     if (!pill.isConnected) host.prepend(pill);
-    if (useMask && !mask?.isConnected) buildMask();
+    if (useMask && (!mask?.isConnected || builtKey !== styleKey())) buildMask();
     const active = own(opt.active);
     host.querySelectorAll(':scope [data-glide-on]').forEach((el) => {
       if (el !== active && !el.closest('[data-bd-mask]')) el.removeAttribute('data-glide-on');

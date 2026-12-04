@@ -9,6 +9,7 @@
  *   site/components/*.md   每个组件一页（写法见 site/README.md）
  *   DESIGN.md              组件页底部「规范」一节按 frontmatter 的 design 取对应章节
  *   recipes/pages/         示例页面，原样复制
+ *   docs/decisions/        设计决策的对比页（当时的样稿），原样复制，不做 blora check
  *
  * 文档站本身也只用 Blora Design 写，pnpm check:site 会用 blora check 检查全部页面（实时示例也在里面）。
  */
@@ -109,6 +110,34 @@ export const PAGES = [
   ['team', '协作', '看板、收件箱、日程、成员资料'],
   ['docs', '文档', '帮助中心、文章、更新日志、搜索'],
   ['components', '组件全集', '全部组件放在一页上'],
+];
+
+/** 设计决策：docs/decisions 里的对比页 → 标题、日期、结论 */
+export const DECISIONS = [
+  [
+    'theme-menu',
+    '深浅色按钮与主题设定',
+    '2026-12',
+    '深浅色切换按钮放在顶栏上，配色和高对比模式收进「主题设定」浮层',
+  ],
+  [
+    'rail-size',
+    '侧栏尺寸',
+    '2026-12',
+    '三档对比，选 B：导航项 40、图标 18、宽 204、收起 60、外圆角 30',
+  ],
+  [
+    'contrast',
+    '主按钮对比度与无障碍标准',
+    '2026-12',
+    '五轮方案。WCAG 2 AA 为主、APCA 为辅；默认主色 #CB7868，高对比模式完全达标',
+  ],
+  [
+    'phase-1',
+    '第 ① 阶段：主按钮对比度、字体',
+    '2026-11',
+    '主按钮暂不改；打包 Inter + JetBrains Mono',
+  ],
 ];
 
 /** 指南：文件名 → 侧栏图标 */
@@ -445,6 +474,7 @@ function rail(depth, active) {
   ${item('guides/patterns.html', 'puzzle', '页面模式', 'patterns')}
   ${item('pages/index.html', 'app-window', '示例页面', 'pages')}
   ${item('guides/ai.html', 'sparkles', '给 AI 用', 'ai')}
+  ${item('decisions/index.html', 'history', '设计决策', 'decisions')}
   <div data-part="foot">
     <button type="button" data-part="collapse" aria-expanded="true" aria-label="收起侧栏">${icon('panel-left-close', 19)}<span>收起侧栏</span></button>
   </div>
@@ -690,6 +720,30 @@ export function build() {
     }),
   );
 
+  /* 设计决策：对比页原样复制（当时的样稿，可以直接点着试），加一个目录页 */
+  copyDecisions(join(OUT, 'decisions'));
+  writeFileSync(
+    join(OUT, 'decisions/index.html'),
+    shell({
+      title: '设计决策',
+      description: 'Blora Design 3.0 做取舍时的对比页',
+      depth: 1,
+      active: 'decisions',
+      crumbs: [['Blora Design', 'index.html'], ['设计决策']],
+      body:
+        pageHead({
+          eyebrow: 'Decisions',
+          title: '设计决策',
+          summary:
+            '拿不准的地方先做几个方案放在一起比，选定后写进 DESIGN.md。这里留着当时的对比页，页面用的是现在的框架，只有页面自己写的那部分保持原样。',
+        }) +
+        `<section class="bd-mosaic" data-cols="1"><article class="bd-tile"><header class="bd-head"><h2>对比页</h2><p>新的在前</p></header><nav class="bd-tray" aria-label="设计决策">${DECISIONS.map(
+          ([p, t, d, r]) =>
+            `<a class="bd-item" href="${p}.html"><div><span>${t}</span><small>${d} · ${r}</small></div><span data-part="go">${icon('chevron-right', 14)}</span></a>`,
+        ).join('\n')}</nav></article></section>`,
+    }),
+  );
+
   /* 规范原文、Markdown 目录、给 AI 的入口 */
   cpSync(join(root, 'DESIGN.md'), join(OUT, 'DESIGN.md'));
   writeFileSync(join(OUT, 'components/index.md'), componentIndexMd(docs));
@@ -700,7 +754,7 @@ export function build() {
 
   // 完整构建时，同一份文档也放进 npm 包（写文档时用 SITE_OUT / SITE_ONLY 局部构建，不动包）
   if (!ONLY && !process.env.SITE_OUT) packageDocs(docs, order);
-  return { pages: order.length + GUIDES.length + 2, components: order.length };
+  return { pages: order.length + GUIDES.length + 3, components: order.length };
 }
 
 /** 示例页面复制到 dir，资源路径改成 assets */
@@ -711,6 +765,17 @@ function copyPages(dir, assets) {
       '../../packages/blora-design/dist/',
       assets,
     );
+    writeFileSync(join(dir, `${p}.html`), src);
+  }
+}
+
+/** 设计决策的对比页复制到 dir，资源路径改成文档站里的位置 */
+function copyDecisions(dir) {
+  mkdirSync(dir, { recursive: true });
+  for (const [p] of DECISIONS) {
+    const src = readFileSync(join(root, 'docs/decisions', `${p}.html`), 'utf8')
+      .replaceAll('../../packages/blora-design/dist/', '../assets/')
+      .replaceAll('../../recipes/pages/', '../pages/');
     writeFileSync(join(dir, `${p}.html`), src);
   }
 }
@@ -736,7 +801,7 @@ function pagesIndexMd() {
     '',
     '只用 Blora Design 写的整页，没有一行页面自己的样式。每页有多个场景（`location.hash` 切换），直接读 HTML 源码照着写。',
     '',
-    '页面末尾的脚本是示例页自己的：场景切换、`data-toast`（点击后调用 `toast()`）、深色模式按钮都由它实现，不是框架的功能；照着写时把需要的那几行一起抄过去。',
+    '页面末尾的脚本是示例页自己的：场景切换、`data-toast`（点击后调用 `toast()`）由它实现，不是框架的功能；照着写时把需要的那几行一起抄过去。顶栏的深浅色按钮和「主题设定」是框架的（`data-bd-display`，见顶栏组件）。',
     '',
     ...PAGES.map(([p, t, d]) => `- [${t}](${p}.html)：${d}`),
     '',

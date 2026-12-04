@@ -25,7 +25,7 @@
     "screens:pull": "node scripts/pull-screens.mjs",
     "check:pages": "node packages/check/dist/cli.js check recipes/pages",
     "build:site": "node scripts/build-site.mjs",
-    "check:site": "node packages/check/dist/cli.js check site/dist/index.html site/dist/guides site/dist/components site/dist/pages/index.html"
+    "check:site": "node packages/check/dist/cli.js check site/dist/index.html site/dist/guides site/dist/components site/dist/pages/index.html site/dist/decisions/index.html"
   },
   "devDependencies": {
     "@bloret-crew/blora-check": "workspace:*",
