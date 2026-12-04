@@ -169,6 +169,8 @@ test('页面滚动条：原生滚动条隐藏，Blora 滑块跟随滚动、可�
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollbarWidth)).toBe(
     'none',
   );
+  // WebKit 里指针还在 (0, 0) 时滚轮常常不滚动页面：先把指针移到页面上
+  await page.mouse.move(600, 300);
   await page.mouse.wheel(0, 300);
   await expect(thumb).toHaveAttribute('data-state', /visible/);
   const y1 = await thumb.evaluate((el) => el.getBoundingClientRect().top);
@@ -178,7 +180,8 @@ test('页面滚动条：原生滚动条隐藏，Blora 滑块跟随滚动、可�
   await page.mouse.down();
   await page.mouse.move(box.x + 2, box.y + 60);
   await page.mouse.up();
-  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(300);
+  // 拖动后的滚动在下一帧才生效，CI 上的 WebKit 偶尔读到拖动前的位置：轮询等它生效
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(300);
 });
 
 test('段落末尾 5 个字连在一起，不留孤字', async ({ page }) => {
