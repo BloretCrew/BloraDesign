@@ -173,12 +173,15 @@ test('页面滚动条：原生滚动条隐藏，Blora 滑块跟随滚动、可�
   await page.mouse.move(600, 300);
   await page.mouse.wheel(0, 300);
   await expect(thumb).toHaveAttribute('data-state', /visible/);
-  const y1 = await thumb.evaluate((el) => el.getBoundingClientRect().top);
-  expect(y1).toBeGreaterThan(3);
+  // 滚轮滚动在 CI 的 WebKit 里可能还在动画中：等滚到 300、滑块位置稳定了再量，否则按下的位置已经不在滑块上
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(300);
+  const top = () => thumb.evaluate((el) => el.getBoundingClientRect().top);
+  let y1 = await top();
+  await expect.poll(async () => y1 === (y1 = await top()) && y1).toBeGreaterThan(3);
   const box = (await thumb.boundingBox())!;
   await page.mouse.move(box.x + 2, box.y + 10);
   await page.mouse.down();
-  await page.mouse.move(box.x + 2, box.y + 60);
+  await page.mouse.move(box.x + 2, box.y + 60, { steps: 5 });
   await page.mouse.up();
   // 拖动后的滚动在下一帧才生效，CI 上的 WebKit 偶尔读到拖动前的位置：轮询等它生效
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(300);
