@@ -126,9 +126,10 @@
     --bd-avatar-ink: var(--bd-rose-ink);
   }
 
-  /* 相邻头像叠在一起，用格子色的一圈投影隔开（单独一个头像不画，免得在浅底行上露出白边） */
+  /* 相邻头像叠在一起，用格子色的一圈投影隔开（单独一个头像不画，免得在浅底行上露出白边）。
+     叠得浅一些（加上投影共压住 6.5px）：两个字母的缩写（RH、CY）不会被下一个头像切掉 */
   .bd-avatar + .bd-avatar {
-    margin-left: -7px;
+    margin-left: -4px;
   }
 
   :is(.bd-avatar + .bd-avatar, .bd-avatar:has(+ .bd-avatar)) {
@@ -144,7 +145,7 @@
   }
 
   .bd-avatar[data-size='sm'] + .bd-avatar[data-size='sm'] {
-    margin-left: -6px;
+    margin-left: -3px;
   }
 
   :is(.bd-avatar[data-size='sm'] + .bd-avatar, .bd-avatar[data-size='sm']:has(+ .bd-avatar)) {

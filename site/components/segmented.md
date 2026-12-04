@@ -113,6 +113,7 @@ summary: 一组里选一个：时间范围、筛选、视图切换、规格档�
 | ------------ | ------------------------------------------------------------------------------------------------------------------------- |
 | 容器         | `<div class="bd-segmented" role="radiogroup" aria-label="…">`                                                             |
 | 每一段       | `<button type="button" role="radio">`，选中项 `aria-checked="true"`、其余 `"false"`；`data-value` 是发给 `bd-change` 的值 |
+| 段数         | 2–5 段；更多选项用 [bd-select](components/select.md)，要切换面板用 [bd-tabs](components/tabs.md)                          |
 | `data-shape` | `pill`：胶囊形，只有图标的段是正圆（写 `aria-label`）                                                                     |
 | `data-tone`  | `sand`：暖杏选中底，占满一行、各档等宽                                                                                    |
 | `data-block` | 占满一行、各段等宽                                                                                                        |

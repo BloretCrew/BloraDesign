@@ -33,6 +33,13 @@
     counter-reset: bd-row;
   }
 
+  /* 没有侧栏的页面（登录、引导、错误页）：bd-page 直接放在 <body> 里，最大宽度和页边距与外壳相同 */
+  :not(.bd-app) > .bd-page {
+    max-width: 1760px;
+    margin: 12px auto;
+    padding: 0 12px;
+  }
+
   .bd-topbar {
     display: flex;
     align-items: center;
@@ -88,6 +95,12 @@
     .bd-app > .bd-rail {
       order: -1;
     }
+
+    :not(.bd-app) > .bd-page {
+      min-height: calc(100dvh - 20px);
+      margin: 10px auto;
+      padding: 0 10px;
+    }
   }
 
   @media (max-width: 640px) {
@@ -99,6 +112,11 @@
 
     .bd-page {
       min-height: calc(100dvh - 16px);
+    }
+
+    :not(.bd-app) > .bd-page {
+      margin: 8px auto;
+      padding: 0 8px;
     }
 
     .bd-topbar {

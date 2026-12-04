@@ -91,7 +91,7 @@ summary: 应用左边的胶囊形主导航：Logo、分区标题、导航项、�
 侧栏里**没有 `data-part` 的 `<a>` 和 `<button>`** 就是导航项：一个 19px 图标加一个 `<span>` 文字，可选一个 `<span data-part="count">` 计数。当前项写 `aria-current="page"`，选中底是一块连续滑动的雾粉滑块。
 
 - 链接型（多页应用）：`aria-current` 由页面或路由设置，运行时不改。
-- 按钮型（单页应用切换场景）：点击后运行时把 `aria-current="page"` 移到被点的那一项，并发出 `bd-change`；侧栏上写 `data-bd-controlled` 时只发事件、不改状态。
+- 按钮型（单页应用切换场景）：点击后运行时把 `aria-current="page"` 移到被点的那一项，并发出 `bd-change`；侧栏上写 `data-bd-controlled` 时只发事件、不改状态。有详情页这类不在侧栏里的场景时用 `data-bd-controlled`，由页面决定哪一项亮；完整的场景切换（侧栏、视图、面包屑、地址栏一起改）见 [bd-page · 切换场景](components/page.md)。
 
 ```html
 <nav class="bd-rail" aria-label="主导航">

@@ -38,6 +38,14 @@
     box-shadow: var(--bd-shadow-focus);
   }
 
+  /* 页面用脚本把焦点移到标题、区块上（tabindex="-1"，切换场景后给读屏一个起点）：这些元素不能点，不画光晕。
+     浏览器在页面刚打开时会把这种聚焦也算作 :focus-visible。带 role 的（菜单项、树节点的游走焦点）照常画 */
+  :where(
+    [tabindex='-1']:not(a, button, input, select, textarea, summary, [role], [contenteditable])
+  ):focus-visible {
+    box-shadow: none;
+  }
+
   h1,
   h2,
   h3,

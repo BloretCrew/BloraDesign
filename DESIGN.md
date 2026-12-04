@@ -720,7 +720,8 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 - **拼图**：`data-cols` 1–6 决定列数，`--bd-columns` 只在桌面列数下生效，用来设定列宽比例。`data-grow` 让这一行撑满剩余高度（只用于弹性内容），`data-align="start"` 让格子顶部对齐、底边参差（看板），`data-index="none"` 让这一行不编号（同类卡片），`data-grow="fit"` 让这一行正好填满窗口剩余高度、不被内容撑高（主从视图：收件箱，两栏各自滚动）。上下叠放的格子用 `bd-stack` 包起来放进拼图，最后一个格子吃掉剩余高度。
 - **格子**：`data-grow` 的子元素跟随格子长高；`data-density="compact"` 用紧凑内边距（可写在格子或任意祖先上）。收束行 `<footer data-part="foot">` 固定在底部，两端对齐：左边一行说明 `<p>`（可带 13px 图标）或一组按钮 `data-part="actions"`，右边等宽标签 `data-part="tag"`、分页或文字链接 `<a data-part="link">`（雾粉墨色，悬停时箭头往外挪）。`data-variant="tint"` 是一条浅底说明条，`data-align="start"` 左对齐排开（一组复选框）；收束元素本身是一个组件（上传区、步骤条）时直接在组件上写 `data-part="foot"`。格子里的说明段落直接写 `<p>`（13 / ink-description），导语写 `<p data-part="lead">`，一组按钮写 `data-part="actions"`；整个格子可点时用 `<a class="bd-tile">`（悬停浅底）。
 - **步骤卡**：`<article class="bd-tile" data-variant="step">`，`<span data-part="index">2</span>`（24px 圆，`data-state="current"` 雾粉、`"done"` 暖杏并放对勾图标）+ `<header>`（标题 + 状态标签）+ 一段说明 + 收束行。同排步骤卡写 `bd-mosaic data-index="none"`。
-- **视图**：单页应用的场景、页签面板写 `<div data-part="view" hidden>`。它本身不占盒子，里面的行照常参与页面的纵向排列，用 `hidden` 切换。
+- **视图**：单页应用的场景、页签面板写 `<div data-part="view" hidden>`。它本身不占盒子，里面的行照常参与页面的纵向排列，用 `hidden` 切换。切换场景时同时改三处：侧栏的 `aria-current`（侧栏写 `data-bd-controlled`，由页面决定当前项）、视图的 `hidden`、面包屑的最后一项；地址栏用 `#场景名` 记住当前场景，再把焦点移到新场景的 `<h1>`（`tabindex="-1"`，不画光晕）。
+- **没有侧栏的页面**：登录、引导、错误页不写 `bd-app`，`<main class="bd-page">` 直接放在 `<body>` 里，最大宽度和页边距与外壳相同；内容仍是页头格和一行一行的拼图。
 - **带侧栏的布局 `bd-layout`**：设置页、文章页这类「左边分区导航 + 中间一列格子 + 右边概览」的页面。里面是 `bd-nav data-orientation="vertical"`、`<div data-part="main">`、`<aside data-part="aside">`，导航和右栏随页面滚动吸顶；列宽默认 196 / 弹性 / 300，可用 `--bd-columns` 改。编号从这里重新开始：主栏每个格子是一节（01、02…），右栏延续第一行（1B、1C…）；主栏没有带标题的格子（长文正文）时，右栏从 01 开始。圆角像一行拼图：整体四个外角和最左、最右两侧是 20，其余是 6。≤1280 去掉右栏，≤900 导航放到上面。
 - **工具条 `bd-toolbar`**：搜索框（240 宽）、筛选分段、下拉（150 宽）排成一行，`<span data-part="spacer">` 把后面的东西推到右边；≤640 搜索框独占一行。
 - **页头格**：标题里可以放返回按钮和状态标签（横排、间距 10）；详情页的页签直接放在页头格最后一行（`bd-tabs`，不画托盘底，选中底是雾粉浅底）。
@@ -918,7 +919,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 
 - `bd-kbd`：快捷键，19 高，白底浮起，可放图标和字母。
 - `bd-tag`：雾粉浅底标签，可在里面放一个移除按钮（写 `aria-label`）。`data-shape="square"` 是方角标签块（21 高、6 圆角，默认中性，`data-tone="blush|sand"`，`data-size="lg"` 28 高），用在看板卡片、技能、分类上。一组标签用 `<div data-part="tags">` 包住：横排、间距 6、自动换行。
-- `bd-avatar`：34px 圆形头像，`data-tone` 选底色；`data-size="sm"` 是 24px（卡片、规格行里的参与人）。相邻的头像自动叠放（7px，小号 6px），叠放时有一圈格子色描边分隔（这是唯一允许的「描边」，用投影画；单独的头像不画）；末尾的 `<span data-part="more">+3</span>` 表示还有几位；一组头像用 `<span>` 包住，自动横排、不被压扁。托盘小格里的头像是 7 圆角。
+- `bd-avatar`：34px 圆形头像，`data-tone` 选底色；`data-size="sm"` 是 24px（卡片、规格行里的参与人）。相邻的头像自动叠放（4px，小号 3px；浅叠，两个字母的缩写不会被下一个头像切掉），叠放时有一圈格子色描边分隔（这是唯一允许的「描边」，用投影画；单独的头像不画）；末尾的 `<span data-part="more">+3</span>` 表示还有几位；一组头像用 `<span>` 包住，自动横排、不被压扁。托盘小格里的头像是 7 圆角。
 
 ### 状态标签（Pill）
 

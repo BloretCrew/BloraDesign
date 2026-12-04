@@ -44,3 +44,26 @@ test('数字输入框没有原生加减按钮：和内容相同的文本输入�
   expect([b.width, b.height]).toEqual([a.width, a.height]);
   expect(pixelmatch(a.data, b.data, null, a.width, a.height, { threshold: 0 })).toBe(0);
 });
+
+test('脚本聚焦的标题（tabindex="-1"）不画光晕；带 role 的游走焦点和按钮照常画', async ({
+  page,
+}) => {
+  await page.goto('/tests/fixtures/native.html');
+  await page.evaluate(() => {
+    document.body.innerHTML =
+      '<h2 id="h" tabindex="-1">标题</h2><div id="m" role="menuitem" tabindex="-1">菜单项</div><button id="b">按钮</button>';
+  });
+  const ring = async (sel: string) => {
+    await page.keyboard.press('Shift'); // 让之后的聚焦按键盘操作算，:focus-visible 一定生效
+    await page.locator(sel).focus();
+    return page.locator(sel).evaluate((el) => ({
+      visible: el.matches(':focus-visible'),
+      shadow: getComputedStyle(el).boxShadow,
+    }));
+  };
+  const h = await ring('#h');
+  expect(h.visible).toBe(true);
+  expect(h.shadow).toBe('none');
+  expect((await ring('#m')).shadow).not.toBe('none');
+  expect((await ring('#b')).shadow).not.toBe('none');
+});

@@ -33,6 +33,8 @@ import '@bloret-crew/blora-design/patterns.css';
 
 `blocking="render"` 让运行时在页面第一帧之前就位：多页面网站换页时，侧栏的选中底能从上一页的位置滑过来（见 [bd-rail](components/rail.md)）。
 
+页面脚本要调用 `toast()`、`confirm()` 这些函数时，再加一段 import map，组件文档里的 `import … from '@bloret-crew/blora-design'` 就能原样使用（见[写法 · 运行时](guides/writing.md)）。
+
 `blora.js` 是 ES 模块，浏览器不允许从 `file://` 加载：直接双击打开 HTML 时样式在、行为全都没有。开发时用任意一个本地静态服务打开页面（`npx vite`、`npx serve`、`python3 -m http.server`）。
 
 ## 第一个页面

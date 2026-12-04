@@ -116,11 +116,108 @@ summary: 外壳右边的主区：顶栏、页头格、一行一行的拼图从�
 
 页签面板也一样：页签写 `aria-controls` 指向面板的 `id`，运行时切换面板的 `hidden`（见 [bd-tabs](components/tabs.md)）。
 
+## 切换场景
+
+单页应用切换场景时，三处要一起改：侧栏的当前项、视图的 `hidden`、面包屑的最后一项。侧栏写 `data-bd-controlled`，由页面自己决定当前项（否则详情页这类不在侧栏里的场景没法让「列表」保持选中）。导航项、面包屑和页面里的跳转按钮都写 `data-go="场景名"`，交给同一个 `go()`；地址栏用 `#场景名` 记住当前场景，刷新和前进后退都能回到原处。
+
+```html
+<nav class="bd-rail" aria-label="主导航" data-bd-controlled>
+  <button type="button" data-go="overview" aria-current="page">…<span>总览</span></button>
+  <button type="button" data-go="orders">…<span>订单</span></button>
+</nav>
+<main class="bd-page">
+  <header class="bd-topbar">
+    <nav class="bd-breadcrumb" aria-label="位置" id="crumbs">
+      <a href="#overview" data-go="overview">我的店铺</a>
+      <span aria-current="page">总览</span>
+    </nav>
+  </header>
+  <div data-part="view" data-scene="overview">
+    <header class="bd-tile" data-variant="page">
+      <h1 tabindex="-1">总览</h1>
+      …
+    </header>
+  </div>
+  <div data-part="view" data-scene="orders" hidden>
+    <header class="bd-tile" data-variant="page">
+      <h1 tabindex="-1">订单</h1>
+      …
+    </header>
+  </div>
+  <div data-part="view" data-scene="order" hidden>…订单详情…</div>
+</main>
+```
+
+```js
+// 场景名 → 面包屑（最后一项是当前页）和侧栏里该亮的那一项
+const SCENES = {
+  overview: { crumbs: ['总览'], nav: 'overview' },
+  orders: { crumbs: ['订单'], nav: 'orders' },
+  order: { crumbs: ['订单', '订单详情'], nav: 'orders' },
+};
+
+function go(name, { focus = true } = {}) {
+  if (!SCENES[name]) name = 'overview';
+  const { crumbs, nav } = SCENES[name];
+  for (const view of document.querySelectorAll('[data-part="view"]'))
+    view.hidden = view.dataset.scene !== name;
+  for (const item of document.querySelectorAll('.bd-rail [data-go]')) {
+    if (item.dataset.go === nav) item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
+  }
+  document.querySelector('#crumbs').innerHTML = [
+    '<a href="#overview" data-go="overview">我的店铺</a>',
+    ...crumbs.map((text, i) =>
+      i === crumbs.length - 1
+        ? `<span aria-current="page">${text}</span>`
+        : `<a href="#${nav}" data-go="${nav}">${text}</a>`,
+    ),
+  ].join('');
+  history.replaceState(null, '', `#${name}`);
+  window.scrollTo({ top: 0 });
+  // 读屏从新场景的标题开始读；标题写了 tabindex="-1"，框架不给它画聚焦光晕
+  if (focus) document.querySelector(`[data-scene="${name}"] h1`)?.focus();
+}
+
+document.addEventListener('click', (event) => {
+  const target = event.target.closest('[data-go]');
+  if (!target) return;
+  event.preventDefault();
+  go(target.dataset.go);
+});
+window.addEventListener('hashchange', () => go(location.hash.slice(1)));
+go(location.hash.slice(1), { focus: false });
+```
+
+不在侧栏里的场景（详情页）让它的上级（列表）保持选中；面包屑的上级项写成链接，点了回到上级。页面刚打开时不移动焦点。
+
+## 没有侧栏的页面
+
+登录、注册引导、错误页这类不需要导航的页面不写 `bd-app`，`<main class="bd-page">` 直接放在 `<body>` 里：最大宽度和页边距与外壳相同（1760、12，≤900 是 10，≤640 是 8），里面照样是页头格和一行一行的拼图。不要自己给 `bd-page` 加 `max-width`、`margin` 或 `padding`。
+
+```html
+<body>
+  <main class="bd-page">
+    <header class="bd-tile" data-variant="page">
+      <p data-part="eyebrow">Welcome</p>
+      <h1>创建你的工作区</h1>
+      <p>三步完成，之后都可以在设置里修改。</p>
+    </header>
+    <section class="bd-mosaic" data-cols="2" style="--bd-columns: minmax(0, 1.4fr) minmax(0, 1fr)">
+      <article class="bd-tile">…表单…</article>
+      <aside class="bd-tile">…步骤和说明…</aside>
+    </section>
+  </main>
+</body>
+```
+
+内容少的页面也按[构图规则](guides/layout.md)把内容排满一行，不要把一个窄表单格子孤零零地放在画布正中。
+
 ## 写法
 
 | 写在哪                | 写法                                                                                                                  |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `<main>`              | `class="bd-page"`，放在 [bd-app](components/app.md) 里、侧栏后面                                                      |
+| `<main>`              | `class="bd-page"`，放在 [bd-app](components/app.md) 里、侧栏后面；没有侧栏的页面直接放在 `<body>` 里                  |
 | 孩子                  | [bd-topbar](components/topbar.md)、页头格、[bd-mosaic](components/mosaic.md)、[bd-layout](components/layout.md)、视图 |
 | 页头格                | `<header class="bd-tile" data-variant="page">`：内边距 16 / 20，标题 20 号（≤640 是 19）                              |
 | `data-part="eyebrow"` | 页头格最上面的等宽大写小标题                                                                                          |

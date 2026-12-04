@@ -1,7 +1,7 @@
 ---
 title: 写法
 eyebrow: Guide
-summary: 一个元素一个 bd- 类名；变体用 data-*；状态用 ARIA；事件叫 `bd-<动作>`。图标、运行时接口和在 Vue / React 里怎么用。
+summary: 一个元素一个 bd- 类名；变体用 data-*；状态用 ARIA；事件叫 `bd-<动作>`。图标、运行时接口、静态页面怎么导入（import map），以及在 Vue / React 里怎么用。
 ---
 
 ## 类名和属性
@@ -131,14 +131,30 @@ openCommand();
 enhance(document.querySelector('#panel'));
 ```
 
-不用打包工具的静态页面，浏览器不认识 `'@bloret-crew/blora-design'` 这个包名：要么在页面里加一段 import map，要么直接用相对路径导入。
+不用打包工具的静态页面，浏览器不认识 `'@bloret-crew/blora-design'` 这个包名，组件文档里的 `import … from '@bloret-crew/blora-design'` 直接照抄会报错。在 `<head>` 里、所有 `<script type="module">` 之前加一段 import map，把包名指到引入运行时的同一个文件，组件文档里的代码就能原样使用：
 
 ```html
-<script type="module">
-  import { toast } from '../node_modules/@bloret-crew/blora-design/dist/blora.js';
-  toast('已保存');
-</script>
+<head>
+  <link rel="stylesheet" href="/node_modules/@bloret-crew/blora-design/dist/blora.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "@bloret-crew/blora-design": "/node_modules/@bloret-crew/blora-design/dist/blora.js"
+      }
+    }
+  </script>
+  <script type="module" src="/node_modules/@bloret-crew/blora-design/dist/blora.js"></script>
+</head>
+<body>
+  …
+  <script type="module">
+    import { toast } from '@bloret-crew/blora-design';
+    toast('已保存');
+  </script>
+</body>
 ```
+
+import map 里的地址和 `<script src>` 必须是同一个文件，运行时才只加载一份。不想写 import map 时，也可以直接用相对路径导入同一个文件：`import { toast } from '../node_modules/@bloret-crew/blora-design/dist/blora.js'`。
 
 组件的状态变化都会发出冒泡的 `bd-<动作>` 事件，`event.detail` 里带着新的值。每个组件页的「运行时」一节列出它会发出的事件。
 
