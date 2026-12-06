@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>配色方案与强调样式：样稿</title>
+    <link rel="stylesheet" href="../../packages/blora-design/dist/blora.css" />
+    <script type="module" src="../../packages/blora-design/dist/blora.js"></script>
+    <style>
+      /* 决策页：真实的示例页面放进 iframe，往里注入一套配色（--bd-* 变量）和一种强调样式 */
+      .frame {
+        display: block;
+        width: 100%;
+        height: 880px;
+        border-radius: var(--bd-radius-tray);
+        background: var(--bd-canvas);
+      }
+      .frame[data-size='row'] {
+        height: 640px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--c);
+      }
+      .bd-tray[data-flow='wrap'] > button {
+        gap: 7px;
+      }
+      .swatches {
+        display: grid;
+        grid-template-columns: 112px repeat(11, minmax(0, 1fr)) 210px;
+        gap: 4px;
+        align-items: center;
+      }
+      .swatches > [data-head] {
+        font-family: var(--bd-font-mono);
+        font-size: 10.5px;
+        color: var(--bd-ink-tertiary);
+        text-align: center;
+      }
+      .swatches > button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 10px;
+        border-radius: var(--bd-radius-cell);
+        font-weight: 600;
+        text-align: left;
+      }
+      .swatches > button[aria-pressed='true'] {
+        background: var(--bd-blush-soft);
+        color: var(--bd-blush-ink);
+      }
+      .chip {
+        display: grid;
+        place-items: center;
+        height: 40px;
+        border-radius: var(--bd-radius-cell);
+        background: var(--c);
+        color: var(--t, transparent);
+        font-family: var(--bd-font-mono);
+        font-size: 10px;
+        font-weight: 600;
+      }
+      .ratios {
+        font-family: var(--bd-font-mono);
+        font-size: 11px;
+        line-height: 1.5;
+        color: var(--bd-ink-description);
+      }
+      .note {
+        color: var(--bd-ink-description);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+    </style>
+    <style id="self"></style>
+  </head>
+  <body>
+    <main class="bd-page" style="max-width: 1480px; margin: 12px auto; padding: 0 12px">
+      <header class="bd-tile" data-variant="page">
+        <p data-part="eyebrow">Scheme · emphasis</p>
+        <h1>配色方案与强调样式：样稿</h1>
+        <p>
+          上半部分换配色：七套色相 × 三档浓度，都按同一个公式从 OKLCH
+          算出来（明度、彩度按角色分配，不手调），选定后再写进
+          Cortado。下半部分换「推荐」这类强调样式，七种并排。两边可以组合着看。
+        </p>
+      </header>
+
+      <section class="bd-mosaic" data-cols="1">
+        <article class="bd-tile">
+          <div data-part="group">
+            <header><span>配色</span><span id="schemeNote"></span></header>
+            <div
+              class="bd-tray"
+              data-flow="wrap"
+              role="radiogroup"
+              aria-label="配色"
+              id="schemes"
+            ></div>
+          </div>
+          <div data-part="group">
+            <header><span>浓度</span><span>柔和就是现在的明度和彩度</span></header>
+            <div
+              class="bd-tray"
+              data-flow="wrap"
+              role="radiogroup"
+              aria-label="浓度"
+              id="levels"
+            ></div>
+          </div>
+          <div data-part="group">
+            <header><span>强调样式</span><span>作用在页面里带角落标记的那一个格子上</span></header>
+            <div
+              class="bd-tray"
+              data-flow="wrap"
+              role="radiogroup"
+              aria-label="强调样式"
+              id="emphases"
+            ></div>
+          </div>
+          <div data-part="group">
+            <header><span>页面</span><span>深浅色</span></header>
+            <div class="bd-toolbar">
+              <div
+                class="bd-tray"
+                data-flow="wrap"
+                role="radiogroup"
+                aria-label="页面"
+                id="pages"
+              ></div>
+              <div class="bd-segmented" role="radiogroup" aria-label="深浅色" id="themes">
+                <button type="button" role="radio" aria-checked="true" data-value="light">
+                  浅色
+                </button>
+                <button type="button" role="radio" aria-checked="false" data-value="dark">
+                  深色
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>色板</h2>
+            <p>
+              当前浓度下七套配色的主要颜色；点一行切换。右边是对比度（WCAG
+              2）：主按钮白字、雾粉浅底上的墨字、白底上的标签字。
+            </p>
+          </header>
+          <div class="swatches" id="swatches"></div>
+        </article>
+
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2 id="frameTitle">账单 · 套餐</h2>
+            <p id="frameNote"></p>
+          </header>
+          <iframe class="frame" id="main" title="示例页面"></iframe>
+        </article>
+
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>强调样式并排</h2>
+            <p>账单页的套餐一行，团队版是推荐的那一个；用上面选的配色和深浅色。</p>
+          </header>
+          <p class="note" id="emphasisNotes"></p>
+        </article>
+        <div class="bd-mosaic" data-cols="1" id="stack"></div>
+      </section>
+    </main>
+
+    <script type="module">
+      // ---------- OKLCH → sRGB ----------
+      const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+      const gam = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+      const raw = (L, C, H) => {
+        const a = C * Math.cos((H * Math.PI) / 180);
+        const b = C * Math.sin((H * Math.PI) / 180);
+        const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+        const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+        const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+        return [
+          4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+          -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+          -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+        ];
+      };
+      const inGamut = (rgb) => rgb.every((c) => c >= -1e-4 && c <= 1 + 1e-4);
+      const maxC = (L, H) => {
+        let lo = 0;
+        let hi = 0.4;
+        for (let i = 0; i < 24; i++) {
+          const mid = (lo + hi) / 2;
+          if (inGamut(raw(L, mid, H))) lo = mid;
+          else hi = mid;
+        }
+        return lo;
+      };
+      const oklch = (L, C, H) => {
+        const rgb = raw(L, Math.min(C, maxC(L, H)), H);
+        return (
+          '#' +
+          rgb
+            .map((c) =>
+              Math.round(Math.min(1, Math.max(0, gam(Math.min(1, Math.max(0, c))))) * 255),
+            )
+            .map((n) => n.toString(16).padStart(2, '0'))
+            .join('')
+            .toUpperCase()
+        );
+      };
+      const hexLum = (h) => {
+        const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(h.slice(i, i + 2), 16) / 255));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const ratio = (a, b) => {
+        const [x, y] = [hexLum(a), hexLum(b)].sort((p, q) => q - p);
+        return (x + 0.05) / (y + 0.05);
+      };
+
+      // ---------- 配色 ----------
+      // 色相取自 Catppuccin（Cortado 的来源）；C 是主色的彩度，Hn / Cn 是中性灰的色相和彩度
+      const SCHEMES = [
+        { key: 'blush', name: '雾粉', from: 'rosewater', H: 32, C: 0.105, Hn: 276, Cn: 0.01 },
+        { key: 'lavender', name: '薰衣草', from: 'lavender', H: 274, C: 0.13, Hn: 276, Cn: 0.011 },
+        { key: 'sapphire', name: '海蓝', from: 'sapphire', H: 222, C: 0.1, Hn: 255, Cn: 0.011 },
+        { key: 'teal', name: '青碧', from: 'teal', H: 192, C: 0.09, Hn: 235, Cn: 0.01 },
+        { key: 'green', name: '苔绿', from: 'green', H: 148, C: 0.1, Hn: 250, Cn: 0.009 },
+        { key: 'mauve', name: '紫藤', from: 'mauve', H: 302, C: 0.13, Hn: 290, Cn: 0.011 },
+        {
+          key: 'graphite',
+          name: '石墨',
+          from: 'slate',
+          H: 276,
+          C: 0.03,
+          Hn: 276,
+          Cn: 0.009,
+          mono: true,
+        },
+      ];
+      const LEVELS = [
+        { key: '0', name: '柔和（现在）' },
+        { key: '1', name: '适中' },
+        { key: '2', name: '浓郁' },
+      ];
+      const SAND = { H: 62, C: 0.082 };
+      const ROSE = { H: 15, C: 0.103 };
+      // 浓度越高，主色彩度越高
+      const BOOST = [1, 1.18, 1.35];
+      const pick = (arr, k) => arr[k];
+
+      function generate(s, k) {
+        const C = s.C * BOOST[k];
+        const a = (L, f) => oklch(L, C * f, s.H);
+        const sand = (L, f) => oklch(L, SAND.C * BOOST[k] * f, SAND.H);
+        const rose = (L, f) => oklch(L, ROSE.C * BOOST[k] * f, ROSE.H);
+        const n = (L, f) => oklch(L, s.Cn * f, s.Hn);
+        const light = {
+          ink: n(pick([0.292, 0.262, 0.236], k), 2),
+          'ink-secondary': n(pick([0.492, 0.462, 0.432], k), 3.8),
+          'ink-tertiary': n(pick([0.633, 0.596, 0.562], k), 2.7),
+          'ink-quaternary': n(pick([0.758, 0.722, 0.688], k), 2),
+          'ink-description': n(pick([0.521, 0.49, 0.46], k), 3.9),
+          'ink-prose': n(pick([0.382, 0.352, 0.322], k), 2.4),
+          canvas: n(pick([0.95, 0.928, 0.906], k), 1),
+          seam: n(pick([0.933, 0.913, 0.892], k), 0.9),
+          'tile-tint': n(pick([0.958, 0.948, 0.936], k), 0.6),
+          tray: n(pick([0.968, 0.96, 0.95], k), 0.7),
+          well: n(pick([0.958, 0.948, 0.936], k), 0.6),
+          slot: n(pick([0.933, 0.916, 0.896], k), 0.9),
+          'slot-hover': n(pick([0.906, 0.888, 0.866], k), 1.2),
+          dash: n(pick([0.878, 0.856, 0.832], k), 1.8),
+          primary: a(pick([0.659, 0.605, 0.56], k), 1),
+          'on-primary': '#FFFFFF',
+          'blush-solid': a(pick([0.714, 0.668, 0.624], k), 1),
+          'blush-solid-hover': a(pick([0.641, 0.588, 0.542], k), 1),
+          'blush-track': a(pick([0.771, 0.736, 0.702], k), 0.7),
+          'blush-fill': a(pick([0.895, 0.874, 0.85], k), pick([0.32, 0.42, 0.52], k)),
+          'blush-fill-hover': a(pick([0.863, 0.84, 0.815], k), pick([0.45, 0.55, 0.62], k)),
+          'blush-soft': a(pick([0.943, 0.93, 0.915], k), pick([0.17, 0.25, 0.32], k)),
+          'blush-soft-hover': a(pick([0.911, 0.897, 0.88], k), pick([0.27, 0.35, 0.42], k)),
+          'blush-ink': a(pick([0.475, 0.44, 0.41], k), 0.72),
+          'sand-solid': sand(pick([0.747, 0.705, 0.665], k), 1),
+          'sand-fill': sand(pick([0.91, 0.89, 0.866], k), pick([0.52, 0.6, 0.68], k)),
+          'sand-fill-hover': sand(pick([0.876, 0.856, 0.832], k), pick([0.61, 0.68, 0.74], k)),
+          'sand-soft': sand(pick([0.952, 0.94, 0.926], k), pick([0.27, 0.33, 0.4], k)),
+          'sand-ink': sand(pick([0.496, 0.462, 0.43], k), 0.88),
+          'rose-solid': rose(pick([0.651, 0.603, 0.562], k), 1),
+          'rose-fill': rose(pick([0.88, 0.86, 0.836], k), pick([0.41, 0.5, 0.58], k)),
+          'rose-fill-hover': rose(pick([0.844, 0.825, 0.8], k), pick([0.53, 0.6, 0.66], k)),
+          'rose-soft': rose(pick([0.941, 0.928, 0.913], k), pick([0.2, 0.27, 0.34], k)),
+          'rose-ink': rose(pick([0.488, 0.452, 0.42], k), 0.96),
+        };
+        const dark = {
+          ink: n(0.95, 1.1),
+          'ink-secondary': n(0.847, 1.8),
+          'ink-tertiary': n(0.708, 2.4),
+          'ink-quaternary': n(0.618, 3.7),
+          'ink-description': n(0.808, 1.7),
+          'ink-prose': n(0.878, 1.8),
+          canvas: n(pick([0.202, 0.195, 0.188], k), 1.4),
+          seam: n(pick([0.224, 0.217, 0.21], k), 1.6),
+          tile: n(0.254, 1.9),
+          'tile-tint': n(0.272, 2.6),
+          tray: n(0.245, 1.7),
+          well: n(0.233, 1.8),
+          slot: n(0.329, 3.2),
+          'slot-hover': n(0.374, 3.2),
+          control: n(0.297, 2.9),
+          float: n(0.297, 2.9),
+          dash: n(0.395, 3.4),
+          primary: a(pick([0.659, 0.64, 0.62], k), 1),
+          'on-primary': '#FFFFFF',
+          'blush-solid': a(0.714, 1),
+          'blush-solid-hover': a(0.641, 1),
+          'blush-track': a(0.629, 0.84),
+          'blush-fill': a(0.327, pick([0.31, 0.4, 0.5], k)),
+          'blush-fill-hover': a(0.364, pick([0.37, 0.46, 0.56], k)),
+          'blush-soft': a(0.279, pick([0.17, 0.24, 0.3], k)),
+          'blush-soft-hover': a(0.308, pick([0.23, 0.3, 0.36], k)),
+          'blush-ink': a(0.867, pick([0.47, 0.55, 0.62], k)),
+          'sand-solid': sand(0.747, 1),
+          'sand-fill': sand(0.341, pick([0.34, 0.42, 0.5], k)),
+          'sand-fill-hover': sand(0.378, pick([0.4, 0.48, 0.56], k)),
+          'sand-soft': sand(0.284, pick([0.2, 0.26, 0.32], k)),
+          'sand-ink': sand(0.894, 0.57),
+          'rose-solid': rose(0.651, 1),
+          'rose-fill': rose(0.323, pick([0.39, 0.47, 0.55], k)),
+          'rose-fill-hover': rose(0.362, pick([0.46, 0.54, 0.62], k)),
+          'rose-soft': rose(0.276, pick([0.23, 0.29, 0.35], k)),
+          'rose-ink': rose(0.863, 0.47),
+        };
+        if (s.mono) {
+          // 石墨：主色就是深墨色，选中和强调都用灰阶；状态色照旧
+          const g = (L, f = 1) => oklch(L, s.C * f, s.H);
+          Object.assign(light, {
+            primary: g(pick([0.36, 0.32, 0.28], k)),
+            'blush-solid': g(pick([0.5, 0.45, 0.4], k)),
+            'blush-solid-hover': g(pick([0.3, 0.27, 0.24], k)),
+            'blush-track': g(pick([0.72, 0.68, 0.64], k), 0.7),
+            'blush-fill': g(pick([0.9, 0.88, 0.856], k), 0.45),
+            'blush-fill-hover': g(pick([0.87, 0.85, 0.826], k), 0.5),
+            'blush-soft': g(pick([0.952, 0.938, 0.922], k), 0.35),
+            'blush-soft-hover': g(pick([0.922, 0.906, 0.89], k), 0.4),
+            'blush-ink': g(pick([0.33, 0.3, 0.27], k)),
+          });
+          Object.assign(dark, {
+            primary: g(0.9, 0.6),
+            'on-primary': g(0.24),
+            'blush-solid': g(0.8, 0.8),
+            'blush-solid-hover': g(0.72, 0.8),
+            'blush-track': g(0.56),
+            'blush-fill': g(0.37, 1.2),
+            'blush-fill-hover': g(0.41, 1.2),
+            'blush-soft': g(0.3, 1.1),
+            'blush-soft-hover': g(0.33, 1.1),
+            'blush-ink': g(0.93, 0.6),
+          });
+        }
+        return { light, dark };
+      }
+
+      const decls = (vars) =>
+        Object.entries(vars)
+          .map(([k, v]) => `--bd-${k}: ${v};`)
+          .join(' ');
+      // 不放进 @layer：比框架里分层的变量优先
+      const schemeCss = ({ light, dark }) =>
+        `:root { ${decls(light)} } :root[data-theme='dark'] { ${decls(dark)} }`;
+
+      // ---------- 强调样式 ----------
+      const T = '.bd-tile:has(> .bd-corner)';
+      const EMPHASES = [
+        {
+          key: 'arcs',
+          name: '现在 · 同心弧',
+          note: '右上角三道细弧和一颗小点。',
+          css: '',
+        },
+        {
+          key: 'none',
+          name: 'A · 只留标签',
+          note: '不画任何装饰，靠「推荐」标签和主按钮（套餐卡里只有推荐的那张是主按钮）。',
+          css: `.bd-corner { display: none; }`,
+        },
+        {
+          key: 'tick',
+          name: 'B · 顶边刻线',
+          note: '格子顶边垂下一段 32 × 3 的主色短线，和正文左边对齐，像书签。',
+          css: `.bd-corner { display: none; }
+            ${T}::before { content: ''; position: absolute; top: 0; left: var(--bd-space-tile-padding-x); width: 32px; height: 3px; border-radius: 0 0 3px 3px; background: var(--bd-blush-solid); }`,
+        },
+        {
+          key: 'tab',
+          name: 'C · 角标',
+          note: '「推荐」标签贴进格子右上角，右上圆角和格子同心（20），左下 12。格子里没有雾粉标签时不显示。',
+          css: `.bd-corner { display: none; }
+            ${T} .bd-pill[data-tone='blush'] { position: absolute; top: 0; right: 0; height: 30px; padding: 0 14px 0 12px; border-radius: 0 var(--bd-radius-tile) 0 var(--bd-radius-tray); background: var(--bd-blush-fill); }`,
+        },
+        {
+          key: 'solid',
+          name: 'D · 实心图标',
+          note: '不加装饰，推荐格子的图标底改成主色实心、白色图标，价格用雾粉墨色。格子里没有图标时只变价格。',
+          css: `.bd-corner { display: none; }
+            ${T} > header [data-part='icon'] { background: var(--bd-primary); color: var(--bd-on-primary); }
+            ${T} [data-part='price'] b { color: var(--bd-blush-ink); }`,
+        },
+        {
+          key: 'lift',
+          name: 'E · 浮起',
+          note: '推荐的格子用浮层的投影，比旁边的格子高一层；不加颜色。深色模式下格子本来没有投影，这一种在深色里几乎看不出。',
+          css: `.bd-corner { display: none; }
+            ${T} { z-index: 1; box-shadow: var(--bd-shadow-float); }`,
+        },
+        {
+          key: 'ring',
+          name: 'F · 主色内圈（破例）',
+          note: '格子内侧一圈 1.5px 主色线。最直接，但违反「零描边」，列出来对照。',
+          css: `.bd-corner { display: none; }
+            ${T} { box-shadow: inset 0 0 0 1.5px var(--bd-blush-solid); }`,
+        },
+      ];
+
+      const PAGES = [
+        { key: 'billing:plans', name: '账单 · 套餐' },
+        { key: 'console:overview', name: '控制台 · 概览' },
+        { key: 'docs:changelog', name: '文档 · 更新日志' },
+        { key: 'team:schedule', name: '团队 · 日程' },
+        { key: 'docs:help', name: '文档 · 帮助中心' },
+        { key: 'components', name: '组件全集' },
+      ];
+
+      // ---------- 状态 ----------
+      const state = {
+        scheme: 'blush',
+        level: '0',
+        emphasis: 'arcs',
+        page: 'billing:plans',
+        theme: 'light',
+      };
+      const scheme = () => SCHEMES.find((s) => s.key === state.scheme);
+      const emphasis = () => EMPHASES.find((e) => e.key === state.emphasis);
+      const frames = [];
+
+      const chip = (key, label, on, dot) =>
+        `<button type="button" role="radio" aria-checked="${on}" data-value="${key}">${dot ? `<span class="dot" style="--c:${dot}"></span>` : ''}${label}</button>`;
+
+      function applyTo(frame) {
+        const doc = frame.contentDocument;
+        if (!doc?.head) return;
+        let style = doc.getElementById('scheme-sample');
+        if (!style) {
+          style = doc.createElement('style');
+          style.id = 'scheme-sample';
+          doc.head.append(style);
+        }
+        const e = frame.dataset.emphasis
+          ? EMPHASES.find((x) => x.key === frame.dataset.emphasis)
+          : emphasis();
+        style.textContent = schemeCss(generate(scheme(), Number(state.level))) + '\n' + e.css;
+        doc.documentElement.dataset.theme = state.theme;
+      }
+
+      function render() {
+        const k = Number(state.level);
+        const all = SCHEMES.map((s) => ({ s, p: generate(s, k) }));
+        document.getElementById('schemes').innerHTML = all
+          .map(({ s, p }) => chip(s.key, s.name, s.key === state.scheme, p.light.primary))
+          .join('');
+        document.getElementById('schemeNote').textContent = `色相取自 Catppuccin ${scheme().from}`;
+        document.getElementById('self').textContent = schemeCss(generate(scheme(), k));
+        document.documentElement.dataset.theme = state.theme;
+
+        const cols = [
+          ['primary', '主色'],
+          ['blush-solid', 'solid'],
+          ['blush-track', 'track'],
+          ['blush-fill', 'fill'],
+          ['blush-soft', 'soft'],
+          ['blush-ink', 'ink'],
+          ['sand-fill', '暖杏'],
+          ['rose-fill', '蔷薇'],
+          ['canvas', '画布'],
+          ['ink-tertiary', '标签'],
+          ['ink', '墨色'],
+        ];
+        const mode = state.theme;
+        document.getElementById('swatches').innerHTML =
+          `<span></span>${cols.map(([, n]) => `<span data-head>${n}</span>`).join('')}<span data-head>白字 / 墨字 / 标签</span>` +
+          all
+            .map(({ s, p }) => {
+              const v = p[mode];
+              const tile = mode === 'light' ? '#FFFFFF' : v.tile;
+              const r = [
+                ratio(v['on-primary'], v.primary),
+                ratio(v['blush-ink'], v['blush-soft']),
+                ratio(v['ink-tertiary'], tile),
+              ].map((x) => x.toFixed(2));
+              return (
+                `<button type="button" aria-pressed="${s.key === state.scheme}" data-scheme="${s.key}">${s.name}</button>` +
+                cols
+                  .map(
+                    ([c]) =>
+                      `<span class="chip" style="--c:${v[c]};--t:${hexLum(v[c]) > 0.4 ? '#292B36' : '#FFFFFF'}">${v[c]}</span>`,
+                  )
+                  .join('') +
+                `<span class="ratios">${r[0]} · ${r[1]} · ${r[2]}</span>`
+              );
+            })
+            .join('');
+
+        const e = emphasis();
+        document.getElementById('frameTitle').textContent = PAGES.find(
+          (x) => x.key === state.page,
+        ).name;
+        document.getElementById('frameNote').textContent =
+          `${scheme().name} · ${LEVELS[k].name} · ${e.name}`;
+        frames.forEach(applyTo);
+      }
+
+      function load(frame, page) {
+        const [file, scene] = page.split(':');
+        frame.src = `../../recipes/pages/${file}.html`;
+        frame.onload = () => {
+          applyTo(frame);
+          const win = frame.contentWindow;
+          if (scene) win.go?.(scene);
+          if (frame.dataset.size === 'row') {
+            const row = frame.contentDocument.querySelector(
+              '[data-pattern="plan-card"]',
+            )?.parentElement;
+            if (row)
+              setTimeout(
+                () => win.scrollTo(0, row.getBoundingClientRect().top + win.scrollY - 28),
+                300,
+              );
+          }
+        };
+      }
+
+      // 控件
+      document.getElementById('levels').innerHTML = LEVELS.map((l) =>
+        chip(l.key, l.name, l.key === state.level),
+      ).join('');
+      document.getElementById('emphases').innerHTML = EMPHASES.map((e) =>
+        chip(e.key, e.name, e.key === state.emphasis),
+      ).join('');
+      document.getElementById('pages').innerHTML = PAGES.map((p) =>
+        chip(p.key, p.name, p.key === state.page),
+      ).join('');
+      document.getElementById('emphasisNotes').innerHTML = EMPHASES.map(
+        (e) => `<b>${e.name}</b>：${e.note}`,
+      ).join('<br />');
+
+      const on = (id, key, after) =>
+        document.getElementById(id).addEventListener('bd-change', (ev) => {
+          state[key] = ev.detail.value;
+          after?.();
+          requestAnimationFrame(render);
+        });
+      on('schemes', 'scheme');
+      on('levels', 'level');
+      on('emphases', 'emphasis');
+      on('themes', 'theme');
+      on('pages', 'page', () => load(main, state.page));
+      document.getElementById('swatches').addEventListener('click', (ev) => {
+        const b = ev.target.closest('[data-scheme]');
+        if (!b) return;
+        state.scheme = b.dataset.scheme;
+        for (const r of document.querySelectorAll('#schemes > [role="radio"]'))
+          r.setAttribute('aria-checked', String(r.dataset.value === state.scheme));
+        render();
+      });
+
+      const main = document.getElementById('main');
+      frames.push(main);
+      load(main, state.page);
+
+      // 强调样式并排：每种一个账单页，只看套餐一行
+      const stack = document.getElementById('stack');
+      for (const e of EMPHASES) {
+        const tile = document.createElement('article');
+        tile.className = 'bd-tile';
+        tile.innerHTML = `<header class="bd-head"><h2>${e.name}</h2><p>${e.note}</p></header>`;
+        const frame = document.createElement('iframe');
+        frame.className = 'frame';
+        frame.dataset.size = 'row';
+        frame.dataset.emphasis = e.key;
+        frame.title = e.name;
+        tile.append(frame);
+        stack.append(tile);
+        frames.push(frame);
+        load(frame, 'billing:plans');
+      }
+      render();
+    </script>
+  </body>
+</html>

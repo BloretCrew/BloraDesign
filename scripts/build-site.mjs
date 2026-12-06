@@ -118,6 +118,12 @@ export const PAGES = [
 /** 设计决策：docs/decisions 里的对比页 → 标题、日期、结论 */
 export const DECISIONS = [
   [
+    'scheme',
+    '配色方案与强调样式',
+    '2026-12',
+    '样稿，待选：七套配色 × 三档浓度；「推荐」强调样式六种对照现在的同心弧',
+  ],
+  [
     'theme-menu',
     '深浅色按钮与主题设定',
     '2026-12',
