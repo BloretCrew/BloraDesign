@@ -1,4 +1,4 @@
-/** 数据展示组件的交互：表格勾选与排序、批量栏、连贯列表、环形读数、进度条、复制代码、手风琴、角落几何线 */
+/** 数据展示组件的交互：表格勾选与排序、批量栏、连贯列表、环形读数、进度条、复制代码、手风琴 */
 import { expect, test } from '@playwright/test';
 
 const DATA = '/recipes/components/data.html';
@@ -109,15 +109,4 @@ test('手风琴：展开、收起都有高度过渡', async ({ page }) => {
   await second.locator('summary').click();
   expect(await second.evaluate(heightAnims)).toBe(1);
   await expect(second).not.toHaveAttribute('open', '');
-});
-
-test('角落几何线：画出三道弧和一个小点，不超出格子', async ({ page }) => {
-  await page.goto(DATA);
-  await expect(page.locator('.bd-corner circle')).toHaveCount(4);
-  const inside = await page.evaluate(() => {
-    const c = document.querySelector('.bd-corner')!.getBoundingClientRect();
-    const t = document.querySelector('.bd-corner')!.closest('.bd-tile')!.getBoundingClientRect();
-    return Math.round(c.right) === Math.round(t.right) && Math.round(c.top) === Math.round(t.top);
-  });
-  expect(inside).toBe(true);
 });

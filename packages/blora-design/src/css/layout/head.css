@@ -96,13 +96,13 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: var(--bd-blush-soft);
+      background: var(--bd-head-index-bg, var(--bd-blush-soft));
       font-family: var(--bd-text-index-mono-family);
       font-size: var(--bd-text-index-mono-size);
       font-weight: var(--bd-text-index-mono-weight);
       letter-spacing: -0.02em;
       line-height: 1;
-      color: var(--bd-blush-ink);
+      color: var(--bd-head-index-ink, var(--bd-blush-ink));
     }
 
     > p {

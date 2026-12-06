@@ -235,7 +235,7 @@ summary: 所有内容的承载面：白底、20 圆角、16 / 18 内边距，里
 | `data-part="foot"`             | 收束行，贴底、两端对齐；`data-variant="tint"` 浅底说明条，`data-align="start"` 左对齐排开                                                                                     |
 | 收束行里                       | 左：`<p>`（可带 13px 图标）、`data-part="actions"`、`<span>`；右：`data-part="tag"`、`<a data-part="link">`、分页                                                             |
 | `data-grow`                    | 写在格子的孩子上：图表、时间网格、滚动视口跟着格子长高                                                                                                                        |
-| 角落几何线                     | 格子里放一个 [bd-corner](components/corner.md)                                                                                                                                |
+| `data-featured`                | 强调格：一行同类格子里突出一个，领头标记换成主色实底（见[强调格](components/featured.md)）                                                                                    |
 
 格子用容器查询判断自己的宽度：托盘、表单会按格子宽度换列数，不看窗口宽度。≤640 时内边距统一 16、内部间距 12。收束元素本身是一个组件（上传区、步骤条）时，直接在组件上写 `data-part="foot"`。
 

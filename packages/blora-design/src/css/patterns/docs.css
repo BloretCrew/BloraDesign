@@ -708,11 +708,6 @@
       }
     }
 
-    /* 角落几何线：标题会伸到右上角，弧线不能压字 */
-    [data-pattern='release'] > .bd-corner {
-      display: none;
-    }
-
     /* 变更列表：去掉影响范围一列；小格左右内边距仍是 12（不跟托盘收窄） */
     [data-pattern='change-list'] > .bd-item {
       grid-template-columns: 58px minmax(0, 1fr);

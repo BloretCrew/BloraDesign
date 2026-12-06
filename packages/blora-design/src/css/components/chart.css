@@ -4,7 +4,7 @@
  *     <data data-tone="blush" data-label="本期" value="152,168,…"></data>   ← 第一条是主线（实线），其余是对比线（虚线）
  *     <data data-tone="sand" data-label="上期" value="140,151,…"></data>
  *   </figure>
- * 写 data-grow 时随格子长高（至少 200），否则 200 高。线只描不填（DESIGN.md · Shapes · 几何标记）。
+ * 写 data-grow 时随格子长高（至少 200），否则 200 高。线只描不填（DESIGN.md · Shapes · 强调，代替渐变）。
  * 图例 bd-legend：<ul class="bd-legend"><li data-tone="blush">本期</li>…</ul>，放在格子标题右侧槽位。
  */
 @layer bd.components {

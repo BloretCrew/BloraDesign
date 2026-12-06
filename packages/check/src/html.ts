@@ -23,7 +23,6 @@ export const COMPONENTS = new Set(
     'code',
     'command',
     'context',
-    'corner',
     'date',
     'drawer',
     'dropzone',

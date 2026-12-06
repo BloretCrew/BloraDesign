@@ -51,6 +51,12 @@
     color: var(--bd-rose-ink);
   }
 
+  /* 强调格的标题行：图标底换成主色实底、白色图标（DESIGN.md · Shapes · 强调） */
+  .bd-tile[data-featured] > :is(header.bd-item, .bd-item:first-child) > [data-part='icon'] {
+    background: var(--bd-primary);
+    color: var(--bd-on-primary);
+  }
+
   /* 托盘里的图标底、头像跟小格同心：7 圆角 */
   .bd-tray > .bd-item > :is([data-part='icon'], .bd-avatar) {
     border-radius: var(--bd-radius-cell);

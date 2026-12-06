@@ -325,7 +325,7 @@ DESIGN.md 的 YAML ─────┘            ├─► tokens.json（给 Flu
 
 | 分类       | 组件                                                                                                                                                                                      |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 构图       | app 外壳、侧栏胶囊、顶栏、mosaic、tile、head（编号徽标 01 / 1B）、stack、cols、tray、角落弧线 `bd-corner`                                                                                 |
+| 构图       | app 外壳、侧栏胶囊、顶栏、mosaic、tile、head（编号徽标 01 / 1B）、stack、cols、tray、强调格 `data-featured`（2026-12-06 取代角落弧线 `bd-corner`）                                        |
 | 基础       | button（主要 / 次要 / 幽灵 / 图标）、icon、kbd、status pill、tag chip、avatar orb                                                                                                         |
 | 导航       | seg（视图切换）、tabs（可关闭、可新增）、pager、jump nav、tree、steps、breadcrumb、目录 toc                                                                                               |
 | 输入       | field（标签、说明、错误）、input（前后缀、密码眼睛）、textarea、select（单选 / 多选 / 标签式 / 搜索）、date / calendar、stepper、slider、switch、checkbox、radio（含 orb 单选）、dropzone |

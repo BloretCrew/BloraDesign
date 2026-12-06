@@ -80,6 +80,11 @@
     }
   }
 
+  /* 推荐的套餐（强调格）：价格用雾粉墨色 */
+  [data-pattern='plan-card'][data-featured] > [data-part='price'] b {
+    color: var(--bd-blush-ink);
+  }
+
   /* 套餐功能对比：<table class="bd-table" data-variant="tray" data-align="center" data-pattern="plan-compare">（托盘表格）。
      比默认托盘表格更密：表头 36、行 32、单元格左右 10，表头是 13 号套餐名（可跟 bd-pill），行首 13 号次级墨色；
      推荐列的单元格写 data-tone="blush"（雾粉墨色加粗）；包含 / 不包含写 <td data-part="yes|no"> 放一个勾 / 横线图标 */

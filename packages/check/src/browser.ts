@@ -129,7 +129,6 @@ export function pageChecks(opt: PageCheckOptions): RawViolation[] {
           (e) =>
             visible(e) &&
             !e.closest('svg') &&
-            !e.closest('.bd-corner') &&
             (solid(e) ||
               !e.children.length ||
               /^(svg|BUTTON|INPUT)$/i.test(e.tagName) ||

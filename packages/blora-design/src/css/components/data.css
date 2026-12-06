@@ -187,6 +187,11 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* 强调格的读数用雾粉墨色 */
+    &[data-featured] > [data-part='value'] {
+      color: var(--bd-blush-ink);
+    }
+
     > [data-part='value'] > small {
       margin-left: 3px;
       font-size: 13px;

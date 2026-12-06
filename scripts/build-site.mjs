@@ -60,7 +60,7 @@ export const GROUPS = [
       'layout',
       'toolbar',
       'scroll',
-      'corner',
+      'featured',
     ],
   ],
   ['托盘与列表', ['tray', 'chips', 'cards', 'item', 'list', 'table']],
@@ -119,9 +119,9 @@ export const PAGES = [
 export const DECISIONS = [
   [
     'scheme',
-    '配色方案与强调样式',
+    '配色风格与强调样式',
     '2026-12',
-    '样稿，待选：七套配色 × 三档浓度；「推荐」强调样式六种对照现在的同心弧',
+    '强调样式选 D：强调格（领头标记换成主色实底），取代角落弧线；配色风格九种，待选',
   ],
   [
     'theme-menu',

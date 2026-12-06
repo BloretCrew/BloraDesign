@@ -38,7 +38,7 @@ export const RULES: RuleInfo[] = [
     kind: 'browser',
   },
   { id: 'hard-color', title: '颜色不在设计变量里', section: 'Colors', kind: 'browser' },
-  { id: 'gradient', title: '用了渐变', section: 'Shapes · 几何标记，代替渐变', kind: 'browser' },
+  { id: 'gradient', title: '用了渐变', section: 'Shapes · 强调，代替渐变', kind: 'browser' },
   { id: 'border', title: '画了描边或轮廓线', section: 'Overview（零描边）', kind: 'browser' },
   {
     id: 'contrast',

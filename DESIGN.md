@@ -374,7 +374,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 
 1. **编号**：每个格子的标题前有一枚圆形等宽编号（`01`、`1B`），让页面有目录感。
 2. **托盘**：同类条目放进浅灰蓝托盘，托盘里是一格格白色小块，形成「白 → 灰蓝 → 白」三层。
-3. **星轨**：Logo 里的圆环 + 轨道点，在界面里化成环形读数和几何标记。
+3. **星轨**：Logo 里的圆环 + 轨道点，在界面里化成环形读数。
 4. **等宽字**：编号、数值、金额、标识符、小标签全部用 JetBrains Mono，带出工具感。
 
 设计宗旨按优先级排列。冲突时，前面的压过后面的：
@@ -574,15 +574,15 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 - **侧栏是胶囊形**：外圆角 30（收起时 60 宽的一半），里面的 Logo、导航按钮、选中高亮都是 30 − 10 = 20（导航项 40 高、图标 18，收起时是 40 × 40 的正圆）。收起时它们是正圆，展开后是胶囊，和圆形编号、环形读数同属一个圆润的家族。侧栏只装按钮，所以严格同心。
   - 实现：`bd-rail` 在自己的作用域内重定义 `--bd-radius-rail-item`，不改全局变量。格子里的导航（`bd-nav data-orientation="vertical"`：设置页分区导航、文章目录）仍然跟随格子，是 20 − 10 = 10。
 
-### 几何标记，代替渐变
+### 强调，代替渐变
 
 **不使用渐变，也不使用大色块**（大面积底色渐变、按钮渐变、文字渐变、装饰性大圆盘、整列色带都不用）。`repeating-linear-gradient` 画的硬边条纹也算渐变，需要条纹就用真实元素。图表面积填充只能是平涂（不透明度 ≤ 12%），或者不填充。需要强调时，按顺序选：
 
 1. 状态标签（`bd-pill`）。
-2. **角落几何线**（`bd-corner`）：格子右上角 2–3 道同心细弧，圆心放在角外约 12px，线宽 1px，颜色 blush-fill / blush-track；可在最外一道弧上放一颗 2–3px 的实心小点。弧线可以从右上角的标签后面穿出，但最外一道必须停在正文第一行之上。只画线，不画成图形或插画。
+2. **强调格**（`bd-tile data-featured`）：一行同类格子里突出其中一个（推荐的套餐、最新的版本、今天的日程）。不加任何装饰，只把格子的领头标记换成实色：标题前的编号徽标、标题行的图标底变成主色实底、白色数字或图标；格子里的关键数字（价格、读数）用雾粉墨色。既没有编号也没有图标的格子用状态标签就够了。
 3. 环形读数（`bd-ring`）：4px 线宽的圆环 + 环心等宽读数，只用于真实的比例数据（规则见 Components · 星轨环读数）。
 
-几何线是装饰，不受「零描边」限制；「零描边」指的是不给格子、输入框、表格画边框和分隔线。拖放区（`bd-dropzone`）的虚线轮廓是唯一的线框例外，由组件用 SVG 画，颜色 dash。几何标记只用在需要被注意的那一个格子上（推荐、当前、异常），**一个视图最多一处**，标记不能压住文字。
+**一个视图最多一个强调格**；同一行里每个格子都强调就等于没有强调。拖放区（`bd-dropzone`）的虚线轮廓是唯一的线框例外，由组件用 SVG 画，颜色 dash。
 
 ## Motion & Micro-interaction
 
@@ -652,16 +652,16 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 
 **组件名表**（参考页 `reference/` 早于 3.0，仍是旧类名，对照如下）：
 
-| 分类       | 3.0 组件                                                                                                                                                                                                                              | 参考页里的写法                                                                                                                                                              |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 构图       | `bd-app`、`bd-rail`、`bd-topbar`、`bd-page`、`bd-layout`、`bd-toolbar`、`data-part="view"`                                                                                                                                            | 页面外壳、`.side-rail`、`.top-header`                                                                                                                                       |
-|            | `bd-mosaic`、`bd-tile`、`bd-head`、`bd-stack`                                                                                                                                                                                         | `.mosaic-*` / `.blora-row`、`.tile`、`.tile-head`、`.col-stack` / `.blora-stack`                                                                                            |
-|            | `bd-tray`、`bd-corner`、`bd-scroll`                                                                                                                                                                                                   | `.tray`、`.plan-corner`、（新增）                                                                                                                                           |
-| 基础       | `bd-button`、`bd-group`、`<svg data-icon>`、`bd-kbd`、`bd-pill`、`bd-tag`、`bd-avatar`                                                                                                                                                | `.btn`、`.coupled-pair`、`svg.i`、`.kbd`、`.status-pill`、`.tag-chip`、`.av-orb`                                                                                            |
-| 导航       | `bd-segmented`、`bd-tabs`、`bd-pager`、`bd-nav`、`bd-breadcrumb`、`bd-tree`、`bd-steps`                                                                                                                                               | `.seg-bar` / `.seg` / `#viewPair`、`.tabs-bar`、`.pager`、`.jump-strip` / `.settings-nav` / `.doc-toc` / `.mobile-nav`、`.crumbs`、`.tree-list`、`.c-step`                  |
-| 输入       | `bd-form`、`bd-field`、`bd-input`、`bd-input-group`、`bd-textarea`、`bd-select`、`bd-date`、`bd-stepper`、`bd-slider`、`bd-switch`、`bd-checkbox`、`bd-radio`、`bd-dropzone`                                                          | `.set-grid`、`.f`、`.field-box` / `.field`、`.addon-row`、`.picker-shell`、日历、`.num-stepper`、`.slider-block`、`.sw-pill`、`.orb-box`、`.orb-radio`、`.dropzone`         |
-| 数据展示   | `bd-table`、`bd-bulk`、`bd-list`、`bd-item`、`bd-spec`、`bd-stats`、`bd-chart`、`bd-legend`、`bd-ring`、`bd-tile data-variant="metric"`、`bd-progress`、`bd-code`、`bd-prose`、`bd-accordion`、`bd-empty`、`bd-skeleton`、`bd-corner` | 表格 / `.bulk-bar`、`.seamless-list`、`.plan-specs`、`.kpi-ring`、`.kpi`、`.meter`、`.code-block`、`.prose`、`.acc-card`、`.empty-card`、`.skel-bar`、`.plan-corner`        |
-| 反馈与浮层 | `toast()`、`confirm()`、`bd-savebar`、`bd-alert`、`bd-tile data-variant="alert"`、`data-tip`、`bd-popover`、`bd-popconfirm`、`bd-menu`、`bd-split`、`bd-context`、`bd-modal`、`bd-drawer`、`bd-command`                               | `.toast-stack`、`.alert-strip`、`.alert-tile`、`.tip-card`、`.float-panel`、确认气泡、`.menu-opt`、`.split-group`、`.ctx-menu`、`.modal-card`、`.drawer-panel`、`.cmd-card` |
+| 分类       | 3.0 组件                                                                                                                                                                                                                 | 参考页里的写法                                                                                                                                                              |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 构图       | `bd-app`、`bd-rail`、`bd-topbar`、`bd-page`、`bd-layout`、`bd-toolbar`、`data-part="view"`                                                                                                                               | 页面外壳、`.side-rail`、`.top-header`                                                                                                                                       |
+|            | `bd-mosaic`、`bd-tile`、`bd-head`、`bd-stack`                                                                                                                                                                            | `.mosaic-*` / `.blora-row`、`.tile`、`.tile-head`、`.col-stack` / `.blora-stack`                                                                                            |
+|            | `bd-tray`、`bd-scroll`                                                                                                                                                                                                   | `.tray`、`.plan-corner`、（新增）                                                                                                                                           |
+| 基础       | `bd-button`、`bd-group`、`<svg data-icon>`、`bd-kbd`、`bd-pill`、`bd-tag`、`bd-avatar`                                                                                                                                   | `.btn`、`.coupled-pair`、`svg.i`、`.kbd`、`.status-pill`、`.tag-chip`、`.av-orb`                                                                                            |
+| 导航       | `bd-segmented`、`bd-tabs`、`bd-pager`、`bd-nav`、`bd-breadcrumb`、`bd-tree`、`bd-steps`                                                                                                                                  | `.seg-bar` / `.seg` / `#viewPair`、`.tabs-bar`、`.pager`、`.jump-strip` / `.settings-nav` / `.doc-toc` / `.mobile-nav`、`.crumbs`、`.tree-list`、`.c-step`                  |
+| 输入       | `bd-form`、`bd-field`、`bd-input`、`bd-input-group`、`bd-textarea`、`bd-select`、`bd-date`、`bd-stepper`、`bd-slider`、`bd-switch`、`bd-checkbox`、`bd-radio`、`bd-dropzone`                                             | `.set-grid`、`.f`、`.field-box` / `.field`、`.addon-row`、`.picker-shell`、日历、`.num-stepper`、`.slider-block`、`.sw-pill`、`.orb-box`、`.orb-radio`、`.dropzone`         |
+| 数据展示   | `bd-table`、`bd-bulk`、`bd-list`、`bd-item`、`bd-spec`、`bd-stats`、`bd-chart`、`bd-legend`、`bd-ring`、`bd-tile data-variant="metric"`、`bd-progress`、`bd-code`、`bd-prose`、`bd-accordion`、`bd-empty`、`bd-skeleton` | 表格 / `.bulk-bar`、`.seamless-list`、`.plan-specs`、`.kpi-ring`、`.kpi`、`.meter`、`.code-block`、`.prose`、`.acc-card`、`.empty-card`、`.skel-bar`                        |
+| 反馈与浮层 | `toast()`、`confirm()`、`bd-savebar`、`bd-alert`、`bd-tile data-variant="alert"`、`data-tip`、`bd-popover`、`bd-popconfirm`、`bd-menu`、`bd-split`、`bd-context`、`bd-modal`、`bd-drawer`、`bd-command`                  | `.toast-stack`、`.alert-strip`、`.alert-tile`、`.tip-card`、`.float-panel`、确认气泡、`.menu-opt`、`.split-group`、`.ctx-menu`、`.modal-card`、`.drawer-panel`、`.cmd-card` |
 
 看板、收件箱、日程、设置页、套餐卡、文档阅读页是**模式**：由上面的组件拼成，不做成组件。只有组件拼不出来的那一小部分（日程的周视图网格、看板卡片、阅读区、卡面预览、套餐价格排版……）放进可选的 `patterns.css`：在 `blora.css` 之后引入，用 `data-pattern="…"` 挂样式，只用 `--bd-*` 变量，位于 `bd.patterns` 层（组件之上、动效之下）。`recipes/pages/` 里的 5 个整页就是这些模式的示例，整页像素比对保证复用时外观一致。模式的写法可以随版本调整，不像组件那样承诺稳定。新组件必须先设计、经确认写进本文，再实现。
 
@@ -719,6 +719,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 - **深浅色和主题设定**：顶栏右边放两个东西。一是深浅色切换按钮 `<button class="bd-button" data-shape="icon" data-bd-display="theme" aria-label="深色模式">`，里面放月亮、太阳两个图标，点一下切换；运行时用 `aria-pressed` 表示现在是深色，深色时显示太阳。二是「主题设定」`<div class="bd-popover" data-bd-display="settings">`，调色板图标按钮点开：配色分段 `data-bd-display="scheme"`（`data-value` 为 `system` / `light` / `dark`），下面托盘里一行高对比模式（图标、说明、开关 `data-bd-display="contrast"`）。深浅色放在外面，一键切换；高对比模式放在主题设定里，入口在顶栏上、点一下就能找到（Colors · 对比度）。运行时把选择记在 `localStorage`（键名 `bd-display`）、写到 `<html>` 的 `data-theme` / `data-contrast` 上，没选过的跟随系统；页面不写脚本。
 - **拼图**：`data-cols` 1–6 决定列数，`--bd-columns` 只在桌面列数下生效，用来设定列宽比例。`data-grow` 让这一行撑满剩余高度（只用于弹性内容），`data-align="start"` 让格子顶部对齐、底边参差（看板），`data-index="none"` 让这一行不编号（同类卡片），`data-grow="fit"` 让这一行正好填满窗口剩余高度、不被内容撑高（主从视图：收件箱，两栏各自滚动）。上下叠放的格子用 `bd-stack` 包起来放进拼图，最后一个格子吃掉剩余高度。
 - **格子**：`data-grow` 的子元素跟随格子长高；`data-density="compact"` 用紧凑内边距（可写在格子或任意祖先上）。收束行 `<footer data-part="foot">` 固定在底部，两端对齐：左边一行说明 `<p>`（可带 13px 图标）或一组按钮 `data-part="actions"`，右边等宽标签 `data-part="tag"`、分页或文字链接 `<a data-part="link">`（雾粉墨色，悬停时箭头往外挪）。`data-variant="tint"` 是一条浅底说明条，`data-align="start"` 左对齐排开（一组复选框）；收束元素本身是一个组件（上传区、步骤条）时直接在组件上写 `data-part="foot"`。格子里的说明段落直接写 `<p>`（13 / ink-description），导语写 `<p data-part="lead">`，一组按钮写 `data-part="actions"`；整个格子可点时用 `<a class="bd-tile">`（悬停浅底）。
+- **强调格**：`<article class="bd-tile" data-featured>`，一行同类格子里突出一个（Shapes · 强调）。标题前的编号徽标（拼图、`bd-layout` 里）、标题行 `bd-item` 的图标底 `data-part="icon"` 变成主色实底、白字；指标格的读数 `data-part="value"` 用雾粉墨色。没有装饰线、没有底色，手机上也保留。
 - **步骤卡**：`<article class="bd-tile" data-variant="step">`，`<span data-part="index">2</span>`（24px 圆，`data-state="current"` 雾粉、`"done"` 暖杏并放对勾图标）+ `<header>`（标题 + 状态标签）+ 一段说明 + 收束行。同排步骤卡写 `bd-mosaic data-index="none"`。
 - **视图**：单页应用的场景、页签面板写 `<div data-part="view" hidden>`。它本身不占盒子，里面的行照常参与页面的纵向排列，用 `hidden` 切换。切换场景时同时改三处：侧栏的 `aria-current`（侧栏写 `data-bd-controlled`，由页面决定当前项）、视图的 `hidden`、面包屑的最后一项；地址栏用 `#场景名` 记住当前场景，再把焦点移到新场景的 `<h1>`（`tabindex="-1"`，不画光晕）。
 - **没有侧栏的页面**：登录、引导、错误页不写 `bd-app`，`<main class="bd-page">` 直接放在 `<body>` 里，最大宽度和页边距与外壳相同；内容仍是页头格和一行一行的拼图。
@@ -853,7 +854,6 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 - **代码块 `bd-code`**：`<figure class="bd-code"><figcaption>语言 + 复制按钮（data-part="copy"）</figcaption><pre>…</pre></figure>`；注释写 `<span data-tone="comment">`，命令提示符写 `<span data-part="prompt">$ </span>`（不会被选中，也不会被复制）。`data-variant="terminal"`（命令行示例）和 `"log"`（日志查看器，行距 1.85）没有标题栏，文字是次级墨色；`<span data-tone="sand|rose">` 标出成功、警告。
 - **手风琴 `bd-accordion`**：里面是一组 `<details>`，`<summary>` 末尾放箭头图标；展开时雾粉浅底、箭头转 180°，展开和收起都有高度过渡。三条以上的同类问题（常见问题）用 `data-variant="tray"`：托盘底 + 白色小格。
 - **骨架屏 `bd-skeleton`**：12 高的胶囊条，用 `style="width: 72%"` 控制长度，柔和地明暗呼吸（减少动效时静止）。
-- **角落几何线 `bd-corner`**：在格子里放一个空的 `<span class="bd-corner"></span>`，运行时画出三道细弧和一颗小点，位于格子右上角、文字之下。
 
 ### 表单
 
@@ -973,7 +973,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 - 用统一结构（规格行、同一组字段）让并排的卡片天然等高。
 - 三条以上的同类条目放进托盘；数值用等宽字、两端对齐。
 - 格子标题统一用 `bd-head`：「编号 + 标题 + 右侧标签或操作」。
-- 强调用状态标签，或一处角落几何线。
+- 强调用状态标签，或一个强调格（`data-featured`）。
 - 状态写在 ARIA 属性上，样式和无障碍语义一起对。
 - 写完页面跑一遍 `blora check`。
 
@@ -990,7 +990,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 - 不要让中文段落以一两个字结尾。
 - 不要让同一行的卡片说明一张一行、一张三行。
 - 不要让文字直接漂在画布上（页面标题也要放进格子）。
-- 不要在一个视图里放多处几何标记，也不要让标记压住文字。
+- 不要在一个视图里放多个强调格，也不要给强调格加装饰线、色块。
 - 不要用 700 及以上的字重。
 - 不要为了填满网格编造字段。
 

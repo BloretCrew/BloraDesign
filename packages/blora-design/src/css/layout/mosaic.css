@@ -229,6 +229,13 @@
     gap: 6px;
   }
 
+  /* 强调格：一行同类格子里突出一个，不加装饰，只把领头标记换成主色实底（DESIGN.md · Shapes · 强调）。
+     这里是标题前的编号徽标（head.css、page.css 读这两个变量）；标题行的图标底见 item.css，读数见 data.css */
+  .bd-tile[data-featured] {
+    --bd-head-index-bg: var(--bd-primary);
+    --bd-head-index-ink: var(--bd-on-primary);
+  }
+
   /* 整个格子可点（分类卡、上一篇 / 下一篇）：悬停时浅底 */
   a.bd-tile {
     transition: background-color 0.15s ease;

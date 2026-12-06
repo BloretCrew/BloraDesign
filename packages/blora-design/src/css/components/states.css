@@ -1,5 +1,5 @@
 /*
- * 状态与装饰：空状态 bd-empty、骨架屏 bd-skeleton、角落几何线 bd-corner
+ * 状态：空状态 bd-empty、骨架屏 bd-skeleton
  */
 @layer bd.components {
   /* ---- 空状态：居中，36px 图标底 + 一行文字 + 一个操作（DESIGN.md · Components · 空状态） ---- */
@@ -103,51 +103,6 @@
   @media (prefers-reduced-motion: reduce) {
     .bd-skeleton {
       animation: none;
-    }
-  }
-
-  /* ---- 角落几何线：格子右上角三道同心细弧 + 一颗小点（DESIGN.md · Shapes · 几何标记） ---- */
-  .bd-tile:has(> .bd-corner) {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .bd-corner {
-    position: absolute;
-    top: 0;
-    right: 0;
-    z-index: -1;
-    width: 80px;
-    height: 56px;
-    pointer-events: none;
-
-    > svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    circle {
-      fill: none;
-      stroke: var(--bd-blush-fill);
-      stroke-width: 1;
-    }
-
-    /* 最里一道：blush-track，70% */
-    circle:first-child {
-      stroke: var(--bd-blush-track);
-      opacity: 0.7;
-    }
-
-    /* 最外一道上的小点 */
-    [data-part='dot'] {
-      fill: var(--bd-blush-solid);
-      stroke: none;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .bd-corner {
-      display: none;
     }
   }
 }

@@ -6,7 +6,6 @@
  * - bd-progress：aria-valuenow 同步到 --bd-value
  * - bd-code：复制按钮（不复制命令提示符），按钮文字短暂变成「已复制」
  * - bd-accordion：展开 / 收起时高度连续过渡
- * - bd-corner：画角落的三道细弧和小点
  */
 import { define } from './core';
 import { animateHeight, flip, reducedMotion } from './motion';
@@ -289,16 +288,6 @@ function accordion(el: HTMLElement): () => void {
   return () => el.removeEventListener('click', onClick);
 }
 
-/* ---------------- 角落几何线 ---------------- */
-function corner(el: HTMLElement): undefined {
-  el.setAttribute('aria-hidden', 'true');
-  if (!el.querySelector('svg')) {
-    el.innerHTML =
-      '<svg viewBox="0 0 80 56"><circle cx="92" cy="-12" r="34"/><circle cx="92" cy="-12" r="48"/><circle cx="92" cy="-12" r="62"/><circle data-part="dot" cx="70" cy="46" r="2.4"/></svg>';
-  }
-  return undefined;
-}
-
 export function registerData(): void {
   define('table.bd-table', table);
   define('.bd-list', list);
@@ -307,5 +296,4 @@ export function registerData(): void {
   define('.bd-code', code);
   define('.bd-spec', spec);
   define('.bd-accordion', accordion);
-  define('.bd-corner', corner);
 }

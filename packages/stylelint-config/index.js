@@ -18,7 +18,7 @@ export default {
       {
         message: (fn) =>
           /gradient/.test(fn)
-            ? `不要用渐变 ${fn}()，改用状态标签或角落几何线（DESIGN.md · Shapes · 几何标记）`
+            ? `不要用渐变 ${fn}()，改用状态标签或强调格（DESIGN.md · Shapes · 强调）`
             : `不要写死颜色 ${fn}()，改用 --bd-* 变量；需要半透明时用 color-mix()（DESIGN.md · Colors）`,
       },
     ],
