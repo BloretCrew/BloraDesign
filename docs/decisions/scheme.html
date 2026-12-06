@@ -3,20 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>配色风格：样稿</title>
+    <title>主题色：样稿</title>
     <link rel="stylesheet" href="../../packages/blora-design/dist/blora.css" />
     <script type="module" src="../../packages/blora-design/dist/blora.js"></script>
     <style>
-      /* 决策页：真实的示例页面放进 iframe，往里注入一套配色（--bd-* 变量） */
+      /* 决策页：只换主色这一组变量（--bd-primary、--bd-blush-*），灰色和状态色用框架自己的 */
       .frame {
         display: block;
         width: 100%;
-        height: 880px;
+        height: 900px;
         border-radius: var(--bd-radius-tray);
         background: var(--bd-canvas);
-      }
-      .frame[data-size='row'] {
-        height: 660px;
       }
       .dot {
         width: 10px;
@@ -27,47 +24,31 @@
       .bd-tray[data-flow='wrap'] > button {
         gap: 7px;
       }
-      .swatches {
+      .strip {
         display: grid;
-        grid-template-columns: 128px repeat(12, minmax(0, 1fr)) 200px;
-        gap: 4px;
-        align-items: center;
+        grid-template-columns: 2fr repeat(4, 1fr);
+        gap: 3px;
       }
-      .swatches > [data-head] {
-        font-family: var(--bd-font-mono);
-        font-size: 10.5px;
-        color: var(--bd-ink-tertiary);
-        text-align: center;
-      }
-      .swatches > button {
-        display: flex;
-        align-items: center;
-        height: 40px;
-        padding: 0 10px;
-        border-radius: var(--bd-radius-cell);
-        font-weight: 600;
-        text-align: left;
-      }
-      .swatches > button[aria-pressed='true'] {
-        background: var(--bd-blush-soft);
-        color: var(--bd-blush-ink);
-      }
-      .chip {
-        display: grid;
-        place-items: center;
-        height: 40px;
-        border-radius: var(--bd-radius-cell);
+      .strip > span {
+        height: 22px;
+        border-radius: 6px;
         background: var(--c);
-        color: var(--t, transparent);
-        font-family: var(--bd-font-mono);
-        font-size: 9.5px;
-        font-weight: 600;
       }
-      .ratios {
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+      .meta {
         font-family: var(--bd-font-mono);
         font-size: 11px;
-        line-height: 1.5;
-        color: var(--bd-ink-description);
+        color: var(--bd-ink-tertiary);
+      }
+      .tune {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
       }
     </style>
     <style id="self"></style>
@@ -75,86 +56,74 @@
   <body>
     <main class="bd-page" style="max-width: 1480px; margin: 12px auto; padding: 0 12px">
       <header class="bd-tile" data-variant="page">
-        <p data-part="eyebrow">Color · style</p>
-        <h1>配色风格：样稿</h1>
+        <p data-part="eyebrow">Color · primary</p>
+        <h1>主题色：样稿</h1>
         <p>
-          色相不变（默认雾粉），换的是整体风格：彩度、明暗反差、画布深浅、冷暖。九种风格都从 OKLCH
-          按角色算出来，选定后写进
-          Cortado。下面每种风格放一个真实页面并排；色相可以另外换着看。强调样式已经选定
-          D（实心图标），见第二个决策。
+          只换主色这一组：主按钮、开关和复选、进度、选中、雾粉标签、强调格的实色标记。画布、格子、灰字和状态色（暖杏、蔷薇）保持现在的样子。二十个方案按色系排，每张卡片都是真实组件；点「用这个」放进下面的整页预览，再用两个滑块微调明暗和彩度。选定后写进
+          Cortado。
         </p>
       </header>
 
+      <section class="bd-mosaic" data-cols="4" id="cards"></section>
+
       <section class="bd-mosaic" data-cols="1">
-        <article class="bd-tile">
-          <div data-part="group">
-            <header><span>风格</span><span id="styleNote"></span></header>
-            <div
-              class="bd-tray"
-              data-flow="wrap"
-              role="radiogroup"
-              aria-label="风格"
-              id="styles"
-            ></div>
-          </div>
-          <div data-part="group">
-            <header><span>色相</span><span>和风格独立；默认是现在的雾粉</span></header>
-            <div
-              class="bd-tray"
-              data-flow="wrap"
-              role="radiogroup"
-              aria-label="色相"
-              id="hues"
-            ></div>
-          </div>
-          <div data-part="group">
-            <header><span>页面</span><span>深浅色</span></header>
-            <div class="bd-toolbar">
-              <div
-                class="bd-tray"
-                data-flow="wrap"
-                role="radiogroup"
-                aria-label="页面"
-                id="pages"
-              ></div>
-              <div class="bd-segmented" role="radiogroup" aria-label="深浅色" id="themes">
-                <button type="button" role="radio" aria-checked="true" data-value="light">
-                  浅色
-                </button>
-                <button type="button" role="radio" aria-checked="false" data-value="dark">
-                  深色
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="bd-tile">
-          <header class="bd-head">
-            <h2>色板</h2>
-            <p>
-              九种风格的主要颜色；点一行切换。右边是对比度（WCAG
-              2）：主按钮白字、雾粉浅底上的墨字、白底上的标签字。
-            </p>
-          </header>
-          <div class="swatches" id="swatches"></div>
-        </article>
-
         <article class="bd-tile">
           <header class="bd-head">
             <h2 id="frameTitle"></h2>
             <p id="frameNote"></p>
           </header>
+          <div class="tune">
+            <div>
+              <p class="meta">明暗（主色明度偏移，×0.01）</p>
+              <div
+                class="bd-slider"
+                role="slider"
+                tabindex="0"
+                aria-label="明暗"
+                aria-valuemin="-10"
+                aria-valuemax="10"
+                aria-valuenow="0"
+                data-unit=""
+                data-ticks="更深,,原样,,更浅"
+                id="lightness"
+              ></div>
+            </div>
+            <div>
+              <p class="meta">彩度（主色彩度倍数）</p>
+              <div
+                class="bd-slider"
+                role="slider"
+                tabindex="0"
+                aria-label="彩度"
+                aria-valuemin="50"
+                aria-valuemax="150"
+                aria-valuenow="100"
+                data-step="5"
+                data-unit="%"
+                data-ticks="50%,75%,100%,125%,150%"
+                id="chroma"
+              ></div>
+            </div>
+          </div>
+          <div class="bd-toolbar">
+            <div
+              class="bd-tray"
+              data-flow="wrap"
+              role="radiogroup"
+              aria-label="页面"
+              id="pages"
+            ></div>
+            <div class="bd-segmented" role="radiogroup" aria-label="深浅色" id="themes">
+              <button type="button" role="radio" aria-checked="true" data-value="light">
+                浅色
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="dark">
+                深色
+              </button>
+            </div>
+          </div>
           <iframe class="frame" id="main" title="示例页面"></iframe>
         </article>
-
-        <article class="bd-tile">
-          <header class="bd-head">
-            <h2>九种风格并排</h2>
-            <p>同一个页面（上面选的），每种风格一个；只显示页面最上面一屏。</p>
-          </header>
-        </article>
-        <div class="bd-mosaic" data-cols="1" id="stack"></div>
       </section>
     </main>
 
@@ -207,447 +176,85 @@
         return (x + 0.05) / (y + 0.05);
       };
 
-      // ---------- 色相（取自 Catppuccin）：H 色相，C 现在这套风格下主色的彩度 ----------
-      const HUES = [
-        { key: 'blush', name: '雾粉', H: 32, C: 0.105 },
-        { key: 'lavender', name: '薰衣草', H: 274, C: 0.13 },
-        { key: 'sapphire', name: '海蓝', H: 222, C: 0.1 },
-        { key: 'teal', name: '青碧', H: 192, C: 0.09 },
-        { key: 'green', name: '苔绿', H: 148, C: 0.1 },
-        { key: 'mauve', name: '紫藤', H: 302, C: 0.13 },
+      // ---------- 二十个方案：H 色相，L 主按钮明度，C 主按钮彩度（OKLCH） ----------
+      // dL：深色模式下主色的明度（默认不低于 0.64，太深的主色在深色画布上看不见）
+      const SCHEMES = [
+        { key: 'now', name: '雾粉（现在）', family: '暖红', H: 32, L: 0.659, C: 0.105 },
+        { key: 'coral', name: '珊瑚', family: '暖红', H: 30, L: 0.645, C: 0.155 },
+        { key: 'terracotta', name: '陶土', family: '暖红', H: 42, L: 0.585, C: 0.135 },
+        { key: 'brick', name: '砖红', family: '暖红', H: 27, L: 0.52, C: 0.145 },
+        { key: 'vermilion', name: '朱红', family: '红粉', H: 35, L: 0.6, C: 0.185 },
+        { key: 'rose', name: '玫瑰', family: '红粉', H: 12, L: 0.6, C: 0.17 },
+        { key: 'berry', name: '莓红', family: '红粉', H: 358, L: 0.54, C: 0.18 },
+        { key: 'magenta', name: '洋红', family: '红粉', H: 345, L: 0.58, C: 0.19 },
+        { key: 'violet', name: '紫罗兰', family: '紫蓝', H: 300, L: 0.56, C: 0.19 },
+        { key: 'indigo', name: '靛蓝', family: '紫蓝', H: 280, L: 0.52, C: 0.18 },
+        { key: 'royal', name: '宝蓝', family: '紫蓝', H: 263, L: 0.56, C: 0.19 },
+        { key: 'ocean', name: '海蓝', family: '紫蓝', H: 240, L: 0.58, C: 0.14 },
+        { key: 'teal', name: '青碧', family: '青绿橙', H: 195, L: 0.6, C: 0.11 },
+        { key: 'emerald', name: '翠绿', family: '青绿橙', H: 158, L: 0.6, C: 0.15 },
+        { key: 'orange', name: '橙', family: '青绿橙', H: 52, L: 0.68, C: 0.18 },
+        { key: 'amber', name: '琥珀', family: '青绿橙', H: 72, L: 0.76, C: 0.16 },
+        { key: 'wine', name: '酒红', family: '深色', H: 15, L: 0.45, C: 0.14 },
+        { key: 'pine', name: '墨绿', family: '深色', H: 165, L: 0.45, C: 0.08 },
+        { key: 'navy', name: '藏青', family: '深色', H: 265, L: 0.38, C: 0.1 },
+        { key: 'graphite', name: '墨黑', family: '深色', H: 276, L: 0.3, C: 0.015, dL: 0.9 },
       ];
 
-      // ---------- 风格：在「现在」的明度、彩度上改 ----------
-      // n 中性（H/C 是灰的色相和彩度，其余是明度 L）；a 主色（c 彩度倍数，xxF 是该角色彩度占主色彩度的比例）；
-      // st 状态色暖杏、蔷薇（c 彩度倍数，dL 明度偏移，softF / fillF 浅底和较深底的彩度倍数）；d 深色模式
-      const BASE = {
-        n: {
-          H: 276,
-          C: 0.01,
-          canvas: 0.95,
-          seam: 0.933,
-          tint: 0.958,
-          tray: 0.968,
-          well: 0.958,
-          slot: 0.933,
-          slotHover: 0.906,
-          dash: 0.878,
-          ink: 0.292,
-          secondary: 0.492,
-          tertiary: 0.633,
-          quaternary: 0.758,
-          description: 0.521,
-          prose: 0.382,
-        },
-        a: {
-          c: 1,
-          primary: 0.659,
-          solid: 0.714,
-          solidHover: 0.641,
-          track: 0.771,
-          fill: 0.895,
-          fillF: 0.32,
-          fillHover: 0.863,
-          fillHoverF: 0.45,
-          soft: 0.943,
-          softF: 0.17,
-          softHover: 0.911,
-          softHoverF: 0.27,
-          ink: 0.475,
-          inkF: 0.72,
-        },
-        st: { c: 1, dL: 0, softF: 1, fillF: 1 },
-        d: {
-          nH: null,
-          nC: 1,
-          canvas: 0.202,
-          seam: 0.224,
-          tile: 0.254,
-          tint: 0.272,
-          tray: 0.245,
-          well: 0.233,
-          slot: 0.329,
-          slotHover: 0.374,
-          control: 0.297,
-          dash: 0.395,
-          aC: 1,
-          fillF: 0.31,
-          softF: 0.17,
-          inkF: 0.47,
-        },
-      };
+      // 现在的主色组：和 DESIGN.md 的雾粉一致（主按钮 .659，开关等实色 .714，悬停 .641……）
+      const LIGHT_INK = '#2B2D36';
+      const DARK_INK = '#1E1F26';
+      const onColor = (bg, dark) => (ratio('#FFFFFF', bg) >= 2.4 ? '#FFFFFF' : dark);
 
-      const STYLES = [
-        { key: 'soft', name: '柔和（现在）', note: '现在的配色，作为对照。' },
-        {
-          key: 'vivid',
-          name: '鲜明',
-          note: '明暗不变，主色和浅底的彩度提高约七成：选中、标签、浅底一眼能看出颜色。',
-          n: { ink: 0.262 },
-          a: {
-            c: 1.75,
-            primary: 0.63,
-            solid: 0.68,
-            solidHover: 0.6,
-            track: 0.75,
-            fill: 0.885,
-            fillF: 0.4,
-            fillHoverF: 0.5,
-            soft: 0.94,
-            softF: 0.22,
-            softHoverF: 0.3,
-            ink: 0.45,
-            inkF: 0.8,
-          },
-          st: { c: 1.6, softF: 1.15, fillF: 1.1 },
-          d: { aC: 1.6, fillF: 0.4, softF: 0.24, inkF: 0.55 },
-        },
-        {
-          key: 'rich',
-          name: '浓郁',
-          note: '整体压暗一档：画布、凹槽、灰字都更深，主色更深更饱和；分量最重的一种。',
-          n: {
-            canvas: 0.905,
-            seam: 0.89,
-            tint: 0.935,
-            tray: 0.95,
-            well: 0.935,
-            slot: 0.905,
-            slotHover: 0.875,
-            dash: 0.83,
-            ink: 0.22,
-            secondary: 0.42,
-            tertiary: 0.55,
-            quaternary: 0.67,
-            description: 0.45,
-            prose: 0.32,
-          },
-          a: {
-            c: 1.45,
-            primary: 0.56,
-            solid: 0.61,
-            solidHover: 0.52,
-            track: 0.7,
-            fill: 0.845,
-            fillF: 0.5,
-            fillHover: 0.81,
-            fillHoverF: 0.58,
-            soft: 0.91,
-            softF: 0.32,
-            softHover: 0.88,
-            softHoverF: 0.4,
-            ink: 0.4,
-            inkF: 0.8,
-          },
-          st: { c: 1.4, dL: -0.04, softF: 1.6, fillF: 1.3 },
-          d: { canvas: 0.17, seam: 0.19, aC: 1.4, fillF: 0.45, softF: 0.26, inkF: 0.55 },
-        },
-        {
-          key: 'crisp',
-          name: '清晰',
-          note: '黑白反差拉开：灰画布衬白格子，文字接近纯黑，标签字也够深；颜色只比现在稍浓。',
-          n: {
-            C: 0.008,
-            canvas: 0.885,
-            seam: 0.87,
-            tint: 0.955,
-            tray: 0.97,
-            well: 0.955,
-            slot: 0.925,
-            slotHover: 0.895,
-            dash: 0.84,
-            ink: 0.17,
-            secondary: 0.38,
-            tertiary: 0.5,
-            quaternary: 0.64,
-            description: 0.42,
-            prose: 0.27,
-          },
-          a: {
-            c: 1.3,
-            primary: 0.57,
-            solid: 0.63,
-            solidHover: 0.53,
-            soft: 0.935,
-            softF: 0.24,
-            ink: 0.42,
-          },
-          st: { c: 1.25, dL: -0.03 },
-          d: {
-            canvas: 0.13,
-            seam: 0.15,
-            tile: 0.235,
-            tint: 0.255,
-            tray: 0.225,
-            well: 0.21,
-            nC: 0.7,
-            aC: 1.25,
-          },
-        },
-        {
-          key: 'warm',
-          name: '暖纸',
-          note: '中性色从冷灰蓝换成暖米灰，像纸；主色更饱和，偏陶土。',
-          n: {
-            H: 75,
-            C: 0.013,
-            inkH: 55,
-            inkC: 0.005,
-            canvas: 0.94,
-            seam: 0.925,
-            tint: 0.955,
-            tray: 0.968,
-            well: 0.955,
-            slot: 0.925,
-            slotHover: 0.898,
-            ink: 0.27,
-            secondary: 0.47,
-            tertiary: 0.6,
-            quaternary: 0.73,
-          },
-          a: {
-            c: 1.4,
-            primary: 0.61,
-            solid: 0.665,
-            solidHover: 0.58,
-            soft: 0.935,
-            softF: 0.24,
-            ink: 0.44,
-          },
-          st: { c: 1.3, softF: 1.1 },
-          d: { nH: 60, nC: 0.8, aC: 1.3 },
-        },
-        {
-          key: 'slate',
-          name: '石板底',
-          note: '画布是明显的灰蓝，白格子浮在上面，瓷砖感最强；颜色适度提高。',
-          n: {
-            C: 0.028,
-            H: 262,
-            inkC: 0.011,
-            surfC: 0.013,
-            canvas: 0.845,
-            seam: 0.825,
-            tint: 0.95,
-            tray: 0.965,
-            well: 0.95,
-            slot: 0.92,
-            slotHover: 0.89,
-            dash: 0.82,
-            ink: 0.25,
-            secondary: 0.44,
-            tertiary: 0.57,
-            quaternary: 0.69,
-            description: 0.47,
-            prose: 0.34,
-          },
-          a: {
-            c: 1.4,
-            primary: 0.6,
-            solid: 0.655,
-            solidHover: 0.56,
-            soft: 0.935,
-            softF: 0.24,
-            ink: 0.43,
-          },
-          st: { c: 1.3 },
-          d: { canvas: 0.15, seam: 0.17, nC: 1.6, aC: 1.3 },
-        },
-        {
-          key: 'colorful',
-          name: '多彩',
-          note: '所有带颜色的面（选中底、标签、浅底、提醒）都明显上色，主色也最饱和；灰色带一点主色调。',
-          n: { H: 'accent', C: 0.012, inkH: 276, inkC: 0.009, ink: 0.27 },
-          a: {
-            c: 1.7,
-            primary: 0.6,
-            solid: 0.65,
-            solidHover: 0.56,
-            track: 0.72,
-            fill: 0.85,
-            fillF: 0.6,
-            fillHover: 0.815,
-            fillHoverF: 0.66,
-            soft: 0.915,
-            softF: 0.36,
-            softHover: 0.885,
-            softHoverF: 0.44,
-            ink: 0.4,
-            inkF: 0.82,
-          },
-          st: { c: 1.6, dL: -0.02, softF: 1.8, fillF: 1.4 },
-          d: { nH: 'accent', aC: 1.6, fillF: 0.5, softF: 0.3, inkF: 0.6 },
-        },
-        {
-          key: 'tinted',
-          name: '主色画布',
-          note: '画布和凹槽染上淡淡的主色（不是色块，只是底色带调子），主色更饱和；整个页面有品牌色的气氛。',
-          n: {
-            canvasHC: 0.03,
-            canvas: 0.925,
-            seam: 0.91,
-            surfHC: 0.012,
-            tint: 0.955,
-            tray: 0.965,
-            well: 0.955,
-            slot: 0.93,
-            slotHover: 0.9,
-            ink: 0.27,
-          },
-          a: {
-            c: 1.45,
-            primary: 0.6,
-            solid: 0.655,
-            solidHover: 0.56,
-            soft: 0.935,
-            softF: 0.24,
-            ink: 0.43,
-          },
-          st: { c: 1.3 },
-          d: { canvasHC: 0.025, aC: 1.3 },
-        },
-        {
-          key: 'mono',
-          name: '墨色',
-          note: '主色换成深墨色（主按钮、选中、进度都是黑灰），只有状态色带颜色；最素、最有分量。',
-          mono: true,
-          n: { ink: 0.22, secondary: 0.44, tertiary: 0.58, canvas: 0.935, seam: 0.92 },
-          st: { c: 1.3 },
-        },
-      ];
-
-      const merge = (style) => ({
-        n: { ...BASE.n, ...style.n },
-        a: { ...BASE.a, ...style.a },
-        st: { ...BASE.st, ...style.st },
-        d: { ...BASE.d, ...style.d },
-        mono: style.mono,
-      });
-
-      const SAND = { H: 62, C: 0.082 };
-      const ROSE = { H: 15, C: 0.103 };
-
-      function generate(style, hue) {
-        const { n, a, st, d, mono } = merge(style);
-        const nH = n.H === 'accent' ? hue.H : n.H;
-        const C = hue.C * a.c;
-        const acc = (L, f) => oklch(L, C * f, hue.H);
-        const neu = (L, f) => oklch(L, n.C * f, nH);
-        // 灰字的彩度可以单独压低（暖色、灰蓝的画布上，灰字跟着染色会发黄、发蓝）
-        const txt = (L, f) => oklch(L, (n.inkC ?? n.C) * f, n.inkH ?? nH);
-        const sand = (L, f) => oklch(L + st.dL, SAND.C * st.c * f, SAND.H);
-        const rose = (L, f) => oklch(L + st.dL, ROSE.C * st.c * f, ROSE.H);
-        const canvas = (L, f) => (n.canvasHC ? oklch(L, n.canvasHC, hue.H) : neu(L, f));
-        const surf = (L, f) =>
-          n.surfHC ? oklch(L, n.surfHC, hue.H) : oklch(L, (n.surfC ?? n.C) * f, nH);
+      function generate(s, tune) {
+        const H = s.H;
+        const C = s.C * (tune.c / 100);
+        const L = s.L + tune.l / 100;
+        const now = s.key === 'now';
+        const acc = (l, f) => oklch(l, C * f, H);
+        const primary = acc(L, 1);
         const light = {
-          ink: txt(n.ink, 2),
-          'ink-secondary': txt(n.secondary, 3.8),
-          'ink-tertiary': txt(n.tertiary, 2.7),
-          'ink-quaternary': txt(n.quaternary, 2),
-          'ink-description': txt(n.description, 3.9),
-          'ink-prose': txt(n.prose, 2.4),
-          canvas: canvas(n.canvas, 1),
-          seam: canvas(n.seam, 0.9),
-          'tile-tint': surf(n.tint, 0.6),
-          tray: surf(n.tray, 0.7),
-          well: surf(n.well, 0.6),
-          slot: surf(n.slot, 0.9),
-          'slot-hover': surf(n.slotHover, 1.2),
-          dash: neu(n.dash, 1.8),
-          primary: acc(a.primary, 1),
-          'on-primary': '#FFFFFF',
-          'blush-solid': acc(a.solid, 1),
-          'blush-solid-hover': acc(a.solidHover, 1),
-          'blush-track': acc(a.track, 0.7),
-          'blush-fill': acc(a.fill, a.fillF),
-          'blush-fill-hover': acc(a.fillHover, a.fillHoverF),
-          'blush-soft': acc(a.soft, a.softF),
-          'blush-soft-hover': acc(a.softHover, a.softHoverF),
-          'blush-ink': acc(a.ink, a.inkF),
-          'sand-solid': sand(0.747, 1),
-          'sand-fill': sand(0.91, 0.52 * st.fillF),
-          'sand-fill-hover': sand(0.876, 0.61 * st.fillF),
-          'sand-soft': sand(0.952, 0.27 * st.softF),
-          'sand-ink': sand(0.496, 0.88),
-          'rose-solid': rose(0.651, 1),
-          'rose-fill': rose(0.88, 0.41 * st.fillF),
-          'rose-fill-hover': rose(0.844, 0.53 * st.fillF),
-          'rose-soft': rose(0.941, 0.2 * st.softF),
-          'rose-ink': rose(0.488, 0.96),
+          primary,
+          'on-primary': onColor(primary, LIGHT_INK),
+          'blush-solid': acc(L + (now ? 0.055 : 0.04), 1),
+          'blush-solid-hover': acc(L - (now ? 0.018 : 0.035), 1),
+          'blush-track': acc(Math.min(0.82, L + 0.112), 0.7),
+          'blush-fill': acc(0.895, 0.32),
+          'blush-fill-hover': acc(0.863, 0.45),
+          'blush-soft': acc(0.943, 0.17),
+          'blush-soft-hover': acc(0.911, 0.27),
+          'blush-ink': acc(Math.min(0.475, L - 0.08), now ? 0.72 : 0.78),
         };
-        const dH = d.nH === 'accent' ? hue.H : (d.nH ?? nH);
-        const dn = (L, f) => oklch(L, 0.01 * d.nC * f, dH);
-        const dCanvas = (L, f) => (d.canvasHC ? oklch(L, d.canvasHC, hue.H) : dn(L, f));
-        const dAcc = (L, f) => oklch(L, hue.C * d.aC * f, hue.H);
-        const dSand = (L, f) => oklch(L, SAND.C * st.c * f, SAND.H);
-        const dRose = (L, f) => oklch(L, ROSE.C * st.c * f, ROSE.H);
+        const dL = (s.dL ?? Math.max(L, 0.64)) + (s.dL ? tune.l / 100 : 0);
+        const dPrimary = acc(dL, 1);
         const dark = {
-          ink: dn(0.95, 1.1),
-          'ink-secondary': dn(0.847, 1.8),
-          'ink-tertiary': dn(0.708, 2.4),
-          'ink-quaternary': dn(0.618, 3.7),
-          'ink-description': dn(0.808, 1.7),
-          'ink-prose': dn(0.878, 1.8),
-          canvas: dCanvas(d.canvas, 1.4),
-          seam: dCanvas(d.seam, 1.6),
-          tile: dn(d.tile, 1.9),
-          'tile-tint': dn(d.tint, 2.6),
-          tray: dn(d.tray, 1.7),
-          well: dn(d.well, 1.8),
-          slot: dn(d.slot, 3.2),
-          'slot-hover': dn(d.slotHover, 3.2),
-          control: dn(d.control, 2.9),
-          float: dn(d.control, 2.9),
-          dash: dn(d.dash, 3.4),
-          primary: dAcc(0.659, 1),
-          'on-primary': '#FFFFFF',
-          'blush-solid': dAcc(0.714, 1),
-          'blush-solid-hover': dAcc(0.641, 1),
-          'blush-track': dAcc(0.629, 0.84),
-          'blush-fill': dAcc(0.327, d.fillF),
-          'blush-fill-hover': dAcc(0.364, d.fillF * 1.2),
-          'blush-soft': dAcc(0.279, d.softF),
-          'blush-soft-hover': dAcc(0.308, d.softF * 1.35),
-          'blush-ink': dAcc(0.867, d.inkF),
-          'sand-solid': dSand(0.747, 1),
-          'sand-fill': dSand(0.341, 0.34 * st.fillF),
-          'sand-fill-hover': dSand(0.378, 0.4 * st.fillF),
-          'sand-soft': dSand(0.284, 0.2 * st.softF),
-          'sand-ink': dSand(0.894, 0.57),
-          'rose-solid': dRose(0.651, 1),
-          'rose-fill': dRose(0.323, 0.39 * st.fillF),
-          'rose-fill-hover': dRose(0.362, 0.46 * st.fillF),
-          'rose-soft': dRose(0.276, 0.23 * st.softF),
-          'rose-ink': dRose(0.863, 0.47),
+          primary: dPrimary,
+          'on-primary': onColor(dPrimary, DARK_INK),
+          'blush-solid': acc(dL + (now ? 0.055 : 0.04), 1),
+          'blush-solid-hover': acc(dL - (now ? 0.018 : 0.035), 1),
+          'blush-track': acc(0.629, 0.84),
+          'blush-fill': acc(0.327, 0.31),
+          'blush-fill-hover': acc(0.364, 0.372),
+          'blush-soft': acc(0.279, 0.17),
+          'blush-soft-hover': acc(0.308, 0.23),
+          'blush-ink': acc(0.867, 0.47),
         };
-        if (mono) {
-          // 墨色：主色就是深墨色，选中和强调都用灰阶（带一点灰的色相）；状态色照旧
-          const g = (L, f = 1) => oklch(L, 0.012 * f, nH);
-          Object.assign(light, {
-            primary: g(0.3, 2),
-            'blush-solid': g(0.42, 2),
-            'blush-solid-hover': g(0.24, 2),
-            'blush-track': g(0.66, 1.5),
-            'blush-fill': g(0.885, 1),
-            'blush-fill-hover': g(0.855, 1.1),
-            'blush-soft': g(0.94, 0.8),
-            'blush-soft-hover': g(0.91, 0.9),
-            'blush-ink': g(0.27, 2),
-          });
+        if (s.key === 'graphite') {
+          // 墨黑：深色模式下主按钮是浅灰底、深色字
           Object.assign(dark, {
-            primary: g(0.9, 0.8),
-            'on-primary': g(0.22, 2),
-            'blush-solid': g(0.82, 1),
-            'blush-solid-hover': g(0.74, 1),
-            'blush-track': g(0.56, 2),
-            'blush-fill': g(0.38, 2.5),
-            'blush-fill-hover': g(0.42, 2.5),
-            'blush-soft': g(0.31, 2.2),
-            'blush-soft-hover': g(0.34, 2.2),
-            'blush-ink': g(0.93, 1),
+            'blush-solid': acc(0.82, 1),
+            'blush-solid-hover': acc(0.8, 1),
+            'blush-fill': acc(0.38, 2.5),
+            'blush-fill-hover': acc(0.42, 2.5),
+            'blush-soft': acc(0.31, 2.2),
+            'blush-soft-hover': acc(0.34, 2.2),
+            'blush-ink': acc(0.93, 1),
           });
         }
+        light['shadow-focus'] =
+          `0 0 0 3px color-mix(in srgb, ${light['blush-solid']} 22%, transparent)`;
+        dark['shadow-focus'] =
+          `0 0 0 3px color-mix(in srgb, ${dark['blush-solid']} 30%, transparent)`;
         return { light, dark };
       }
 
@@ -655,7 +262,7 @@
         Object.entries(vars)
           .map(([k, v]) => `--bd-${k}: ${v};`)
           .join(' ');
-      // 不放进 @layer：比框架里分层的变量优先
+      // 不放进 @layer：比框架里分层的变量优先；只覆盖主色这一组
       const schemeCss = ({ light, dark }) =>
         `:root { ${decls(light)} } :root[data-theme='dark'] { ${decls(dark)} }`;
 
@@ -664,20 +271,68 @@
         { key: 'console:overview', name: '控制台 · 概览' },
         { key: 'console:list', name: '控制台 · 列表' },
         { key: 'docs:help', name: '文档 · 帮助中心' },
+        { key: 'docs:changelog', name: '文档 · 更新日志' },
         { key: 'team:board', name: '团队 · 看板' },
         { key: 'team:schedule', name: '团队 · 日程' },
         { key: 'components', name: '组件全集' },
       ];
 
       // ---------- 状态 ----------
-      const state = { style: 'soft', hue: 'blush', page: 'billing:plans', theme: 'light' };
-      const hue = () => HUES.find((h) => h.key === state.hue);
-      const styleOf = (key) => STYLES.find((s) => s.key === key);
-      const frames = [];
+      const state = { scheme: 'coral', page: 'billing:plans', theme: 'light', l: 0, c: 100 };
+      const NO_TUNE = { l: 0, c: 100 };
+      const schemeOf = (key) => SCHEMES.find((s) => s.key === key);
+      const current = () => generate(schemeOf(state.scheme), state);
 
-      const chip = (key, label, on, dot) =>
-        `<button type="button" role="radio" aria-checked="${on}" data-value="${key}">${dot ? `<span class="dot" style="--c:${dot}"></span>` : ''}${label}</button>`;
+      // ---------- 方案卡片：真实组件，变量写在卡片上 ----------
+      const cards = document.getElementById('cards');
+      cards.innerHTML = SCHEMES.map(
+        (s, i) => `<article class="bd-tile" data-scheme="${s.key}">
+          <header class="bd-head"><h2>${s.name}</h2><p class="meta" data-part="meta"></p></header>
+          <div class="strip" data-part="strip"></div>
+          <div class="row">
+            <button type="button" class="bd-button" data-variant="primary" data-use="${s.key}">用这个</button>
+            <button type="button" class="bd-button">取消</button>
+            <button type="button" class="bd-switch" role="switch" aria-checked="true" aria-label="${s.name} 开关"></button>
+          </div>
+          <div class="row">
+            <label><input type="checkbox" class="bd-checkbox" checked />复选</label>
+            <label><input type="radio" class="bd-radio" name="r-${s.key}" checked />单选</label>
+            <span class="bd-pill" data-tone="blush">同步中</span>
+            <a href="#main" data-use="${s.key}">${String(i + 1).padStart(2, '0')} · ${s.family}</a>
+          </div>
+          <div class="bd-progress" aria-label="${s.name} 进度" aria-valuenow="${40 + ((i * 7) % 50)}"></div>
+        </article>`,
+      ).join('');
 
+      function paintCards() {
+        const mode = state.theme;
+        for (const card of cards.children) {
+          const s = schemeOf(card.dataset.scheme);
+          const v = generate(s, NO_TUNE)[mode];
+          card.setAttribute('style', decls(v));
+          // 第一次渲染时样式表可能还没生效，读不到变量就用 DESIGN.md 里的格子色
+          const t =
+            getComputedStyle(document.documentElement).getPropertyValue('--bd-tile').trim() ||
+            (mode === 'light' ? '#FFFFFF' : '#20222C');
+          const tile = t.length === 4 ? '#' + [...t.slice(1)].map((x) => x + x).join('') : t;
+          card.querySelector('[data-part="meta"]').textContent =
+            `${v.primary} · 按钮字 ${ratio(v['on-primary'], v.primary).toFixed(1)} · 格子上 ${ratio(v.primary, tile).toFixed(1)}`;
+          card.querySelector('[data-part="strip"]').innerHTML = [
+            'primary',
+            'blush-solid',
+            'blush-fill',
+            'blush-soft',
+            'blush-ink',
+          ]
+            .map((k) => `<span style="--c:${v[k]}"></span>`)
+            .join('');
+          const use = card.querySelector('button[data-use]');
+          use.textContent = s.key === state.scheme ? '已选' : '用这个';
+        }
+      }
+
+      // ---------- 整页预览 ----------
+      const main = document.getElementById('main');
       function applyTo(frame) {
         const doc = frame.contentDocument;
         if (!doc?.head) return;
@@ -687,120 +342,73 @@
           style.id = 'scheme-sample';
           doc.head.append(style);
         }
-        style.textContent = schemeCss(generate(styleOf(frame.dataset.style ?? state.style), hue()));
+        style.textContent = schemeCss(current());
         doc.documentElement.dataset.theme = state.theme;
       }
 
       function render() {
-        const palettes = STYLES.map((s) => ({ s, p: generate(s, hue()) }));
-        document.getElementById('styles').innerHTML = palettes
-          .map(({ s, p }) => chip(s.key, s.name, s.key === state.style, p.light.primary))
-          .join('');
-        document.getElementById('hues').innerHTML = HUES.map((h) =>
-          chip(h.key, h.name, h.key === state.hue, generate(styleOf(state.style), h).light.primary),
-        ).join('');
-        document.getElementById('styleNote').textContent = styleOf(state.style).note;
-        document.getElementById('self').textContent = schemeCss(
-          generate(styleOf(state.style), hue()),
-        );
         document.documentElement.dataset.theme = state.theme;
-
-        const cols = [
-          ['primary', '主色'],
-          ['blush-solid', 'solid'],
-          ['blush-fill', 'fill'],
-          ['blush-soft', 'soft'],
-          ['blush-ink', 'ink'],
-          ['sand-soft', '暖杏'],
-          ['rose-soft', '蔷薇'],
-          ['canvas', '画布'],
-          ['well', '凹槽'],
-          ['ink-tertiary', '标签'],
-          ['ink-secondary', '次要'],
-          ['ink', '墨色'],
-        ];
-        const mode = state.theme;
-        document.getElementById('swatches').innerHTML =
-          `<span></span>${cols.map(([, n]) => `<span data-head>${n}</span>`).join('')}<span data-head>白字 · 墨字 · 标签</span>` +
-          palettes
-            .map(({ s, p }) => {
-              const v = p[mode];
-              const tile = mode === 'light' ? '#FFFFFF' : v.tile;
-              const r = [
-                ratio(v['on-primary'], v.primary),
-                ratio(v['blush-ink'], v['blush-soft']),
-                ratio(v['ink-tertiary'], tile),
-              ].map((x) => x.toFixed(2));
-              return (
-                `<button type="button" aria-pressed="${s.key === state.style}" data-style="${s.key}">${s.name}</button>` +
-                cols
-                  .map(
-                    ([c]) =>
-                      `<span class="chip" style="--c:${v[c]};--t:${hexLum(v[c]) > 0.4 ? '#292B36' : '#FFFFFF'}">${v[c]}</span>`,
-                  )
-                  .join('') +
-                `<span class="ratios">${r.join(' · ')}</span>`
-              );
-            })
-            .join('');
-
+        paintCards();
+        const p = current();
+        const v = p[state.theme];
+        const tuned = state.l !== 0 || state.c !== 100;
         document.getElementById('frameTitle').textContent =
-          `${styleOf(state.style).name} · ${hue().name}`;
-        document.getElementById('frameNote').textContent = PAGES.find(
-          (x) => x.key === state.page,
-        ).name;
-        frames.forEach(applyTo);
+          `${schemeOf(state.scheme).name}${tuned ? '（微调过）' : ''}`;
+        document.getElementById('frameNote').textContent =
+          `主按钮 ${v.primary} · 实色 ${v['blush-solid']} · 浅底 ${v['blush-soft']} · 墨字 ${v['blush-ink']} · 按钮字对比度 ${ratio(v['on-primary'], v.primary).toFixed(2)}` +
+          (tuned ? ` · 明暗 ${state.l > 0 ? '+' : ''}${state.l} · 彩度 ${state.c}%` : '');
+        applyTo(main);
       }
 
-      function load(frame, page) {
+      function load(page) {
         const [file, scene] = page.split(':');
-        frame.src = `../../recipes/pages/${file}.html`;
-        frame.onload = () => {
-          applyTo(frame);
-          if (scene) frame.contentWindow.go?.(scene);
+        main.src = `../../recipes/pages/${file}.html`;
+        main.onload = () => {
+          applyTo(main);
+          if (scene) main.contentWindow.go?.(scene);
         };
       }
 
+      const chip = (key, label, on) =>
+        `<button type="button" role="radio" aria-checked="${on}" data-value="${key}">${label}</button>`;
       document.getElementById('pages').innerHTML = PAGES.map((p) =>
         chip(p.key, p.name, p.key === state.page),
       ).join('');
 
-      const on = (id, key, after) =>
-        document.getElementById(id).addEventListener('bd-change', (ev) => {
-          state[key] = ev.detail.value;
-          after?.();
-          requestAnimationFrame(render);
-        });
-      on('styles', 'style');
-      on('hues', 'hue');
-      on('themes', 'theme');
-      on('pages', 'page', () => frames.forEach((f) => load(f, state.page)));
-      document.getElementById('swatches').addEventListener('click', (ev) => {
-        const b = ev.target.closest('[data-style]');
-        if (!b) return;
-        state.style = b.dataset.style;
+      const setSlider = (id, n) => document.getElementById(id).setAttribute('aria-valuenow', n);
+      function use(key) {
+        state.scheme = key;
+        state.l = 0;
+        state.c = 100;
+        setSlider('lightness', 0);
+        setSlider('chroma', 100);
+        render();
+      }
+      cards.addEventListener('click', (ev) => {
+        const el = ev.target.closest('[data-use]');
+        if (!el) return;
+        use(el.dataset.use);
+        if (el.tagName === 'BUTTON') main.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('themes').addEventListener('bd-change', (ev) => {
+        state.theme = ev.detail.value;
+        requestAnimationFrame(render);
+      });
+      document.getElementById('pages').addEventListener('bd-change', (ev) => {
+        state.page = ev.detail.value;
+        load(state.page);
+      });
+      document.getElementById('lightness').addEventListener('bd-change', (ev) => {
+        state.l = ev.detail.value;
+        render();
+      });
+      document.getElementById('chroma').addEventListener('bd-change', (ev) => {
+        state.c = ev.detail.value;
         render();
       });
 
-      const main = document.getElementById('main');
-      frames.push(main);
-
-      // 九种风格并排
-      const stack = document.getElementById('stack');
-      for (const s of STYLES) {
-        const tile = document.createElement('article');
-        tile.className = 'bd-tile';
-        tile.innerHTML = `<header class="bd-head"><h2>${s.name}</h2><p>${s.note}</p></header>`;
-        const frame = document.createElement('iframe');
-        frame.className = 'frame';
-        frame.dataset.size = 'row';
-        frame.dataset.style = s.key;
-        frame.title = s.name;
-        tile.append(frame);
-        stack.append(tile);
-        frames.push(frame);
-      }
-      frames.forEach((f) => load(f, state.page));
+      load(state.page);
       render();
     </script>
   </body>
