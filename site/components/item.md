@@ -210,6 +210,30 @@ summary: 托盘小格里的一行：左边图标、头像或圆点，中间名�
 </ul>
 ```
 
+## 数值和变化量
+
+数值后面可以跟一个变化量 `<span data-part="delta">+12%</span>`：暖杏浅底的小块，和[指标格](components/stats.md)里的变化量同一个样式。变坏的写 `data-tone="rose"`（流失、延迟上升）；是好是坏由业务决定，不看正负号。
+
+```html preview
+<ul class="bd-tray">
+  <li class="bd-item">
+    <div><strong>小红书 · 种草笔记</strong><small>访客 → 下单</small></div>
+    <span data-part="end">4.8%</span>
+    <span data-part="delta">+0.6 pt</span>
+  </li>
+  <li class="bd-item">
+    <div><strong>搜索广告</strong><small>访客 → 下单</small></div>
+    <span data-part="end">3.1%</span>
+    <span data-part="delta">+0.2 pt</span>
+  </li>
+  <li class="bd-item">
+    <div><strong>短信召回</strong><small>访客 → 下单</small></div>
+    <span data-part="end">1.2%</span>
+    <span data-part="delta" data-tone="rose">−0.4 pt</span>
+  </li>
+</ul>
+```
+
 ## 可点的整行
 
 整行进入详情时用 `<a class="bd-item">` 或 `<button class="bd-item">`（托盘写成 `<div>`），末尾放 `<svg data-icon data-part="go">` 箭头。悬停时名称变成雾粉墨色、箭头右移 2px，小格不换底色。
@@ -299,6 +323,7 @@ summary: 托盘小格里的一行：左边图标、头像或圆点，中间名�
 | 左           | `<span data-part="icon" data-tone>`（32px，`data-size="lg"` 36px）、`bd-avatar`、`<span data-part="dot" data-tone>`、`<span data-part="index">`，或一个不带底色的 `<svg data-icon>` |
 | 中           | `<div><strong>名称</strong><small>说明</small></div>`；第一行也可以是 `<p>`（动态，`<b>` 强调）或 `<span>`（设置项）                                                                |
 | 右           | `<span data-part="end">` 等宽数值、`<time>`、`bd-pill`、`bd-progress`（96 宽）、按钮、`bd-switch`                                                                                   |
+| 右           | `<span data-part="delta">` 变化量，跟在数值后面；变坏的写 `data-tone="rose"`                                                                                                        |
 | 右           | `<svg data-icon data-part="go">` 进入箭头；`<span data-part="slot">` 按钮占位                                                                                                       |
 | `data-tone`  | 图标底、圆点：`blush` `sand` `rose`；不写是中性                                                                                                                                     |
 | `data-align` | `start`：多行条目顶部对齐；可换行的那一行写 `data-wrap`                                                                                                                             |

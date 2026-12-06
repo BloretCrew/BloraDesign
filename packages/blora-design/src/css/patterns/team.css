@@ -1186,13 +1186,6 @@
       }
     }
 
-    /* 核心候选：data-grow="fit" 的主从视图在单列时不再填满窗口，两栏上下排、各自固定高度内部滚动（切换不跳高） */
-    [data-pattern='inbox'] {
-      flex: none;
-      grid-template-rows: 400px 640px;
-      min-height: 0;
-    }
-
     [data-pattern='week-grid'] {
       > :is([data-part='days'], [data-part='allday'], [data-part='hours']) {
         display: none;

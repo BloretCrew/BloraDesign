@@ -149,6 +149,11 @@
     .bd-layout > [data-part='main'] > :nth-last-child(1 of :not([hidden])) {
       --bd-corner-br: var(--bd-radius-tile);
     }
+
+    /* 主栏最后是一行拼图时，外角落在拼图最后一格上 */
+    .bd-layout > [data-part='main'] > .bd-mosaic:nth-last-child(1 of :not([hidden])) > :last-child {
+      --bd-corner-br: var(--bd-radius-tile);
+    }
   }
 
   @media (max-width: 900px) {
@@ -161,6 +166,21 @@
     .bd-layout > .bd-nav {
       position: relative;
       top: auto;
+    }
+
+    /* 导航条移到上面：它占上面两个外角；主栏第一格的右上角变成缝角，最后一格的左下角是外角
+       （最后是一行多列拼图时，左下角属于它最后一行的第一格，由页面按列数指定） */
+    .bd-layout > .bd-nav {
+      --bd-corner-tr: var(--bd-radius-tile);
+      --bd-corner-bl: var(--bd-radius-seam);
+    }
+
+    .bd-layout > .bd-nav + [data-part='main'] > :nth-child(1 of :not([hidden])) {
+      --bd-corner-tr: var(--bd-radius-seam);
+    }
+
+    .bd-layout > [data-part='main'] > :nth-last-child(1 of :not([hidden])):not(.bd-mosaic) {
+      --bd-corner-bl: var(--bd-radius-tile);
     }
   }
 

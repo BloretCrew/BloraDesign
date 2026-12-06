@@ -79,7 +79,7 @@ summary: 凹槽底的容器，里面每个直接子元素是一个白色小格�
 
 ## 横排短块
 
-只装短小块（热门搜索词、筛选块）时写 `data-flow="wrap"`：小格横排、自动换行，每块 28 高；里面是 `<button>` 或 `<a>` 时，悬停变成雾粉浅底。
+只装短小块（热门搜索词、筛选块）时写 `data-flow="wrap"`：小格横排、自动换行，每块 28 高；里面是 `<button>` 或 `<a>` 时，悬停变成雾粉浅底。块可以按下（多选筛选）或单选（时间段）时，见[选择块](components/chips.md)。
 
 ```html preview
 <div class="bd-tray" data-flow="wrap">
@@ -126,7 +126,7 @@ summary: 凹槽底的容器，里面每个直接子元素是一个白色小格�
 
 ## 可选中的小格
 
-小格写成 `role="option"`（外层 `role="listbox"`），或者是包着复选框的 `<label>` 时，整格可点：悬停浮起一点，选中的小格整格雾粉浅底、去掉投影。选中状态由业务写 `aria-selected`，复选框是勾选状态本身。
+小格写成 `role="option"`（外层 `role="listbox"`），或者是包着复选框的 `<label>` 时，整格可点：悬停浮起一点，选中的小格整格雾粉浅底、去掉投影。选中状态由业务写 `aria-selected`，复选框是勾选状态本身。每格是一个带价格、说明的选项（套餐、方案）时，见[选项卡片](components/cards.md)。
 
 ```html preview
 <div class="bd-tray" role="listbox" aria-label="通知渠道">

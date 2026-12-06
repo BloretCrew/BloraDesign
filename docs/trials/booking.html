@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>会议室预订 · Blora 办公</title>
+    <link rel="stylesheet" href="../../packages/blora-design/dist/blora.css" />
+    <script type="module" src="../../packages/blora-design/dist/blora.js"></script>
+  </head>
+  <body>
+    <svg hidden>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <path d="M8 2v4" />
+        <path d="M16 2v4" />
+        <rect width="18" height="18" x="3" y="4" rx="2" />
+        <path d="M3 10h18" />
+      </symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24">
+        <rect width="20" height="14" x="2" y="3" rx="2" />
+        <path d="M12 17v4" />
+        <path d="M8 21h8" />
+      </symbol>
+      <symbol id="i-square" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+      </symbol>
+      <symbol id="i-video" viewBox="0 0 24 24">
+        <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
+        <rect width="14" height="12" x="2" y="6" rx="2" />
+      </symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24">
+        <path
+          d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"
+        />
+        <path d="M16 9a5 5 0 0 1 0 6" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 6v6l4 2" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5" />
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+        />
+      </symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M9 3v18" />
+        <path d="m16 15-3-3 3-3" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <path d="M3 12h.01" />
+        <path d="M3 18h.01" />
+        <path d="M3 6h.01" />
+        <path d="M8 12h13" />
+        <path d="M8 18h13" />
+        <path d="M8 6h13" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24">
+        <path
+          d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+        />
+      </symbol>
+      <symbol id="i-building" viewBox="0 0 24 24">
+        <rect width="16" height="20" x="4" y="2" rx="2" />
+        <path d="M9 22v-4h6v4" />
+        <path
+          d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"
+        />
+      </symbol>
+    </svg>
+
+    <div class="bd-app">
+      <nav class="bd-rail" aria-label="主导航">
+        <a data-part="brand" href="#">
+          <span data-part="logo">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle
+                cx="10"
+                cy="10"
+                r="7"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-dasharray="34.98 9"
+                stroke-linecap="round"
+                transform="rotate(-4 10 10)"
+              />
+              <circle cx="10" cy="10" r="2.6" fill="currentColor" />
+              <circle cx="15.5" cy="5.2" r="1.8" fill="currentColor" />
+            </svg>
+          </span>
+          <span>Blora 办公</span>
+        </a>
+        <p data-part="section">园区</p>
+        <button type="button" aria-current="page" data-scene-link="book">
+          <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-calendar" />
+          </svg>
+          <span>预订会议室</span>
+        </button>
+        <button type="button" data-scene-link="mine">
+          <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-list" />
+          </svg>
+          <span>我的预订</span>
+          <span data-part="count" id="mine-count">3</span>
+        </button>
+      </nav>
+
+      <main class="bd-page">
+        <header class="bd-topbar">
+          <nav class="bd-breadcrumb" aria-label="位置">
+            <a href="#">3 号楼</a>
+            <span aria-current="page" id="crumb">会议室预订</span>
+          </nav>
+          <div data-part="end">
+            <button
+              type="button"
+              class="bd-button"
+              data-shape="icon"
+              data-bd-display="theme"
+              aria-label="深色模式"
+              data-tip="深色模式"
+            >
+              <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#i-moon" />
+              </svg>
+              <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#i-sun" />
+              </svg>
+            </button>
+            <span class="bd-avatar" data-tone="sand">RH</span>
+          </div>
+        </header>
+
+        <!-- 场景一：预订 -->
+        <div data-part="view" data-scene="book">
+          <header class="bd-tile" data-variant="page">
+            <p data-part="eyebrow">Rooms</p>
+            <h1>会议室预订</h1>
+            <p>3 号楼 · 周五 12 月 4 日，9 间会议室，可预订 6 间</p>
+          </header>
+
+          <section class="bd-mosaic" data-cols="1">
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>筛选</h2>
+                <p>选好时间和需求</p>
+              </header>
+              <div class="bd-form">
+                <div class="bd-field">
+                  <span data-part="label">日期</span>
+                  <div class="bd-date" data-mode="single" data-value="2026-12-04">
+                    <button type="button" data-part="trigger" aria-label="预订日期">
+                      <span data-part="value">
+                        <svg
+                          data-icon
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <use href="#i-calendar" />
+                        </svg>
+                        <span data-part="text">2026-12-04</span>
+                      </span>
+                    </button>
+                    <div data-part="panel" popover></div>
+                    <input type="hidden" name="date" value="2026-12-04" />
+                  </div>
+                </div>
+                <div class="bd-field">
+                  <span data-part="label">开始</span>
+                  <div class="bd-select">
+                    <button type="button" data-part="trigger" aria-label="开始时间">
+                      <span data-part="value">14:00</span>
+                      <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-chevron-down" />
+                      </svg>
+                    </button>
+                    <div data-part="panel" popover>
+                      <div role="listbox" aria-label="开始时间">
+                        <div role="option" data-value="09:00">09:00</div>
+                        <div role="option" data-value="10:00">10:00</div>
+                        <div role="option" data-value="11:00">11:00</div>
+                        <div role="option" data-value="12:00">12:00</div>
+                        <div role="option" data-value="13:00">13:00</div>
+                        <div role="option" data-value="14:00" aria-selected="true">14:00</div>
+                        <div role="option" data-value="15:00">15:00</div>
+                        <div role="option" data-value="16:00">16:00</div>
+                        <div role="option" data-value="17:00">17:00</div>
+                      </div>
+                    </div>
+                    <input type="hidden" name="start" value="14:00" />
+                  </div>
+                </div>
+                <div class="bd-field">
+                  <span data-part="label">结束</span>
+                  <div class="bd-select">
+                    <button type="button" data-part="trigger" aria-label="结束时间">
+                      <span data-part="value">15:00</span>
+                      <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-chevron-down" />
+                      </svg>
+                    </button>
+                    <div data-part="panel" popover>
+                      <div role="listbox" aria-label="结束时间">
+                        <div role="option" data-value="10:00">10:00</div>
+                        <div role="option" data-value="11:00">11:00</div>
+                        <div role="option" data-value="12:00">12:00</div>
+                        <div role="option" data-value="13:00">13:00</div>
+                        <div role="option" data-value="14:00">14:00</div>
+                        <div role="option" data-value="15:00" aria-selected="true">15:00</div>
+                        <div role="option" data-value="16:00">16:00</div>
+                        <div role="option" data-value="17:00">17:00</div>
+                        <div role="option" data-value="18:00">18:00</div>
+                      </div>
+                    </div>
+                    <input type="hidden" name="end" value="15:00" />
+                  </div>
+                </div>
+                <div class="bd-field">
+                  <span data-part="label">人数</span>
+                  <div class="bd-stepper" id="people-stepper">
+                    <button type="button" data-part="dec" aria-label="减少人数">
+                      <svg data-icon width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14" />
+                      </svg>
+                    </button>
+                    <span
+                      data-part="value"
+                      aria-label="人数"
+                      aria-valuenow="4"
+                      aria-valuemin="1"
+                      aria-valuemax="30"
+                      >4</span
+                    >
+                    <button type="button" data-part="inc" aria-label="增加人数">
+                      <svg data-icon width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14" />
+                        <path d="M12 5v14" />
+                      </svg>
+                    </button>
+                    <input type="hidden" name="people" value="4" />
+                  </div>
+                </div>
+                <div class="bd-field">
+                  <span data-part="label">设备</span>
+                  <ul
+                    class="bd-list"
+                    role="listbox"
+                    aria-multiselectable="true"
+                    aria-label="需要的设备"
+                    id="equip-list"
+                  >
+                    <li role="option" data-value="投影" aria-selected="false">
+                      <span>投影</span>
+                      <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-check" />
+                      </svg>
+                    </li>
+                    <li role="option" data-value="白板" aria-selected="false">
+                      <span>白板</span>
+                      <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-check" />
+                      </svg>
+                    </li>
+                    <li role="option" data-value="视频会议" aria-selected="false">
+                      <span>视频会议</span>
+                      <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-check" />
+                      </svg>
+                    </li>
+                    <li role="option" data-value="音响" aria-selected="false">
+                      <span>音响</span>
+                      <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-check" />
+                      </svg>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="bd-mosaic" data-cols="1">
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>会议室</h2>
+                <p id="room-count">6 间可选</p>
+              </header>
+              <ul class="bd-tray" id="room-list">
+                <li class="bd-item" data-capacity="6" data-equip="投影 白板" data-room="云杉">
+                  <span data-part="icon">
+                    <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-square" />
+                    </svg>
+                  </span>
+                  <div><strong>云杉</strong><small>3 层 · 6 人 · 投影、白板</small></div>
+                  <span data-part="end">
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-monitor" />
+                    </svg>
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-square" />
+                    </svg>
+                  </span>
+                  <span class="bd-pill" data-tone="sand" data-dot>空闲</span>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="primary"
+                    data-size="sm"
+                    data-book="云杉"
+                  >
+                    预订
+                  </button>
+                </li>
+                <li class="bd-item" data-capacity="12" data-equip="投影 视频会议" data-room="银杏">
+                  <span data-part="icon">
+                    <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-square" />
+                    </svg>
+                  </span>
+                  <div><strong>银杏</strong><small>3 层 · 12 人 · 投影、视频会议</small></div>
+                  <span data-part="end">
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-monitor" />
+                    </svg>
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-video" />
+                    </svg>
+                  </span>
+                  <span class="bd-pill" data-tone="rose" data-dot>已占用</span>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="primary"
+                    data-size="sm"
+                    data-book="银杏"
+                    disabled
+                  >
+                    预订
+                  </button>
+                </li>
+                <li class="bd-item" data-capacity="4" data-equip="白板" data-room="海棠">
+                  <span data-part="icon">
+                    <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-square" />
+                    </svg>
+                  </span>
+                  <div><strong>海棠</strong><small>3 层 · 4 人 · 白板</small></div>
+                  <span data-part="end">
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-square" />
+                    </svg>
+                  </span>
+                  <span class="bd-pill" data-tone="sand" data-dot>空闲</span>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="primary"
+                    data-size="sm"
+                    data-book="海棠"
+                  >
+                    预订
+                  </button>
+                </li>
+                <li
+                  class="bd-item"
+                  data-capacity="20"
+                  data-equip="投影 视频会议 音响"
+                  data-room="竹林"
+                >
+                  <span data-part="icon">
+                    <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-building" />
+                    </svg>
+                  </span>
+                  <div><strong>竹林</strong><small>5 层 · 20 人 · 投影、视频会议、音响</small></div>
+                  <span data-part="end">
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-monitor" />
+                    </svg>
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-video" />
+                    </svg>
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-volume" />
+                    </svg>
+                  </span>
+                  <span class="bd-pill" data-tone="sand" data-dot>空闲</span>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="primary"
+                    data-size="sm"
+                    data-book="竹林"
+                  >
+                    预订
+                  </button>
+                </li>
+                <li class="bd-item" data-capacity="8" data-equip="视频会议 白板" data-room="槐树">
+                  <span data-part="icon">
+                    <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-building" />
+                    </svg>
+                  </span>
+                  <div><strong>槐树</strong><small>8 层 · 8 人 · 视频会议、白板</small></div>
+                  <span data-part="end">
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-video" />
+                    </svg>
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-square" />
+                    </svg>
+                  </span>
+                  <span class="bd-pill" data-tone="rose" data-dot>已占用</span>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="primary"
+                    data-size="sm"
+                    data-book="槐树"
+                    disabled
+                  >
+                    预订
+                  </button>
+                </li>
+                <li
+                  class="bd-item"
+                  data-capacity="10"
+                  data-equip="投影 白板 视频会议"
+                  data-room="桂花"
+                >
+                  <span data-part="icon">
+                    <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-building" />
+                    </svg>
+                  </span>
+                  <div><strong>桂花</strong><small>8 层 · 10 人 · 投影、白板、视频会议</small></div>
+                  <span data-part="end">
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-monitor" />
+                    </svg>
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-square" />
+                    </svg>
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-video" />
+                    </svg>
+                  </span>
+                  <span class="bd-pill" data-tone="sand" data-dot>空闲</span>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="primary"
+                    data-size="sm"
+                    data-book="桂花"
+                  >
+                    预订
+                  </button>
+                </li>
+              </ul>
+              <div class="bd-empty" id="room-empty" hidden>
+                <span data-part="icon">
+                  <svg data-icon width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-calendar" />
+                  </svg>
+                </span>
+                <p>没有符合条件的会议室，减少人数或去掉一项设备试试。</p>
+              </div>
+            </article>
+          </section>
+
+          <section class="bd-mosaic" data-cols="1">
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>今日可用时段</h2>
+                <p id="strip-day">2026-12-04 · 9:00–18:00，红色为已占用</p>
+              </header>
+              <section data-part="group">
+                <header>云杉 · 6 人</header>
+                <div class="bd-tray" data-flow="wrap">
+                  <span class="bd-pill">9</span><span class="bd-pill" data-tone="rose">10</span
+                  ><span class="bd-pill" data-tone="rose">11</span><span class="bd-pill">12</span
+                  ><span class="bd-pill">13</span><span class="bd-pill">14</span
+                  ><span class="bd-pill">15</span><span class="bd-pill">16</span
+                  ><span class="bd-pill">17</span>
+                </div>
+              </section>
+              <section data-part="group">
+                <header>银杏 · 12 人</header>
+                <div class="bd-tray" data-flow="wrap">
+                  <span class="bd-pill" data-tone="rose">9</span
+                  ><span class="bd-pill" data-tone="rose">10</span><span class="bd-pill">11</span
+                  ><span class="bd-pill">12</span><span class="bd-pill">13</span
+                  ><span class="bd-pill" data-tone="rose">14</span><span class="bd-pill">15</span
+                  ><span class="bd-pill">16</span><span class="bd-pill">17</span>
+                </div>
+              </section>
+              <section data-part="group">
+                <header>海棠 · 4 人</header>
+                <div class="bd-tray" data-flow="wrap">
+                  <span class="bd-pill">9</span><span class="bd-pill">10</span
+                  ><span class="bd-pill">11</span><span class="bd-pill">12</span
+                  ><span class="bd-pill">13</span><span class="bd-pill">14</span
+                  ><span class="bd-pill">15</span><span class="bd-pill">16</span
+                  ><span class="bd-pill">17</span>
+                </div>
+              </section>
+              <section data-part="group">
+                <header>竹林 · 20 人</header>
+                <div class="bd-tray" data-flow="wrap">
+                  <span class="bd-pill">9</span><span class="bd-pill">10</span
+                  ><span class="bd-pill">11</span><span class="bd-pill">12</span
+                  ><span class="bd-pill" data-tone="rose">13</span
+                  ><span class="bd-pill" data-tone="rose">14</span
+                  ><span class="bd-pill" data-tone="rose">15</span
+                  ><span class="bd-pill" data-tone="rose">16</span><span class="bd-pill">17</span>
+                </div>
+              </section>
+              <section data-part="group">
+                <header>槐树 · 8 人</header>
+                <div class="bd-tray" data-flow="wrap">
+                  <span class="bd-pill">9</span><span class="bd-pill">10</span
+                  ><span class="bd-pill">11</span><span class="bd-pill">12</span
+                  ><span class="bd-pill">13</span><span class="bd-pill" data-tone="rose">14</span
+                  ><span class="bd-pill" data-tone="rose">15</span
+                  ><span class="bd-pill" data-tone="rose">16</span><span class="bd-pill">17</span>
+                </div>
+              </section>
+              <section data-part="group">
+                <header>桂花 · 10 人</header>
+                <div class="bd-tray" data-flow="wrap">
+                  <span class="bd-pill" data-tone="rose">9</span><span class="bd-pill">10</span
+                  ><span class="bd-pill">11</span><span class="bd-pill">12</span
+                  ><span class="bd-pill">13</span><span class="bd-pill">14</span
+                  ><span class="bd-pill">15</span><span class="bd-pill">16</span
+                  ><span class="bd-pill" data-tone="rose">17</span>
+                </div>
+              </section>
+            </article>
+          </section>
+        </div>
+
+        <!-- 场景二：我的预订 -->
+        <div data-part="view" data-scene="mine" hidden>
+          <header class="bd-tile" data-variant="page">
+            <p data-part="eyebrow">Bookings</p>
+            <h1>我的预订</h1>
+            <p>你发起或参加的会议室预订</p>
+          </header>
+
+          <section class="bd-mosaic" data-cols="1">
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>预订列表</h2>
+                <p>按开始时间排列</p>
+                <div data-part="end">
+                  <div class="bd-segmented" role="radiogroup" aria-label="预订范围" id="mine-range">
+                    <button type="button" role="radio" aria-checked="true" data-value="upcoming">
+                      即将开始
+                    </button>
+                    <button type="button" role="radio" aria-checked="false" data-value="ended">
+                      已结束
+                    </button>
+                  </div>
+                </div>
+              </header>
+
+              <ul class="bd-tray" id="upcoming-list">
+                <li class="bd-item">
+                  <span data-part="icon">
+                    <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-calendar" />
+                    </svg>
+                  </span>
+                  <div><strong>云杉</strong><small>今天 14:00–15:00 · 3 层</small></div>
+                  <span
+                    ><span class="bd-avatar" data-size="sm" data-tone="sand">RH</span
+                    ><span class="bd-avatar" data-size="sm" data-tone="blush">LZ</span
+                    ><span class="bd-avatar" data-size="sm" data-tone="rose">SQ</span
+                    ><span class="bd-avatar" data-size="sm">CY</span></span
+                  >
+                  <span class="bd-pill" data-tone="sand" data-dot>已确认</span>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="ghost"
+                    data-size="sm"
+                    data-edit="云杉"
+                  >
+                    修改
+                  </button>
+                  <div class="bd-popconfirm" data-align="end" data-popconfirm-demo="cancel-1">
+                    <button
+                      type="button"
+                      class="bd-button"
+                      data-variant="rose"
+                      data-size="sm"
+                      data-part="trigger"
+                    >
+                      取消
+                    </button>
+                    <div data-part="panel" popover>
+                      <p data-part="title">取消云杉的预订？</p>
+                      <p data-part="desc">取消后其他同事可以立即预订这个时段。</p>
+                      <div data-part="actions">
+                        <button type="button" class="bd-button" data-size="sm" data-part="cancel">
+                          保留
+                        </button>
+                        <button
+                          type="button"
+                          class="bd-button"
+                          data-variant="rose"
+                          data-size="sm"
+                          data-part="confirm"
+                        >
+                          取消预订
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+                <li class="bd-item">
+                  <span data-part="icon">
+                    <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-calendar" />
+                    </svg>
+                  </span>
+                  <div><strong>海棠</strong><small>今天 16:00–17:30 · 3 层</small></div>
+                  <span
+                    ><span class="bd-avatar" data-size="sm" data-tone="blush">林</span
+                    ><span class="bd-avatar" data-size="sm">陈</span
+                    ><span data-part="more">+1</span></span
+                  >
+                  <span class="bd-pill" data-tone="blush" data-dot>待确认</span>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="ghost"
+                    data-size="sm"
+                    data-edit="海棠"
+                  >
+                    修改
+                  </button>
+                  <div class="bd-popconfirm" data-align="end" data-popconfirm-demo="cancel-2">
+                    <button
+                      type="button"
+                      class="bd-button"
+                      data-variant="rose"
+                      data-size="sm"
+                      data-part="trigger"
+                    >
+                      取消
+                    </button>
+                    <div data-part="panel" popover>
+                      <p data-part="title">取消海棠的预订？</p>
+                      <p data-part="desc">取消后其他同事可以立即预订这个时段。</p>
+                      <div data-part="actions">
+                        <button type="button" class="bd-button" data-size="sm" data-part="cancel">
+                          保留
+                        </button>
+                        <button
+                          type="button"
+                          class="bd-button"
+                          data-variant="rose"
+                          data-size="sm"
+                          data-part="confirm"
+                        >
+                          取消预订
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+                <li class="bd-item">
+                  <span data-part="icon">
+                    <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-calendar" />
+                    </svg>
+                  </span>
+                  <div><strong>竹林</strong><small>下周一 10:00–11:00 · 5 层</small></div>
+                  <span
+                    ><span class="bd-avatar" data-size="sm" data-tone="sand">RH</span
+                    ><span class="bd-avatar" data-size="sm">宋</span></span
+                  >
+                  <span class="bd-pill" data-tone="sand" data-dot>已确认</span>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="ghost"
+                    data-size="sm"
+                    data-edit="竹林"
+                  >
+                    修改
+                  </button>
+                  <div class="bd-popconfirm" data-align="end" data-popconfirm-demo="cancel-3">
+                    <button
+                      type="button"
+                      class="bd-button"
+                      data-variant="rose"
+                      data-size="sm"
+                      data-part="trigger"
+                    >
+                      取消
+                    </button>
+                    <div data-part="panel" popover>
+                      <p data-part="title">取消竹林的预订？</p>
+                      <p data-part="desc">取消后其他同事可以立即预订这个时段。</p>
+                      <div data-part="actions">
+                        <button type="button" class="bd-button" data-size="sm" data-part="cancel">
+                          保留
+                        </button>
+                        <button
+                          type="button"
+                          class="bd-button"
+                          data-variant="rose"
+                          data-size="sm"
+                          data-part="confirm"
+                        >
+                          取消预订
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="bd-empty" id="ended-empty" hidden>
+                <span data-part="icon">
+                  <svg data-icon width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-clock" />
+                  </svg>
+                </span>
+                <p>还没有已结束的预订</p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="bd-modal" id="book-dialog" aria-labelledby="book-title">
+      <header>
+        <div>
+          <h2 id="book-title">预订会议室</h2>
+          <p id="book-desc"></p>
+        </div>
+        <button type="button" data-part="close" aria-label="关闭">
+          <svg data-icon width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </header>
+      <form class="bd-form" id="book-form" novalidate>
+        <div class="bd-field" data-span="full">
+          <label data-part="label" for="book-topic">会议主题</label>
+          <input class="bd-input" id="book-topic" name="topic" placeholder="例如 Q4 复盘会" />
+        </div>
+        <div class="bd-field" data-span="full">
+          <span data-part="label">参会人</span>
+          <div class="bd-select" data-placeholder="选择参会人">
+            <button type="button" data-part="trigger" aria-label="参会人">
+              <span data-part="value"></span>
+              <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#i-chevron-down" />
+              </svg>
+            </button>
+            <div data-part="panel" popover>
+              <input data-part="search" placeholder="搜索姓名或邮箱" aria-label="搜索参会人" />
+              <div role="listbox" aria-multiselectable="true" aria-label="参会人">
+                <div role="option" data-value="rhedar" aria-selected="true">Rhedar</div>
+                <div role="option" data-value="林舟" aria-selected="true">林舟</div>
+                <div role="option" data-value="宋晴">宋晴</div>
+                <div role="option" data-value="陈宇">陈宇</div>
+                <div role="option" data-value="何淼">何淼</div>
+              </div>
+              <p data-part="empty">没有匹配的成员</p>
+            </div>
+            <input type="hidden" name="attendees" value="rhedar,林舟" />
+          </div>
+        </div>
+        <div class="bd-field" data-span="full">
+          <label data-part="label" for="book-note">备注</label>
+          <textarea
+            class="bd-textarea"
+            id="book-note"
+            name="note"
+            rows="3"
+            placeholder="选填，例如需要提前打开投影"
+          ></textarea>
+        </div>
+        <div class="bd-field" data-span="full">
+          <span data-part="label">重复</span>
+          <ul class="bd-tray">
+            <li class="bd-item">
+              <div><strong>每周重复</strong><small>同一时间，连续 4 周</small></div>
+              <span data-part="end">
+                <button
+                  type="button"
+                  class="bd-switch"
+                  role="switch"
+                  aria-checked="false"
+                  aria-label="每周重复"
+                  id="repeat-switch"
+                ></button>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </form>
+      <footer>
+        <button type="button" class="bd-button" data-part="close">取消</button>
+        <button type="button" class="bd-button" data-variant="primary" id="book-submit">
+          确认预订
+        </button>
+      </footer>
+    </dialog>
+
+    <script type="module">
+      import { toast } from '../../packages/blora-design/dist/blora.js';
+
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+      // 场景切换
+      const links = $$('[data-scene-link]');
+      const views = $$('[data-part="view"]');
+      const crumb = $('#crumb');
+      const crumbText = { book: '会议室预订', mine: '我的预订' };
+      links.forEach((link) =>
+        link.addEventListener('click', () => {
+          const scene = link.dataset.sceneLink;
+          views.forEach((view) => (view.hidden = view.dataset.scene !== scene));
+          links.forEach((item) =>
+            item === link
+              ? item.setAttribute('aria-current', 'page')
+              : item.removeAttribute('aria-current'),
+          );
+          crumb.textContent = crumbText[scene];
+        }),
+      );
+
+      // 筛选：人数和设备
+      let people = 4;
+      const applyFilter = () => {
+        const selected = $$('#equip-list [aria-selected="true"]').map((o) => o.dataset.value);
+        let visible = 0;
+        $$('#room-list > li').forEach((li) => {
+          const equip = li.dataset.equip.split(' ');
+          const fits =
+            Number(li.dataset.capacity) >= people && selected.every((e) => equip.includes(e));
+          li.hidden = !fits;
+          if (fits) visible++;
+        });
+        $('#room-count').textContent = `${visible} 间符合条件`;
+        $('#room-empty').hidden = visible > 0;
+      };
+
+      $('#people-stepper').addEventListener('bd-change', (e) => {
+        people = e.detail.value;
+        applyFilter();
+      });
+      $('#equip-list').addEventListener('bd-change', () => setTimeout(applyFilter, 0));
+
+      $('.bd-date').addEventListener('bd-change', (e) => {
+        $('#strip-day').textContent = `${e.detail.value} · 9:00–18:00，红色为已占用`;
+      });
+
+      // 预订弹窗
+      const dialog = $('#book-dialog');
+      const openBook = ({ room, mode }) => {
+        const start = $('[aria-label="开始时间"]')
+          .closest('.bd-select')
+          .querySelector('input').value;
+        const end = $('[aria-label="结束时间"]').closest('.bd-select').querySelector('input').value;
+        $('#book-title').textContent = mode === 'edit' ? `修改 ${room} 的预订` : `预订 ${room}`;
+        $('#book-desc').textContent = `周五 12 月 4 日 ${start}–${end}`;
+        dialog.dataset.room = room;
+        dialog.showModal();
+      };
+
+      $$('[data-book]').forEach((btn) =>
+        btn.addEventListener('click', () => openBook({ room: btn.dataset.book, mode: 'new' })),
+      );
+      $$('[data-edit]').forEach((btn) =>
+        btn.addEventListener('click', () => openBook({ room: btn.dataset.edit, mode: 'edit' })),
+      );
+
+      $('#book-submit').addEventListener('click', () => {
+        const room = dialog.dataset.room;
+        const topic = $('#book-topic').value.trim() || '未命名会议';
+        const repeat = $('#repeat-switch').getAttribute('aria-checked') === 'true';
+        dialog.close();
+        toast(`已预订 ${room}：${topic}${repeat ? '，每周重复 4 次' : ''}`);
+      });
+
+      // 我的预订：范围切换
+      const range = $('#mine-range');
+      range.addEventListener('bd-change', (e) => {
+        const ended = e.detail.value === 'ended';
+        $('#upcoming-list').hidden = ended;
+        $('#ended-empty').hidden = !ended;
+      });
+
+      // 我的预订：取消
+      const upcoming = $('#upcoming-list');
+      const updateCount = () => {
+        $('#mine-count').textContent = String(upcoming.querySelectorAll(':scope > li').length);
+      };
+      upcoming.addEventListener('bd-confirm', (e) => {
+        const item = e.target.closest('li');
+        const room = item.querySelector('strong').textContent;
+        item.remove();
+        updateCount();
+        toast(`已取消 ${room} 的预订`, { tone: 'rose' });
+      });
+    </script>
+  </body>
+</html>

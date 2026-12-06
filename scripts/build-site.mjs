@@ -42,6 +42,9 @@ const REPO = 'https://github.com/BloretCrew/BloraDesign';
 /* ------------------------------------------------------------------ 目录 */
 
 /** 组件分组和顺序（test/site.test.ts 核对它覆盖了全部组件） */
+/** 组件页标题里的写法：默认 bd-<文件名>；不是独立类名的（选择块、选项卡片）在 frontmatter 里写 code */
+const codeOf = (name, meta) => meta?.code ?? `bd-${name}`;
+
 export const GROUPS = [
   [
     '外壳与构图',
@@ -60,7 +63,7 @@ export const GROUPS = [
       'corner',
     ],
   ],
-  ['托盘与列表', ['tray', 'item', 'list', 'table']],
+  ['托盘与列表', ['tray', 'chips', 'cards', 'item', 'list', 'table']],
   ['数据展示', ['stats', 'spec', 'ring', 'progress', 'chart', 'legend']],
   ['按钮与小块', ['button', 'group', 'split', 'pill', 'tag', 'avatar', 'kbd']],
   [
@@ -631,12 +634,12 @@ export function build() {
     const prev = order[i - 1];
     const next = order[i + 1];
     const pager = `<nav class="bd-mosaic" data-cols="2" data-index="none" aria-label="上一个和下一个组件">
-  ${prev ? `<a class="bd-tile" href="${prev}.html"><p data-part="eyebrow">上一个</p><h2>${esc(docs.get(prev).meta.title)} <code>bd-${prev}</code></h2></a>` : '<span></span>'}
-  ${next ? `<a class="bd-tile" href="${next}.html"><p data-part="eyebrow">下一个</p><h2>${esc(docs.get(next).meta.title)} <code>bd-${next}</code></h2></a>` : '<span></span>'}
+  ${prev ? `<a class="bd-tile" href="${prev}.html"><p data-part="eyebrow">上一个</p><h2>${esc(docs.get(prev).meta.title)} <code>${esc(codeOf(prev, docs.get(prev).meta))}</code></h2></a>` : '<span></span>'}
+  ${next ? `<a class="bd-tile" href="${next}.html"><p data-part="eyebrow">下一个</p><h2>${esc(docs.get(next).meta.title)} <code>${esc(codeOf(next, docs.get(next).meta))}</code></h2></a>` : '<span></span>'}
 </nav>`;
     const group = GROUPS.find(([, n]) => n.includes(name))?.[0] ?? '';
     const page = shell({
-      title: `${meta.title} bd-${name}`,
+      title: `${meta.title} ${codeOf(name, meta)}`,
       description: meta.summary,
       depth: 1,
       active: 'components',
@@ -644,7 +647,7 @@ export function build() {
       body:
         pageHead({
           eyebrow: esc(group),
-          title: `${esc(meta.title)} <code>bd-${esc(name)}</code>`,
+          title: `${esc(meta.title)} <code>${esc(codeOf(name, meta))}</code>`,
           summary: inlineSummary(meta.summary ?? ''),
           end: `<a class="bd-button" data-variant="ghost" href="${name}.md">${icon('file-text', 14)}<span>Markdown</span></a>`,
         }) + withToc(toc, fixLinks(html + rules, 1) + pager),
@@ -673,7 +676,7 @@ export function build() {
       .filter((n) => docs.has(n))
       .map(
         (n) =>
-          `<a class="bd-item" href="${n}.html"><div><span>${esc(docs.get(n).meta.title)} <code>bd-${n}</code></span><small>${inlineSummary(docs.get(n).meta.summary ?? '').replace(/<\/?p>/g, '')}</small></div><span data-part="go">${icon('chevron-right', 14)}</span></a>`,
+          `<a class="bd-item" href="${n}.html"><div><span>${esc(docs.get(n).meta.title)} <code>${esc(codeOf(n, docs.get(n).meta))}</code></span><small>${inlineSummary(docs.get(n).meta.summary ?? '').replace(/<\/?p>/g, '')}</small></div><span data-part="go">${icon('chevron-right', 14)}</span></a>`,
       )
       .join('\n');
     return `<article class="bd-tile"><header class="bd-head"><h2>${esc(g)}</h2><p>${names.length} 个组件</p></header><nav class="bd-tray" aria-label="${esc(g)}">${rows}</nav></article>`;
@@ -789,7 +792,10 @@ function componentIndexMd(docs) {
       '',
       ...names
         .filter((n) => docs.has(n))
-        .map((n) => `- [${docs.get(n).meta.title} bd-${n}](${n}.md)：${docs.get(n).meta.summary}`),
+        .map(
+          (n) =>
+            `- [${docs.get(n).meta.title} ${codeOf(n, docs.get(n).meta)}](${n}.md)：${docs.get(n).meta.summary}`,
+        ),
       '',
     ]),
   ].join('\n');
@@ -884,7 +890,7 @@ export function buildLlms(docs, all, { base, design }) {
         .filter((n) => docs.has(n))
         .map(
           (n) =>
-            `- [${docs.get(n).meta.title} bd-${n}](${base}components/${n}.md)：${docs.get(n).meta.summary}`,
+            `- [${docs.get(n).meta.title} ${codeOf(n, docs.get(n).meta)}](${base}components/${n}.md)：${docs.get(n).meta.summary}`,
         ),
       '',
     ]),
@@ -925,7 +931,7 @@ export function buildLlms(docs, all, { base, design }) {
       '',
       `<!-- components/${n}.md -->`,
       '',
-      `# ${docs.get(n).meta.title} bd-${n}`,
+      `# ${docs.get(n).meta.title} ${codeOf(n, docs.get(n).meta)}`,
       '',
       `> ${docs.get(n).meta.summary}`,
       '',

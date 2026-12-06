@@ -15,6 +15,7 @@ import { registerForm } from './runtime/form';
 import { registerMenus } from './runtime/menu';
 import { registerNav } from './runtime/nav';
 import { registerPager } from './runtime/pager';
+import { registerPress } from './runtime/press';
 import { registerRail } from './runtime/rail';
 import { registerScroll, startPageScroll } from './runtime/scroll';
 import { registerSegmented } from './runtime/segmented';
@@ -44,6 +45,7 @@ if (typeof document !== 'undefined') {
   registerTree();
   registerSteps();
   registerForm();
+  registerPress();
   registerSelect();
   registerDate();
   registerData();

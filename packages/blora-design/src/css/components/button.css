@@ -3,7 +3,7 @@
  *   data-variant  primary 雾粉实心 | blush 次主 | sand 暖杏辅助 | surface 中性（默认）| elevated 浮起 | ghost 轻量 | rose 危险
  *   data-size     sm | lg
  *   data-shape    icon：只有图标，必须写 aria-label
- *   忙碌中写 aria-busy="true"；计数写 <span data-part="count">
+ *   忙碌中写 aria-busy="true"；计数写 <span data-part="count">；开关按钮写 aria-pressed，数量写 <data>
  */
 @layer bd.components {
   .bd-button {
@@ -116,6 +116,29 @@
 
   .bd-button[aria-busy='true'] {
     cursor: progress;
+  }
+
+  /* 开关按钮（表态、收藏、关注）：写 aria-pressed，按下时雾粉浅底；高对比模式加一圈外圈（平时透明）。
+     深浅色切换按钮也写 aria-pressed（表示深色），它只换图标，不画按下的底 */
+  .bd-button[aria-pressed='true']:not([data-bd-display]) {
+    --bd-button-bg: var(--bd-blush-soft);
+    --bd-button-bg-hover: var(--bd-blush-fill);
+    --bd-button-ink: var(--bd-blush-ink);
+    --bd-button-ink-hover: var(--bd-blush-ink);
+    --bd-button-shadow: var(--bd-shadow-ring);
+  }
+
+  /* 开关按钮里的数量（点赞数、收藏数）：<data value="14">14</data>，等宽数字，不另画底 */
+  .bd-button > data {
+    color: var(--bd-ink-tertiary);
+    font-family: var(--bd-font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bd-button[aria-pressed='true']:not([data-bd-display]) > data {
+    color: inherit;
   }
 
   /* 按钮里的计数 */

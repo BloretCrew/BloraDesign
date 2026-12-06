@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>订单管理 · Blora 商城后台</title>
+    <link rel="stylesheet" href="../../packages/blora-design/dist/blora.css" />
+    <script type="module" src="../../packages/blora-design/dist/blora.js"></script>
+  </head>
+  <body>
+    <!-- Lucide 图标（ISC License · lucide.dev） -->
+    <svg hidden>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <path d="M3 12h.01" />
+        <path d="M3 18h.01" />
+        <path d="M3 6h.01" />
+        <path d="M8 12h13" />
+        <path d="M8 18h13" />
+        <path d="M8 6h13" />
+      </symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24">
+        <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+        <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+        <path d="M12 17.5v-11" />
+      </symbol>
+      <symbol id="i-panel-left" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M9 3v18" />
+        <path d="m16 15-3-3 3-3" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+        />
+      </symbol>
+      <symbol id="i-rotate-ccw" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
+      </symbol>
+      <symbol id="i-package" viewBox="0 0 24 24">
+        <path
+          d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"
+        />
+        <path d="M12 22V12" />
+        <path d="m3.3 7 8.7 5 8.7-5" />
+        <path d="M7.5 4.27 16.5 9.4" />
+      </symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24">
+        <path
+          d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
+        />
+        <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <path d="M8 2v4" />
+        <path d="M16 2v4" />
+        <rect width="18" height="18" x="3" y="4" rx="2" />
+        <path d="M3 10h18" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <path d="m7 10 5 5 5-5" />
+        <path d="M12 15V3" />
+      </symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24">
+        <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+        <path d="M15 18H9" />
+        <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+        <circle cx="17" cy="18" r="2" />
+        <circle cx="7" cy="18" r="2" />
+      </symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6" />
+      </symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+    </svg>
+
+    <div class="bd-app">
+      <nav class="bd-rail" aria-label="主导航" data-bd-controlled>
+        <a data-part="brand" href="#list">
+          <span data-part="logo">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle
+                cx="10"
+                cy="10"
+                r="7"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-dasharray="34.98 9"
+                stroke-linecap="round"
+                transform="rotate(-4 10 10)"
+              />
+              <circle cx="10" cy="10" r="2.6" fill="currentColor" />
+              <circle cx="15.5" cy="5.2" r="1.8" fill="currentColor" />
+            </svg>
+          </span>
+          <span>Blora 商城</span>
+        </a>
+
+        <p data-part="section">订单</p>
+        <button type="button" data-go="list" aria-current="page">
+          <svg data-icon width="19" height="19" aria-hidden="true"><use href="#i-list" /></svg>
+          <span>订单列表</span>
+          <span data-part="count">128</span>
+        </button>
+        <button type="button" data-go="detail">
+          <svg data-icon width="19" height="19" aria-hidden="true"><use href="#i-receipt" /></svg>
+          <span>订单详情</span>
+        </button>
+
+        <div data-part="foot">
+          <div data-part="note">
+            <span>本月订单配额</span><data value="68">68%</data>
+            <div class="bd-progress" aria-label="本月订单配额" aria-valuenow="68"></div>
+          </div>
+          <button type="button" data-part="collapse" aria-expanded="true" aria-label="收起侧栏">
+            <svg data-icon width="19" height="19" aria-hidden="true">
+              <use href="#i-panel-left" />
+            </svg>
+            <span>收起侧栏</span>
+          </button>
+        </div>
+      </nav>
+
+      <main class="bd-page">
+        <header class="bd-topbar">
+          <nav class="bd-breadcrumb" aria-label="位置" id="crumbs">
+            <a href="#list">订单管理</a>
+            <span aria-current="page">订单列表</span>
+          </nav>
+          <div data-part="end">
+            <button
+              type="button"
+              class="bd-button"
+              data-shape="icon"
+              data-bd-display="theme"
+              aria-label="深色模式"
+              data-tip="深色模式"
+            >
+              <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-moon" /></svg>
+              <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-sun" /></svg>
+            </button>
+            <span class="bd-avatar" data-tone="sand">LZ</span>
+          </div>
+        </header>
+
+        <!-- 场景一：订单列表 -->
+        <div data-part="view" data-scene="list">
+          <header class="bd-tile" data-variant="page">
+            <p data-part="eyebrow">店铺 · 订单</p>
+            <h1>订单管理</h1>
+            <p>今天 14:20 更新 · 36 笔待发货，最早一笔已等待 3 小时</p>
+            <div data-part="end">
+              <button type="button" class="bd-button" data-variant="ghost">
+                <svg data-icon width="14" height="14" aria-hidden="true">
+                  <use href="#i-rotate-ccw" />
+                </svg>
+                <span>同步渠道</span>
+              </button>
+            </div>
+          </header>
+
+          <section class="bd-mosaic" data-cols="4">
+            <article class="bd-tile" data-variant="metric">
+              <p data-part="label">今日订单</p>
+              <span data-part="icon"
+                ><svg data-icon width="15" height="15" aria-hidden="true">
+                  <use href="#i-receipt" /></svg
+              ></span>
+              <p data-part="value">128</p>
+              <p data-part="foot"><span data-part="delta">+12</span>比昨日同时段</p>
+            </article>
+            <article class="bd-tile" data-variant="metric">
+              <p data-part="label">待发货</p>
+              <span data-part="icon" data-tone="blush"
+                ><svg data-icon width="15" height="15" aria-hidden="true">
+                  <use href="#i-package" /></svg
+              ></span>
+              <p data-part="value">36</p>
+              <p data-part="foot"><span data-part="delta">+5</span>比昨日同时段</p>
+            </article>
+            <article class="bd-tile" data-variant="metric">
+              <p data-part="label">退款中</p>
+              <span data-part="icon" data-tone="rose"
+                ><svg data-icon width="15" height="15" aria-hidden="true">
+                  <use href="#i-rotate-ccw" /></svg
+              ></span>
+              <p data-part="value">4</p>
+              <p data-part="foot"><span data-part="delta" data-tone="rose">+1</span>今日新增</p>
+            </article>
+            <article class="bd-tile" data-variant="metric">
+              <p data-part="label">成交额</p>
+              <span data-part="icon" data-tone="sand"
+                ><svg data-icon width="15" height="15" aria-hidden="true">
+                  <use href="#i-wallet" /></svg
+              ></span>
+              <p data-part="value">¥48,260</p>
+              <p data-part="foot"><span data-part="delta">↑ 8.2%</span>比昨日同时段</p>
+            </article>
+          </section>
+
+          <section class="bd-mosaic" data-cols="1">
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>订单列表</h2>
+                <p>按下单时间倒序</p>
+                <div data-part="end"><span data-part="tag">128 ORDERS</span></div>
+              </header>
+
+              <div class="bd-toolbar">
+                <label class="bd-input" data-part="search">
+                  <svg data-icon width="14" height="14" aria-hidden="true">
+                    <use href="#i-search" />
+                  </svg>
+                  <input placeholder="按订单号、买家或商品搜索" aria-label="搜索订单" />
+                </label>
+                <div class="bd-segmented" id="statusSeg" role="radiogroup" aria-label="订单状态">
+                  <button type="button" role="radio" aria-checked="true" data-value="all">
+                    全部<span data-part="count">128</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-value="ship">
+                    待发货<span data-part="count">36</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-value="transit">
+                    运输中<span data-part="count">52</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-value="signed">
+                    已签收<span data-part="count">31</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-value="refund">
+                    退款<span data-part="count">4</span>
+                  </button>
+                </div>
+                <span data-part="spacer"></span>
+                <div class="bd-select">
+                  <button type="button" data-part="trigger" aria-label="渠道">
+                    <span data-part="value">全部渠道</span>
+                    <svg data-icon width="14" height="14" aria-hidden="true">
+                      <use href="#i-chevron-right" />
+                    </svg>
+                  </button>
+                  <div data-part="panel" popover data-align="end">
+                    <div role="listbox" aria-label="渠道">
+                      <div role="option" data-value="all" aria-selected="true">全部渠道</div>
+                      <div role="option" data-value="tmall">天猫旗舰店</div>
+                      <div role="option" data-value="jd">京东自营</div>
+                      <div role="option" data-value="mini">小程序商城</div>
+                      <div role="option" data-value="douyin">抖音小店</div>
+                    </div>
+                  </div>
+                  <input type="hidden" name="channel" value="all" />
+                </div>
+                <div class="bd-date" data-mode="range" data-value="2026-11-20/2026-11-26">
+                  <button type="button" data-part="trigger" aria-label="下单时间">
+                    <span data-part="value">
+                      <svg data-icon width="15" height="15" aria-hidden="true">
+                        <use href="#i-calendar" />
+                      </svg>
+                      <span data-part="text">2026-11-20 → 11-26</span>
+                    </span>
+                  </button>
+                  <div data-part="panel" popover></div>
+                  <input type="hidden" name="range" value="2026-11-20/2026-11-26" />
+                </div>
+              </div>
+
+              <div class="bd-bulk" data-for="orders-table">
+                <span>已选择 <span data-part="count">0</span> 笔订单</span>
+                <span data-part="actions">
+                  <button type="button" class="bd-button" data-variant="elevated" data-bulk="ship">
+                    <svg data-icon width="14" height="14" aria-hidden="true">
+                      <use href="#i-truck" />
+                    </svg>
+                    <span>批量发货</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="elevated"
+                    data-bulk="export"
+                  >
+                    <svg data-icon width="14" height="14" aria-hidden="true">
+                      <use href="#i-download" />
+                    </svg>
+                    <span>导出</span>
+                  </button>
+                  <button type="button" class="bd-button" data-variant="ghost" data-part="clear">
+                    取消选择
+                  </button>
+                </span>
+              </div>
+
+              <table class="bd-table" id="orders-table" aria-label="订单">
+                <colgroup>
+                  <col style="width: 38px" />
+                  <col />
+                  <col style="width: 12%" data-hide="md" />
+                  <col style="width: 22%" data-hide="md" />
+                  <col style="width: 12%" />
+                  <col style="width: 14%" data-hide="sm" />
+                  <col style="width: 14%" />
+                  <col style="width: 46px" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" class="bd-checkbox" aria-label="全选" /></th>
+                    <th>订单</th>
+                    <th data-hide="md">买家</th>
+                    <th data-hide="md">商品</th>
+                    <th data-align="end">实付</th>
+                    <th data-hide="sm">渠道</th>
+                    <th>状态</th>
+                    <th><span hidden>查看</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-status="ship">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="bd-checkbox"
+                        aria-label="选择 ORD-20261126-0382"
+                      />
+                    </td>
+                    <td><strong>ORD-20261126-0382</strong><small>14:08 下单</small></td>
+                    <td data-hide="md">林小满</td>
+                    <td data-hide="md">云朵抱枕 ×2</td>
+                    <td data-align="end"><code>¥400.00</code></td>
+                    <td data-hide="sm">天猫旗舰店</td>
+                    <td><span class="bd-pill" data-tone="blush" data-dot>待发货</span></td>
+                    <td>
+                      <a href="#detail" data-part="go" aria-label="查看 ORD-20261126-0382">
+                        <svg data-icon width="14" height="14" aria-hidden="true">
+                          <use href="#i-chevron-right" />
+                        </svg>
+                      </a>
+                    </td>
+                  </tr>
+                  <tr data-status="ship">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="bd-checkbox"
+                        aria-label="选择 ORD-20261126-0379"
+                      />
+                    </td>
+                    <td><strong>ORD-20261126-0379</strong><small>13:52 下单</small></td>
+                    <td data-hide="md">周子墨</td>
+                    <td data-hide="md">手冲咖啡壶 ×1</td>
+                    <td data-align="end"><code>¥268.00</code></td>
+                    <td data-hide="sm">小程序商城</td>
+                    <td><span class="bd-pill" data-tone="blush" data-dot>待发货</span></td>
+                    <td>
+                      <a href="#detail" data-part="go" aria-label="查看 ORD-20261126-0379">
+                        <svg data-icon width="14" height="14" aria-hidden="true">
+                          <use href="#i-chevron-right" />
+                        </svg>
+                      </a>
+                    </td>
+                  </tr>
+                  <tr data-status="transit">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="bd-checkbox"
+                        aria-label="选择 ORD-20261126-0371"
+                      />
+                    </td>
+                    <td><strong>ORD-20261126-0371</strong><small>11:37 下单</small></td>
+                    <td data-hide="md">陈雨薇</td>
+                    <td data-hide="md">亚麻四件套 ×1</td>
+                    <td data-align="end"><code>¥589.00</code></td>
+                    <td data-hide="sm">京东自营</td>
+                    <td><span class="bd-pill" data-tone="blush" data-dot>运输中</span></td>
+                    <td>
+                      <a href="#detail" data-part="go" aria-label="查看 ORD-20261126-0371">
+                        <svg data-icon width="14" height="14" aria-hidden="true">
+                          <use href="#i-chevron-right" />
+                        </svg>
+                      </a>
+                    </td>
+                  </tr>
+                  <tr data-status="signed">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="bd-checkbox"
+                        aria-label="选择 ORD-20261126-0366"
+                      />
+                    </td>
+                    <td><strong>ORD-20261126-0366</strong><small>10:21 下单</small></td>
+                    <td data-hide="md">宋一鸣</td>
+                    <td data-hide="md">陶瓷马克杯 ×3</td>
+                    <td data-align="end"><code>¥147.00</code></td>
+                    <td data-hide="sm">抖音小店</td>
+                    <td><span class="bd-pill" data-tone="sand" data-dot>已签收</span></td>
+                    <td>
+                      <a href="#detail" data-part="go" aria-label="查看 ORD-20261126-0366">
+                        <svg data-icon width="14" height="14" aria-hidden="true">
+                          <use href="#i-chevron-right" />
+                        </svg>
+                      </a>
+                    </td>
+                  </tr>
+                  <tr data-status="refund">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="bd-checkbox"
+                        aria-label="选择 ORD-20261126-0358"
+                      />
+                    </td>
+                    <td><strong>ORD-20261126-0358</strong><small>昨天 21:06 下单</small></td>
+                    <td data-hide="md">何淼</td>
+                    <td data-hide="md">香薰蜡烛 ×2</td>
+                    <td data-align="end"><code>¥178.00</code></td>
+                    <td data-hide="sm">天猫旗舰店</td>
+                    <td><span class="bd-pill" data-dot>退款中</span></td>
+                    <td>
+                      <a href="#detail" data-part="go" aria-label="查看 ORD-20261126-0358">
+                        <svg data-icon width="14" height="14" aria-hidden="true">
+                          <use href="#i-chevron-right" />
+                        </svg>
+                      </a>
+                    </td>
+                  </tr>
+                  <tr data-status="transit">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="bd-checkbox"
+                        aria-label="选择 ORD-20261126-0352"
+                      />
+                    </td>
+                    <td><strong>ORD-20261126-0352</strong><small>09:44 下单</small></td>
+                    <td data-hide="md">林舟</td>
+                    <td data-hide="md">竹编收纳篮 ×1</td>
+                    <td data-align="end"><code>¥129.00</code></td>
+                    <td data-hide="sm">小程序商城</td>
+                    <td><span class="bd-pill" data-tone="blush" data-dot>运输中</span></td>
+                    <td>
+                      <a href="#detail" data-part="go" aria-label="查看 ORD-20261126-0352">
+                        <svg data-icon width="14" height="14" aria-hidden="true">
+                          <use href="#i-chevron-right" />
+                        </svg>
+                      </a>
+                    </td>
+                  </tr>
+                  <tr data-status="signed">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="bd-checkbox"
+                        aria-label="选择 ORD-20261126-0340"
+                      />
+                    </td>
+                    <td><strong>ORD-20261126-0340</strong><small>昨天 16:30 下单</small></td>
+                    <td data-hide="md">沈其</td>
+                    <td data-hide="md">无线充电器 ×1</td>
+                    <td data-align="end"><code>¥199.00</code></td>
+                    <td data-hide="sm">京东自营</td>
+                    <td><span class="bd-pill" data-tone="sand" data-dot>已签收</span></td>
+                    <td>
+                      <a href="#detail" data-part="go" aria-label="查看 ORD-20261126-0340">
+                        <svg data-icon width="14" height="14" aria-hidden="true">
+                          <use href="#i-chevron-right" />
+                        </svg>
+                      </a>
+                    </td>
+                  </tr>
+                  <tr data-status="refund">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="bd-checkbox"
+                        aria-label="选择 ORD-20261125-0331"
+                      />
+                    </td>
+                    <td><strong>ORD-20261125-0331</strong><small>11-25 18:02 下单</small></td>
+                    <td data-hide="md">宋晴</td>
+                    <td data-hide="md">羊毛毯 ×1</td>
+                    <td data-align="end"><code>¥326.00</code></td>
+                    <td data-hide="sm">抖音小店</td>
+                    <td><span class="bd-pill" data-dot>已退款</span></td>
+                    <td>
+                      <a href="#detail" data-part="go" aria-label="查看 ORD-20261125-0331">
+                        <svg data-icon width="14" height="14" aria-hidden="true">
+                          <use href="#i-chevron-right" />
+                        </svg>
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <footer data-part="foot">
+                <p>显示 1–8，共 128 笔</p>
+                <nav class="bd-pager" aria-label="订单分页">
+                  <button type="button" data-part="prev" aria-label="上一页" disabled>
+                    <svg data-icon width="13" height="13" aria-hidden="true">
+                      <use href="#i-chevron-left" />
+                    </svg>
+                  </button>
+                  <button type="button" aria-current="page">1</button>
+                  <button type="button">2</button>
+                  <button type="button">3</button>
+                  <button type="button">4</button>
+                  <span data-part="gap">…</span>
+                  <button type="button">16</button>
+                  <button type="button" data-part="next" aria-label="下一页">
+                    <svg data-icon width="13" height="13" aria-hidden="true">
+                      <use href="#i-chevron-right" />
+                    </svg>
+                  </button>
+                </nav>
+              </footer>
+            </article>
+          </section>
+        </div>
+
+        <!-- 场景二：订单详情 -->
+        <div data-part="view" data-scene="detail" hidden>
+          <header class="bd-tile" data-variant="page">
+            <p data-part="eyebrow">订单详情</p>
+            <h1>
+              <a
+                class="bd-button"
+                data-variant="ghost"
+                data-shape="icon"
+                data-size="sm"
+                href="#list"
+                aria-label="返回订单列表"
+              >
+                <svg data-icon width="14" height="14" aria-hidden="true">
+                  <use href="#i-chevron-left" />
+                </svg>
+              </a>
+              <span>ORD-20261126-0382</span>
+              <span class="bd-pill" data-tone="blush" data-dot id="detailStatus">待发货</span>
+            </h1>
+            <p>林小满 · 天猫旗舰店 · 2026-11-26 14:08 下单</p>
+            <div data-part="end">
+              <button
+                type="button"
+                class="bd-button"
+                data-variant="ghost"
+                data-bd-open="refund-modal"
+              >
+                <svg data-icon width="13" height="13" aria-hidden="true">
+                  <use href="#i-rotate-ccw" />
+                </svg>
+                <span>申请退款</span>
+              </button>
+              <button type="button" class="bd-button" data-variant="primary" id="shipBtn">
+                <svg data-icon width="13" height="13" aria-hidden="true">
+                  <use href="#i-truck" />
+                </svg>
+                <span>发货</span>
+              </button>
+            </div>
+          </header>
+
+          <section class="bd-mosaic" data-cols="1">
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>订单进度</h2>
+                <p id="stepNote">当前：待发货</p>
+                <div data-part="end"><span data-part="tag" id="stepTag">STEP 3 / 4</span></div>
+              </header>
+              <div class="bd-steps" id="orderSteps" data-bd-controlled>
+                <button type="button">
+                  <span data-part="title">下单</span><span data-part="desc">14:08</span>
+                </button>
+                <button type="button">
+                  <span data-part="title">付款</span><span data-part="desc">14:09 · 支付宝</span>
+                </button>
+                <button type="button" aria-current="step">
+                  <span data-part="title">发货</span><span data-part="desc">等待仓库出库</span>
+                </button>
+                <button type="button">
+                  <span data-part="title">签收</span><span data-part="desc">未开始</span>
+                </button>
+              </div>
+            </article>
+          </section>
+
+          <section
+            class="bd-mosaic"
+            data-cols="2"
+            style="--bd-columns: minmax(0, 1.6fr) minmax(0, 1fr)"
+          >
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>商品明细</h2>
+                <p>3 件商品 · 共 4 件</p>
+              </header>
+              <ul class="bd-tray">
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="blush">
+                    <svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-package" />
+                    </svg>
+                  </span>
+                  <div><strong>云朵抱枕</strong><small>米白 · 45 × 45 cm · 数量 2</small></div>
+                  <span data-part="end">¥316.00</span>
+                </li>
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="sand">
+                    <svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-package" />
+                    </svg>
+                  </span>
+                  <div><strong>手工陶瓷杯</strong><small>灰釉 · 350 ml · 数量 1</small></div>
+                  <span data-part="end">¥56.00</span>
+                </li>
+                <li class="bd-item">
+                  <span data-part="icon">
+                    <svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-package" />
+                    </svg>
+                  </span>
+                  <div><strong>木质书立</strong><small>胡桃木 · 数量 1</small></div>
+                  <span data-part="end">¥56.00</span>
+                </li>
+              </ul>
+            </article>
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>金额汇总</h2>
+                <p>含运费与优惠</p>
+              </header>
+              <dl class="bd-spec">
+                <div>
+                  <dt>商品金额</dt>
+                  <dd>¥428.00</dd>
+                </div>
+                <div>
+                  <dt>运费</dt>
+                  <dd>¥12.00</dd>
+                </div>
+                <div>
+                  <dt>优惠</dt>
+                  <dd>−¥40.00</dd>
+                </div>
+              </dl>
+              <footer data-part="foot">
+                <p>实付 ¥400.00</p>
+                <span data-part="tag">PAID</span>
+              </footer>
+            </article>
+          </section>
+
+          <section
+            class="bd-mosaic"
+            data-cols="2"
+            style="--bd-columns: minmax(0, 1fr) minmax(0, 1fr)"
+          >
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>收货信息</h2>
+                <p>顺丰标快 · 预计 11-28 送达</p>
+              </header>
+              <dl class="bd-spec">
+                <div>
+                  <dt>收货人</dt>
+                  <dd>林小满 · 138****2046</dd>
+                </div>
+                <div>
+                  <dt>地址</dt>
+                  <dd>上海市 浦东新区 张江路 88 弄 3 号 1203 室</dd>
+                </div>
+                <div>
+                  <dt>备注</dt>
+                  <dd>工作日送货，请勿放门口</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>物流记录</h2>
+                <p>仓库已接单</p>
+              </header>
+              <ol class="bd-tray">
+                <li class="bd-item" data-align="start">
+                  <span data-part="dot" data-tone="blush"></span>
+                  <div>
+                    <strong>仓库已接单</strong>
+                    <small data-wrap>拣货中，预计 16:00 前打包</small>
+                  </div>
+                  <time>14:20</time>
+                </li>
+                <li class="bd-item" data-align="start">
+                  <span data-part="dot" data-tone="sand"></span>
+                  <div>
+                    <strong>付款成功</strong>
+                    <small data-wrap>支付宝 · 实付 ¥400.00</small>
+                  </div>
+                  <time>14:09</time>
+                </li>
+                <li class="bd-item" data-align="start">
+                  <span data-part="dot"></span>
+                  <div>
+                    <strong>订单创建</strong>
+                    <small data-wrap>天猫旗舰店 · 2 件商品</small>
+                  </div>
+                  <time>14:08</time>
+                </li>
+              </ol>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- 退款弹窗 -->
+    <dialog class="bd-modal" id="refund-modal" aria-labelledby="refund-title">
+      <header>
+        <div>
+          <h2 id="refund-title">申请退款？</h2>
+          <p>退款金额 ¥400.00，原路退回买家支付账户</p>
+        </div>
+        <button type="button" data-part="close" aria-label="关闭">
+          <svg data-icon width="12" height="12" aria-hidden="true"><use href="#i-x" /></svg>
+        </button>
+      </header>
+      <form class="bd-form" id="refund-form" novalidate>
+        <div class="bd-field" data-span="full">
+          <span data-part="label">退款方式</span>
+          <div class="bd-segmented" role="radiogroup" aria-label="退款方式">
+            <button type="button" role="radio" aria-checked="true">仅退款</button>
+            <button type="button" role="radio" aria-checked="false">退货退款</button>
+          </div>
+        </div>
+        <div class="bd-field" data-span="full">
+          <label data-part="label" for="refund-reason">退款原因</label>
+          <textarea
+            class="bd-textarea"
+            id="refund-reason"
+            name="reason"
+            rows="3"
+            placeholder="写清楚买家的诉求，例如商品破损、颜色不符"
+            aria-describedby="refund-reason-error"
+          ></textarea>
+          <p data-part="error" id="refund-reason-error" hidden>请填写退款原因</p>
+        </div>
+      </form>
+      <footer>
+        <button type="button" class="bd-button" data-part="close">取消</button>
+        <button type="button" class="bd-button" data-variant="rose" id="refundConfirm">
+          确认退款
+        </button>
+      </footer>
+    </dialog>
+
+    <script type="module">
+      import { confirm, toast } from '../../packages/blora-design/dist/blora.js';
+
+      const $ = (s, el = document) => el.querySelector(s);
+      const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+      /* ---------------- 场景切换 ---------------- */
+      function go(name) {
+        const scene = name === 'detail' ? 'detail' : 'list';
+        for (const v of $$('[data-scene]')) v.hidden = v.dataset.scene !== scene;
+        for (const b of $$('.bd-rail [data-go]')) {
+          if (b.dataset.go === scene) b.setAttribute('aria-current', 'page');
+          else b.removeAttribute('aria-current');
+        }
+        $('#crumbs').innerHTML =
+          scene === 'detail'
+            ? '<a href="#list">订单管理</a><span aria-current="page">ORD-20261126-0382</span>'
+            : '<a href="#list">订单管理</a><span aria-current="page">订单列表</span>';
+        history.replaceState(null, '', '#' + scene);
+        window.scrollTo({ top: 0 });
+      }
+      $('.bd-rail').addEventListener('bd-change', (e) => go(e.detail.item.dataset.go));
+      addEventListener('hashchange', () => go(location.hash.slice(1)));
+      go(location.hash.slice(1));
+
+      /* ---------------- 列表：状态筛选、批量操作 ---------------- */
+      const table = $('#orders-table');
+      $('#statusSeg').addEventListener('bd-change', (e) => {
+        const value = e.detail.value;
+        for (const row of $$('tbody tr', table)) {
+          row.hidden = value !== 'all' && row.dataset.status !== value;
+        }
+      });
+
+      $('.bd-bulk').addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-bulk]');
+        if (!btn) return;
+        const n = $$('tbody .bd-checkbox:checked', table).length;
+        if (btn.dataset.bulk === 'ship') {
+          const ok = await confirm({
+            title: `发货 ${n} 笔订单？`,
+            description: '将为所选订单生成物流单，发货后不能撤回。',
+            confirmText: '发货',
+          });
+          if (ok) toast(`已为 ${n} 笔订单生成物流单`);
+        } else {
+          toast(`已导出 ${n || '全部'} 笔订单`);
+        }
+      });
+
+      /* ---------------- 详情：发货、退款 ---------------- */
+      $('#shipBtn').addEventListener('click', async () => {
+        const ok = await confirm({
+          title: '确认发货？',
+          description: '将生成顺丰物流单，发货后订单进入运输中。',
+          confirmText: '发货',
+        });
+        if (!ok) return;
+        const steps = $$('#orderSteps > button');
+        steps.forEach((s) => s.removeAttribute('aria-current'));
+        steps[3].setAttribute('aria-current', 'step');
+        $('#shipBtn').disabled = true;
+        $('#detailStatus').textContent = '运输中';
+        $('#stepNote').textContent = '当前：运输中';
+        $('#stepTag').textContent = 'STEP 4 / 4';
+        toast('已发货，顺丰单号 SF1028 4471 0382');
+      });
+
+      const refund = $('#refund-modal');
+      const reason = $('#refund-reason');
+      const reasonError = $('#refund-reason-error');
+      $('#refundConfirm').addEventListener('click', () => {
+        const empty = !reason.value.trim();
+        reasonError.hidden = !empty;
+        reason.setAttribute('aria-invalid', String(empty));
+        if (empty) {
+          reason.focus();
+          return;
+        }
+        refund.close();
+        toast('退款申请已提交，等待财务审核', { tone: 'sand' });
+      });
+      refund.addEventListener('close', () => {
+        reason.value = '';
+        reason.removeAttribute('aria-invalid');
+        reasonError.hidden = true;
+      });
+    </script>
+  </body>
+</html>

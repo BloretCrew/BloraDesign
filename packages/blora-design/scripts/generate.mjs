@@ -181,6 +181,18 @@ BREAKS.forEach((bp, i) => {
   const text = body.map((l) => indent + l).join('\n');
   mosaic += bp ? `  @media (max-width: ${bp}px) {\n${text}\n  }\n` : `${text}\n`;
 });
+// data-collapse="1100"：≤1100 就收成一列（宽表格 + 右侧叠放这类，1100 以下放不下两列）。
+// 多写一个 [data-cols]，压过 ≤900 / ≤640 按列数重排的规则
+{
+  const C = '.bd-mosaic[data-cols][data-collapse="1100"]';
+  mosaic += `  @media (max-width: 1100px) {
+    ${C} { grid-template-columns: minmax(0, 1fr); }
+    ${C} > :where(*) { --bd-corner-tl: ${seam}; --bd-corner-tr: ${seam}; --bd-corner-br: ${seam}; --bd-corner-bl: ${seam}; }
+    ${C} > :where(:first-child) { --bd-corner-tl: ${outer}; --bd-corner-tr: ${outer}; }
+    ${C} > :where(:last-child) { --bd-corner-bl: ${outer}; --bd-corner-br: ${outer}; }
+  }
+`;
+}
 mosaic += '}\n';
 
 /* ---------- 写文件 ---------- */

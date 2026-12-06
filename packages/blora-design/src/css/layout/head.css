@@ -41,6 +41,20 @@
     }
   }
 
+  /* data-wrap：手机上标题和说明放不下右侧槽位时（搜索框、两颗文字按钮），槽位换到下一行、靠左 */
+  @media (max-width: 640px) {
+    .bd-head[data-wrap] {
+      grid-template-columns: minmax(0, 1fr);
+
+      > [data-part='end'] {
+        grid-column: 1;
+        grid-row: auto;
+        justify-content: flex-start;
+        margin-top: 8px;
+      }
+    }
+  }
+
   /* 标题里的版本号（v2.8.0） */
   .bd-head > :is(h2, h3, h4) > code {
     font-family: var(--bd-font-mono);

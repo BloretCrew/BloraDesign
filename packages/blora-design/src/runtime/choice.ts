@@ -17,6 +17,8 @@ export interface ChoiceOptions {
   tray?: number;
   /** 用 aria-current 表示当前项（导航、分页），值为这里给的字符串，如 "page" */
   current?: string;
+  /** 是否画连续滑动的选中底。托盘里的选择块（时间段）选中的是整块本身，不画滑块 */
+  glide?: boolean;
 }
 
 function stateAttr(item: Element): 'aria-checked' | 'aria-selected' | 'aria-pressed' {
@@ -120,11 +122,14 @@ export function choice(host: HTMLElement, opt: ChoiceOptions): Cleanup {
   syncTabIndex();
   host.addEventListener('click', onClick);
   host.addEventListener('keydown', onKey);
-  const offGlide = glide(host, {
-    items: opt.items,
-    active: `${opt.items}${ACTIVE}`,
-    ...(opt.tray === undefined ? {} : { tray: opt.tray }),
-  });
+  const offGlide =
+    opt.glide === false
+      ? () => {}
+      : glide(host, {
+          items: opt.items,
+          active: `${opt.items}${ACTIVE}`,
+          ...(opt.tray === undefined ? {} : { tray: opt.tray }),
+        });
 
   return () => {
     mo.disconnect();

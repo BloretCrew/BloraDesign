@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>开发者社区 · Rust 进阶</title>
+    <link rel="stylesheet" href="../../packages/blora-design/dist/blora.css" />
+    <script type="module" src="../../packages/blora-design/dist/blora.js"></script>
+  </head>
+  <body>
+    <svg hidden>
+      <symbol id="i-layout-grid" viewBox="0 0 24 24">
+        <rect width="7" height="7" x="3" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="14" rx="1" />
+        <rect width="7" height="7" x="3" y="14" rx="1" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path
+          d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"
+        />
+      </symbol>
+      <symbol id="i-file-text" viewBox="0 0 24 24">
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+        <path d="M10 9H8" />
+        <path d="M16 13H8" />
+        <path d="M16 17H8" />
+      </symbol>
+      <symbol id="i-message-square" viewBox="0 0 24 24">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+        <path
+          d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"
+        />
+      </symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24">
+        <line x1="21" x2="14" y1="4" y2="4" />
+        <line x1="10" x2="3" y1="4" y2="4" />
+        <line x1="21" x2="12" y1="12" y2="12" />
+        <line x1="8" x2="3" y1="12" y2="12" />
+        <line x1="21" x2="16" y1="20" y2="20" />
+        <line x1="12" x2="3" y1="20" y2="20" />
+        <line x1="14" x2="14" y1="2" y2="6" />
+        <line x1="8" x2="8" y1="10" y2="14" />
+        <line x1="16" x2="16" y1="18" y2="22" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+        />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path
+          d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+        />
+      </symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24">
+        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+      </symbol>
+      <symbol id="i-share" viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+        <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5" />
+      </symbol>
+      <symbol id="i-image" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+        <circle cx="9" cy="9" r="2" />
+        <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+      </symbol>
+      <symbol id="i-bold" viewBox="0 0 24 24">
+        <path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" />
+      </symbol>
+      <symbol id="i-italic" viewBox="0 0 24 24">
+        <line x1="19" x2="10" y1="4" y2="4" />
+        <line x1="14" x2="5" y1="20" y2="20" />
+        <line x1="15" x2="9" y1="4" y2="20" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <polyline points="16 18 22 12 16 6" />
+        <polyline points="8 6 2 12 8 18" />
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <line x1="8" x2="21" y1="6" y2="6" />
+        <line x1="8" x2="21" y1="12" y2="12" />
+        <line x1="8" x2="21" y1="18" y2="18" />
+        <line x1="3" x2="3.01" y1="6" y2="6" />
+        <line x1="3" x2="3.01" y1="12" y2="12" />
+        <line x1="3" x2="3.01" y1="18" y2="18" />
+      </symbol>
+    </svg>
+
+    <div class="bd-app">
+      <nav class="bd-rail" aria-label="主导航" data-bd-controlled>
+        <a data-part="brand" href="#board" data-go="board">
+          <span data-part="logo">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle
+                cx="10"
+                cy="10"
+                r="7"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-dasharray="34.98 9"
+                stroke-linecap="round"
+                transform="rotate(-4 10 10)"
+              />
+              <circle cx="10" cy="10" r="2.6" fill="currentColor" />
+              <circle cx="15.5" cy="5.2" r="1.8" fill="currentColor" />
+            </svg>
+          </span>
+          <span>Blora 论坛</span>
+        </a>
+        <p data-part="section">社区</p>
+        <button type="button" data-go="board" aria-current="page">
+          <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-layout-grid" />
+          </svg>
+          <span>全部板块</span>
+        </button>
+        <button type="button" data-msg="演示中暂未开放：我的关注">
+          <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-star" />
+          </svg>
+          <span>我的关注</span>
+          <span data-part="count">6</span>
+        </button>
+        <button type="button" data-msg="演示中暂未开放：我的帖子">
+          <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-file-text" />
+          </svg>
+          <span>我的帖子</span>
+        </button>
+        <button type="button" data-msg="你有 3 条新私信">
+          <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-message-square" />
+          </svg>
+          <span>私信</span>
+          <span data-part="count">3</span>
+        </button>
+        <p data-part="section">账户</p>
+        <button type="button" data-msg="你有 5 条未读通知">
+          <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-bell" />
+          </svg>
+          <span>通知</span>
+          <span data-part="count">5</span>
+        </button>
+        <button type="button" data-msg="演示中暂未开放：设置">
+          <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-sliders" />
+          </svg>
+          <span>设置</span>
+        </button>
+        <div data-part="foot">
+          <div data-part="note">
+            <span>本周活跃 · 社区</span><data value="72">72%</data>
+            <div class="bd-progress" aria-label="本周活跃" aria-valuenow="72"></div>
+          </div>
+        </div>
+      </nav>
+
+      <main class="bd-page">
+        <header class="bd-topbar">
+          <nav class="bd-breadcrumb" aria-label="位置" id="crumbs">
+            <button type="button" data-go="board">开发者社区</button>
+            <button type="button" data-go="board">语言与编译器</button>
+            <span aria-current="page">Rust 进阶</span>
+          </nav>
+          <div data-part="end">
+            <label class="bd-input" data-part="search">
+              <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#i-search" />
+              </svg>
+              <input placeholder="搜索帖子、成员…" aria-label="搜索" />
+              <kbd class="bd-kbd">K</kbd>
+            </label>
+            <button
+              type="button"
+              class="bd-button"
+              data-shape="icon"
+              data-bd-display="theme"
+              aria-label="深色模式"
+              data-tip="深色模式"
+            >
+              <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#i-moon" />
+              </svg>
+              <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#i-sun" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="bd-button"
+              data-shape="icon"
+              data-dot
+              aria-label="通知，有未读"
+              data-msg="你有 5 条未读通知"
+            >
+              <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#i-bell" />
+              </svg>
+            </button>
+            <span class="bd-avatar" data-tone="sand">RH</span>
+          </div>
+        </header>
+
+        <!-- 场景 1：板块帖子列表 -->
+        <div data-part="view" data-scene="board">
+          <header class="bd-tile" data-variant="page">
+            <p data-part="eyebrow">语言与编译器</p>
+            <h1>Rust 进阶</h1>
+            <p>所有权、异步运行时和性能调优的深入讨论。提问前请先搜索，好问题会被标为精华。</p>
+            <p>4,812 位成员 · 本周 36 个新帖</p>
+            <div data-part="end">
+              <button
+                type="button"
+                class="bd-button"
+                data-variant="primary"
+                aria-pressed="false"
+                data-follow="board"
+              >
+                关注
+              </button>
+            </div>
+          </header>
+
+          <section class="bd-mosaic" data-cols="2" style="--bd-columns: minmax(0, 1fr) 300px">
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>帖子</h2>
+                <p id="sortHint">按最新回复排序</p>
+                <div data-part="end">
+                  <div class="bd-segmented" role="radiogroup" aria-label="排序" id="sortSeg">
+                    <button type="button" role="radio" aria-checked="true" data-value="latest">
+                      最新
+                    </button>
+                    <button type="button" role="radio" aria-checked="false" data-value="hot">
+                      热门
+                    </button>
+                    <button type="button" role="radio" aria-checked="false" data-value="essence">
+                      精华
+                    </button>
+                  </div>
+                </div>
+              </header>
+              <ul class="bd-tray" id="postList">
+                <li class="bd-item" data-order="1" data-replies="128" data-essence="0">
+                  <span class="bd-avatar" data-tone="sand">LZ</span>
+                  <div>
+                    <p>
+                      <span class="bd-pill" data-tone="sand">置顶</span>
+                      <a href="#post" data-go="post">2026 年 Rust 社区年度调查结果出炉</a>
+                    </p>
+                    <small>林舟 · 2 天前 · 最后回复 10 分钟前</small>
+                    <div data-part="tags">
+                      <span class="bd-tag" data-shape="square">公告</span>
+                    </div>
+                  </div>
+                  <span data-part="end">128 回复</span>
+                </li>
+                <li class="bd-item" data-order="2" data-replies="27" data-essence="0">
+                  <span class="bd-avatar" data-tone="blush">ZY</span>
+                  <div>
+                    <p>
+                      <span class="bd-pill" data-tone="sand">已解决</span>
+                      <a href="#post" data-go="post"
+                        >为什么 select! 里的分支会饿死另一个 future？</a
+                      >
+                    </p>
+                    <small>周言 · 2 小时前 · 最后回复 12 分钟前</small>
+                    <div data-part="tags">
+                      <span class="bd-tag" data-shape="square">异步</span>
+                      <span class="bd-tag" data-shape="square">运行时</span>
+                    </div>
+                  </div>
+                  <span data-part="end">27 回复</span>
+                </li>
+                <li class="bd-item" data-order="3" data-replies="64" data-essence="1">
+                  <span class="bd-avatar" data-tone="rose">SQ</span>
+                  <div>
+                    <p>
+                      <a href="#post" data-go="post"
+                        >用 Arc&lt;Mutex&gt; 还是 channel 管理共享状态？</a
+                      >
+                    </p>
+                    <small>宋晴 · 5 小时前 · 最后回复 1 小时前</small>
+                    <div data-part="tags">
+                      <span class="bd-tag" data-shape="square" data-tone="blush">精华</span>
+                      <span class="bd-tag" data-shape="square">并发</span>
+                    </div>
+                  </div>
+                  <span data-part="end">64 回复</span>
+                </li>
+                <li class="bd-item" data-order="4" data-replies="19" data-essence="0">
+                  <span class="bd-avatar">CY</span>
+                  <div>
+                    <p>
+                      <a href="#post" data-go="post">WASM 目标下 tokio 能跑吗？</a>
+                    </p>
+                    <small>陈一 · 昨天 · 最后回复 4 小时前</small>
+                    <div data-part="tags">
+                      <span class="bd-tag" data-shape="square">运行时</span>
+                      <span class="bd-tag" data-shape="square">WASM</span>
+                    </div>
+                  </div>
+                  <span data-part="end">19 回复</span>
+                </li>
+                <li class="bd-item" data-order="5" data-replies="33" data-essence="1">
+                  <span class="bd-avatar" data-tone="sand">HW</span>
+                  <div>
+                    <p>
+                      <a href="#post" data-go="post">零拷贝 CSV 解析器，求 review</a>
+                    </p>
+                    <small>何畏 · 昨天 · 最后回复 6 小时前</small>
+                    <div data-part="tags">
+                      <span class="bd-tag" data-shape="square" data-tone="blush">精华</span>
+                      <span class="bd-tag" data-shape="square">性能</span>
+                    </div>
+                  </div>
+                  <span data-part="end">33 回复</span>
+                </li>
+                <li class="bd-item" data-order="6" data-replies="12" data-essence="0">
+                  <span class="bd-avatar" data-tone="blush">CY</span>
+                  <div>
+                    <p>
+                      <span class="bd-pill" data-tone="sand">已解决</span>
+                      <a href="#post" data-go="post">cargo build 每次都重新编译依赖，怎么排查？</a>
+                    </p>
+                    <small>陈一 · 3 天前 · 最后回复 2 天前</small>
+                    <div data-part="tags">
+                      <span class="bd-tag" data-shape="square">构建</span>
+                    </div>
+                  </div>
+                  <span data-part="end">12 回复</span>
+                </li>
+                <li class="bd-item" data-order="7" data-replies="41" data-essence="1">
+                  <span class="bd-avatar" data-tone="sand">LZ</span>
+                  <div>
+                    <p>
+                      <a href="#post" data-go="post">'a 与 'static 的区别到底是什么？</a>
+                    </p>
+                    <small>林舟 · 4 天前 · 最后回复 3 天前</small>
+                    <div data-part="tags">
+                      <span class="bd-tag" data-shape="square" data-tone="blush">精华</span>
+                      <span class="bd-tag" data-shape="square">生命周期</span>
+                    </div>
+                  </div>
+                  <span data-part="end">41 回复</span>
+                </li>
+                <li class="bd-item" data-order="8" data-replies="8" data-essence="0">
+                  <span class="bd-avatar" data-tone="rose">SQ</span>
+                  <div>
+                    <p>
+                      <a href="#post" data-go="post">unsafe 块是否一定要写 SAFETY 注释？</a>
+                    </p>
+                    <small>宋晴 · 5 天前 · 最后回复 4 天前</small>
+                    <div data-part="tags">
+                      <span class="bd-tag" data-shape="square">unsafe</span>
+                    </div>
+                  </div>
+                  <span data-part="end">8 回复</span>
+                </li>
+              </ul>
+              <footer data-part="foot">
+                <p id="pageInfo">第 1 / 12 页 · 共 96 个帖子</p>
+                <nav class="bd-pager" aria-label="分页" id="pager">
+                  <button type="button" data-part="prev" aria-label="上一页" disabled>
+                    <svg data-icon width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button type="button" aria-current="page">1</button>
+                  <button type="button">2</button>
+                  <button type="button">3</button>
+                  <button type="button">4</button>
+                  <button type="button">5</button>
+                  <span data-part="gap">…</span>
+                  <button type="button">12</button>
+                  <button type="button" data-part="next" aria-label="下一页">
+                    <svg data-icon width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </button>
+                </nav>
+              </footer>
+            </article>
+
+            <div class="bd-stack">
+              <article class="bd-tile">
+                <header class="bd-head">
+                  <h2>版规</h2>
+                  <p>发帖前请先读</p>
+                </header>
+                <ul class="bd-tray">
+                  <li class="bd-item">
+                    <span data-part="icon">1</span>
+                    <div><span>友善讨论</span><small>就事论事，不攻击个人</small></div>
+                  </li>
+                  <li class="bd-item">
+                    <span data-part="icon">2</span>
+                    <div><span>先搜索再提问</span><small>重复问题会被合并到旧帖</small></div>
+                  </li>
+                  <li class="bd-item">
+                    <span data-part="icon">3</span>
+                    <div><span>代码要可复现</span><small>附上版本号和最小示例</small></div>
+                  </li>
+                </ul>
+                <footer data-part="foot">
+                  <p>违规帖子将被折叠</p>
+                  <a data-part="link" href="#" data-msg="演示中暂未开放：完整版规">完整版规</a>
+                </footer>
+              </article>
+
+              <article class="bd-tile">
+                <header class="bd-head">
+                  <h2>活跃成员</h2>
+                  <p>本周发帖最多</p>
+                </header>
+                <ul class="bd-tray">
+                  <li class="bd-item">
+                    <span class="bd-avatar" data-tone="sand">LZ</span>
+                    <div><span>林舟</span><small>版主 · 语言设计</small></div>
+                    <span data-part="end">38 帖</span>
+                  </li>
+                  <li class="bd-item">
+                    <span class="bd-avatar" data-tone="blush">ZY</span>
+                    <div><span>周言</span><small>贡献者 · 异步运行时</small></div>
+                    <span data-part="end">31 帖</span>
+                  </li>
+                  <li class="bd-item">
+                    <span class="bd-avatar" data-tone="rose">SQ</span>
+                    <div><span>宋晴</span><small>贡献者 · 并发</small></div>
+                    <span data-part="end">24 帖</span>
+                  </li>
+                  <li class="bd-item">
+                    <span class="bd-avatar">HW</span>
+                    <div><span>何畏</span><small>成员 · 性能</small></div>
+                    <span data-part="end">17 帖</span>
+                  </li>
+                  <li class="bd-item">
+                    <span class="bd-avatar" data-tone="blush">CY</span>
+                    <div><span>陈一</span><small>成员 · 构建工具</small></div>
+                    <span data-part="end">12 帖</span>
+                  </li>
+                  <li class="bd-item">
+                    <span class="bd-avatar">LM</span>
+                    <div><span>梁梦</span><small>成员 · 文档</small></div>
+                    <span data-part="end">9 帖</span>
+                  </li>
+                </ul>
+                <footer data-part="foot">
+                  <p>本周共 189 位成员发帖</p>
+                  <a data-part="link" href="#" data-msg="演示中暂未开放：全部成员">全部成员</a>
+                </footer>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- 场景 2：帖子详情 -->
+        <div data-part="view" data-scene="post" hidden>
+          <header class="bd-tile" data-variant="page">
+            <p data-part="eyebrow">Rust 进阶 · 帖子</p>
+            <h1>为什么 select! 里的分支会饿死另一个 future？</h1>
+            <p>发布于 2 小时前 · 浏览 3,208 · 回复 27 · 最后回复 12 分钟前</p>
+            <div data-part="end">
+              <span class="bd-pill" data-tone="sand">已解决</span>
+            </div>
+          </header>
+
+          <div class="bd-layout" style="--bd-columns: minmax(0, 1fr) 300px">
+            <div data-part="main">
+              <article class="bd-tile">
+                <header class="bd-head">
+                  <h2>正文</h2>
+                  <p>约 6 分钟阅读</p>
+                </header>
+                <div class="bd-prose">
+                  <p data-part="lead">
+                    我在写一个小型采集服务时发现，select!
+                    里某个分支一直就绪，另一个分支却几乎轮不到。这篇记录排查过程。
+                  </p>
+                  <h2>复现</h2>
+                  <p>
+                    循环里的 <code>ticker.tick()</code> 每毫秒都就绪，<code>rx.recv()</code>
+                    却很少被选中：
+                  </p>
+                  <figure class="bd-code">
+                    <figcaption>
+                      <span>rust</span>
+                      <button
+                        type="button"
+                        class="bd-button"
+                        data-variant="ghost"
+                        data-size="sm"
+                        data-part="copy"
+                      >
+                        <span>复制</span>
+                      </button>
+                    </figcaption>
+                    <pre>
+let mut ticker = tokio::time::interval(Duration::from_millis(1));
+loop {
+    tokio::select! {
+        _ = ticker.tick() =&gt; {
+            metrics.tick_count += 1;
+        }
+        Some(msg) = rx.recv() =&gt; {
+            handle(msg).await;
+        }
+    }
+}</pre>
+                  </figure>
+                  <p>
+                    这里的问题不在 tokio 本身，而是每次进入 select! 时都会按顺序重新 poll 所有分支。
+                  </p>
+                  <div class="bd-empty">
+                    <span data-part="icon">
+                      <svg data-icon width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-image" />
+                      </svg>
+                    </span>
+                    <b>截图：调度器 trace（占位图）</b>
+                    <button type="button" class="bd-button" data-variant="ghost" data-size="sm">
+                      查看原图
+                    </button>
+                  </div>
+                  <h2>结论</h2>
+                  <ul>
+                    <li>高频就绪的分支要移到 select! 外面，或者降低它的轮询频率。</li>
+                    <li>需要优先级时使用 <code>biased;</code>，并保证靠前的分支不会永远就绪。</li>
+                  </ul>
+                </div>
+                <footer data-part="foot">
+                  <div data-part="actions">
+                    <button
+                      type="button"
+                      class="bd-button"
+                      data-variant="ghost"
+                      aria-pressed="false"
+                      data-react
+                    >
+                      <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-heart" />
+                      </svg>
+                      <span>点赞</span>
+                      <span data-part="count">128</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="bd-button"
+                      data-variant="ghost"
+                      aria-pressed="false"
+                      data-react
+                    >
+                      <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-bookmark" />
+                      </svg>
+                      <span>收藏</span>
+                      <span data-part="count">46</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="bd-button"
+                      data-variant="ghost"
+                      data-msg="链接已复制（演示）"
+                    >
+                      <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-share" />
+                      </svg>
+                      <span>分享</span>
+                      <span data-part="count">12</span>
+                    </button>
+                  </div>
+                  <span data-part="tag">编辑于 11-25</span>
+                </footer>
+              </article>
+
+              <article class="bd-tile">
+                <span class="bd-corner"></span>
+                <header class="bd-head">
+                  <h2>已采纳的回答</h2>
+                  <p>由楼主标记 · 林舟</p>
+                  <div data-part="end">
+                    <span class="bd-pill" data-tone="sand">已采纳</span>
+                  </div>
+                </header>
+                <div class="bd-prose">
+                  <p>
+                    根因是 select! 每次循环都会重新 poll 所有分支，而
+                    <code>tick()</code> 一直处于就绪状态。把 ticker 挪到 select! 外面，或者加上
+                    <code>biased;</code> 按书写顺序轮询，问题就消失了。
+                  </p>
+                  <p>
+                    推荐两者结合：高频的定时逻辑单独放进
+                    <code>interval</code> 任务，再通过通道把结果交给主循环。
+                  </p>
+                </div>
+                <footer data-part="foot">
+                  <div data-part="actions">
+                    <button
+                      type="button"
+                      class="bd-button"
+                      data-variant="ghost"
+                      aria-pressed="false"
+                      data-react
+                    >
+                      <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-heart" />
+                      </svg>
+                      <span>点赞</span>
+                      <span data-part="count">96</span>
+                    </button>
+                  </div>
+                  <span data-part="tag">ACCEPTED</span>
+                </footer>
+              </article>
+
+              <article class="bd-tile">
+                <header class="bd-head">
+                  <h2>评论</h2>
+                  <p>27 条回复 · 按时间排序</p>
+                </header>
+                <section data-part="group">
+                  <ul class="bd-tray">
+                    <li class="bd-item">
+                      <span class="bd-avatar" data-tone="blush">LZ</span>
+                      <div>
+                        <p><b>林舟</b> biased 我也试过了，但 recv 那边还是卡住。</p>
+                        <small>1 小时前</small>
+                      </div>
+                      <span data-part="end">14 赞</span>
+                    </li>
+                    <li class="bd-item">
+                      <span class="bd-avatar" data-tone="rose">SQ</span>
+                      <div>
+                        <p>
+                          <b>宋晴</b> <small>回复 林舟</small>：recv 返回 None 时记得
+                          break，不然循环会空转。
+                        </p>
+                        <small>48 分钟前</small>
+                      </div>
+                      <span data-part="end">6 赞</span>
+                    </li>
+                    <li class="bd-item">
+                      <span class="bd-avatar" data-tone="sand">ZY</span>
+                      <div>
+                        <p><b>周言</b> <small>回复 宋晴</small>：对，这个在文档里也提到了。</p>
+                        <small>30 分钟前</small>
+                      </div>
+                      <span data-part="end">3 赞</span>
+                    </li>
+                  </ul>
+                </section>
+                <section data-part="group">
+                  <ul class="bd-tray">
+                    <li class="bd-item">
+                      <span class="bd-avatar">CY</span>
+                      <div>
+                        <p><b>陈一</b> 我在 WASM 上遇到过类似的问题，换成 interval 之后就好了。</p>
+                        <small>12 分钟前</small>
+                      </div>
+                      <span data-part="end">2 赞</span>
+                    </li>
+                  </ul>
+                </section>
+                <footer data-part="foot">
+                  <p>还有 23 条回复</p>
+                  <button type="button" class="bd-button" data-variant="ghost" data-size="sm">
+                    查看全部
+                  </button>
+                </footer>
+              </article>
+
+              <article class="bd-tile">
+                <header class="bd-head">
+                  <h2>发表回复</h2>
+                  <p>支持 Markdown</p>
+                </header>
+                <div class="bd-toolbar">
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="ghost"
+                    data-shape="icon"
+                    data-size="sm"
+                    aria-label="加粗"
+                  >
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-bold" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="ghost"
+                    data-shape="icon"
+                    data-size="sm"
+                    aria-label="斜体"
+                  >
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-italic" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="ghost"
+                    data-shape="icon"
+                    data-size="sm"
+                    aria-label="代码"
+                  >
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-code" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="ghost"
+                    data-shape="icon"
+                    data-size="sm"
+                    aria-label="链接"
+                  >
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-link" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="ghost"
+                    data-shape="icon"
+                    data-size="sm"
+                    aria-label="列表"
+                  >
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-list" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="ghost"
+                    data-shape="icon"
+                    data-size="sm"
+                    aria-label="插入图片"
+                  >
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-image" />
+                    </svg>
+                  </button>
+                </div>
+                <textarea
+                  class="bd-textarea"
+                  id="reply"
+                  rows="4"
+                  aria-label="回复内容"
+                  placeholder="写下你的回复…"
+                ></textarea>
+                <footer data-part="foot">
+                  <p>按 ⌘ Enter 发布</p>
+                  <button type="button" class="bd-button" data-variant="primary" data-publish>
+                    发布
+                  </button>
+                </footer>
+              </article>
+            </div>
+
+            <aside data-part="aside">
+              <article class="bd-tile">
+                <header class="bd-head">
+                  <h2>楼主</h2>
+                  <p>加入于 2024 年 3 月</p>
+                </header>
+                <ul class="bd-tray">
+                  <li class="bd-item">
+                    <span class="bd-avatar" data-tone="sand">ZY</span>
+                    <div><span>周言</span><small>异步运行时 · 版主</small></div>
+                    <span class="bd-pill" data-tone="blush">Lv.6</span>
+                  </li>
+                </ul>
+                <dl class="bd-spec" data-density="compact">
+                  <div>
+                    <dt>发帖</dt>
+                    <dd>214</dd>
+                  </div>
+                  <div>
+                    <dt>获赞</dt>
+                    <dd>1,208</dd>
+                  </div>
+                  <div>
+                    <dt>采纳回答</dt>
+                    <dd>37</dd>
+                  </div>
+                </dl>
+                <footer data-part="foot">
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="primary"
+                    aria-pressed="false"
+                    data-follow="author"
+                  >
+                    关注
+                  </button>
+                </footer>
+              </article>
+
+              <article class="bd-tile">
+                <header class="bd-head">
+                  <h2>相关帖子</h2>
+                  <p>同一板块</p>
+                </header>
+                <ul class="bd-tray">
+                  <li class="bd-item">
+                    <div>
+                      <p><a href="#post" data-go="post">tokio::select! 的取消语义</a></p>
+                      <small>3 天前 · 回复 12</small>
+                    </div>
+                  </li>
+                  <li class="bd-item">
+                    <div>
+                      <p><a href="#post" data-go="post">interval 和 sleep 的区别</a></p>
+                      <small>1 周前 · 回复 9</small>
+                    </div>
+                  </li>
+                  <li class="bd-item">
+                    <div>
+                      <p><a href="#post" data-go="post">如何写一个不阻塞的定时器</a></p>
+                      <small>2 周前 · 回复 31</small>
+                    </div>
+                  </li>
+                </ul>
+              </article>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module">
+      import { toast } from '../../packages/blora-design/dist/blora.js';
+
+      const $ = (sel, root = document) => root.querySelector(sel);
+
+      const crumbs = {
+        board: [
+          '<button type="button" data-go="board">开发者社区</button>',
+          '<button type="button" data-go="board">语言与编译器</button>',
+          '<span aria-current="page">Rust 进阶</span>',
+        ],
+        post: [
+          '<button type="button" data-go="board">Rust 进阶</button>',
+          '<span aria-current="page">为什么 select! 里的分支会饿死另一个 future？</span>',
+        ],
+      };
+
+      function show(name) {
+        if (!crumbs[name]) name = 'board';
+        for (const view of document.querySelectorAll('[data-scene]')) {
+          view.hidden = view.dataset.scene !== name;
+        }
+        $('#crumbs').innerHTML = crumbs[name].join('');
+        // 侧栏是 data-bd-controlled，选中项由页面自己移动
+        for (const item of document.querySelectorAll('.bd-rail [data-go]')) {
+          if (item.dataset.go === 'board' && item.tagName === 'BUTTON') {
+            item.setAttribute('aria-current', 'page');
+          } else if (item.tagName === 'BUTTON') {
+            item.removeAttribute('aria-current');
+          }
+        }
+        history.replaceState(null, '', '#' + name);
+        window.scrollTo({ top: 0 });
+      }
+
+      // 场景切换和小提示：一个委托监听，覆盖导航、面包屑、链接和按钮
+      document.addEventListener('click', (event) => {
+        const go = event.target.closest('[data-go]');
+        if (go) {
+          event.preventDefault();
+          show(go.dataset.go);
+          return;
+        }
+        const msg = event.target.closest('[data-msg]');
+        if (msg) {
+          event.preventDefault();
+          toast(msg.dataset.msg);
+        }
+      });
+
+      // 关注按钮：切换文字和 aria-pressed
+      document.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-follow]');
+        if (!btn) return;
+        const on = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(on));
+        btn.textContent = on ? '已关注' : '关注';
+        toast(on ? '已关注，有新帖会通知你' : '已取消关注');
+      });
+
+      // 点赞、收藏：切换 aria-pressed 并同步计数
+      document.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-react]');
+        if (!btn) return;
+        const count = $('[data-part="count"]', btn);
+        const on = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', String(!on));
+        count.textContent = Number(count.textContent) + (on ? -1 : 1);
+      });
+
+      // 发布回复（演示，不真的保存）
+      document.addEventListener('click', (event) => {
+        if (!event.target.closest('[data-publish]')) return;
+        const reply = $('#reply');
+        if (!reply.value.trim()) {
+          toast('回复内容不能为空');
+          return;
+        }
+        reply.value = '';
+        toast('回复已发布（演示）');
+      });
+
+      // 排序：最新 / 热门 / 精华，只重排本页已有的帖子
+      const hints = {
+        latest: '按最新回复排序',
+        hot: '按回复数从多到少排序',
+        essence: '精华帖排在前面',
+      };
+      const list = $('#postList');
+      $('#sortSeg').addEventListener('bd-change', (event) => {
+        const mode = event.detail.value;
+        const items = [...list.children];
+        items.sort((a, b) => {
+          if (mode === 'hot') return b.dataset.replies - a.dataset.replies;
+          if (mode === 'essence' && a.dataset.essence !== b.dataset.essence) {
+            return b.dataset.essence - a.dataset.essence;
+          }
+          return a.dataset.order - b.dataset.order;
+        });
+        for (const item of items) list.append(item);
+        $('#sortHint').textContent = hints[mode] ?? hints.latest;
+      });
+
+      // 分页：页码切换时更新说明，上一页 / 下一页按相邻页码切换
+      const pager = $('#pager');
+      const pageButtons = () => [...pager.querySelectorAll('button:not([data-part])')];
+      function syncPage(n) {
+        $('#pageInfo').textContent = `第 ${n} / 12 页 · 共 96 个帖子`;
+        $('[data-part="prev"]', pager).disabled = n <= 1;
+        $('[data-part="next"]', pager).disabled = n >= 12;
+      }
+      pager.addEventListener('bd-change', (event) => syncPage(Number(event.detail.value)));
+      for (const btn of pager.querySelectorAll('[data-part="prev"], [data-part="next"]')) {
+        btn.addEventListener('click', () => {
+          const pages = pageButtons();
+          const current = pages.findIndex((p) => p.getAttribute('aria-current') === 'page');
+          const target = pages[current + (btn.dataset.part === 'next' ? 1 : -1)];
+          target?.click();
+        });
+      }
+
+      show((location.hash || '#board').slice(1));
+      window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+    </script>
+  </body>
+</html>

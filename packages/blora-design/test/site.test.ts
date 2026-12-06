@@ -7,7 +7,10 @@ import { COMPONENTS } from '../../check/src/html';
 import { buildLlms, designSection, GROUPS, loadComponents } from '../../../scripts/build-site.mjs';
 
 const docs = loadComponents();
-const names = [...COMPONENTS].map((c) => c.replace(/^bd-/, '')).sort();
+const components = [...COMPONENTS].map((c) => c.replace(/^bd-/, '')).sort();
+// 组件的一种写法单独成页（选择块、选项卡片）：frontmatter 的 code 写出它用的组件和属性
+const variants = [...docs].filter(([, d]) => d.meta.code).map(([n]) => n);
+const names = [...components, ...variants].sort();
 const order = GROUPS.flatMap(([, n]) => n);
 
 describe('文档站', () => {
@@ -18,6 +21,14 @@ describe('文档站', () => {
 
   it('每个组件都有一页文档', () => {
     expect([...docs.keys()].sort()).toEqual(names);
+  });
+
+  it('单独成页的写法指向已有的组件', () => {
+    for (const name of variants) {
+      const code = docs.get(name)?.meta.code ?? '';
+      expect(components, `${name}: ${code}`).toContain(code.match(/^bd-([a-z-]+)/)?.[1]);
+      expect(components, `${name} 不能和组件重名`).not.toContain(name);
+    }
   });
 
   for (const name of names) {
@@ -38,7 +49,8 @@ describe('文档站', () => {
         expect(doc.body).toMatch(/^## 写法$/m);
         expect(doc.body).toMatch(/```html do\n/);
         expect(doc.body).toMatch(/```html dont\n/);
-        expect(doc.body).toContain(`bd-${name}`);
+        for (const part of (doc.meta.code ?? `bd-${name}`).split(' '))
+          expect(doc.body).toContain(part);
       });
 
       it('实时示例没有用省略号代替的内容，可以直接复制', () => {

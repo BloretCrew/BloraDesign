@@ -169,3 +169,60 @@ test('日期：页面脚本改 data-value（受控更新），触发按钮、天
   await trigger.click();
   await expect(page.locator('#date [data-part="title"]')).toHaveText('2026 年 10 月');
 });
+
+test('开关按钮：点击切换 aria-pressed，数量加一减一；data-bd-controlled 只发事件', async ({
+  page,
+}) => {
+  await page.goto('/recipes/components/button.html');
+  const like = page.locator('#like');
+  const events = page.evaluate(
+    () =>
+      new Promise<unknown>((resolve) =>
+        document
+          .querySelector('#like')!
+          .addEventListener('bd-change', (e) => resolve((e as CustomEvent).detail.count)),
+      ),
+  );
+  await like.click();
+  expect(await events).toBe(1300);
+  await expect(like).toHaveAttribute('aria-pressed', 'true');
+  await expect(like.locator('data')).toHaveText('1,300');
+  await expect(like.locator('data')).toHaveAttribute('value', '1300');
+  await like.click();
+  await expect(like).toHaveAttribute('aria-pressed', 'false');
+  await expect(like.locator('data')).toHaveText('1,299');
+  const controlled = page.locator('#likeControlled');
+  await controlled.click();
+  await expect(controlled).toHaveAttribute('aria-pressed', 'false');
+  await expect(controlled.locator('data')).toHaveText('4');
+});
+
+test('选择块：多选切换并带上全部按下的值；单选的时间段跳过约满的块', async ({ page }) => {
+  await page.goto('/recipes/components/button.html');
+  const values = page.evaluate(
+    () =>
+      new Promise<unknown>((resolve) =>
+        document
+          .querySelector('#chips')!
+          .addEventListener('bd-change', (e) => resolve((e as CustomEvent).detail.values)),
+      ),
+  );
+  await page.locator('#chips > button').nth(1).click();
+  expect(await values).toEqual(['待付款', 'shipping']);
+  await expect(page.locator('#chips > button').nth(1)).toHaveAttribute('aria-pressed', 'true');
+  // 选中的块雾粉浅底、去掉投影
+  const bg = await page
+    .locator('#chips > button')
+    .nth(1)
+    .evaluate((el) => getComputedStyle(el).boxShadow);
+  expect(bg).not.toContain('rgba(0, 0, 0');
+  const slots = page.locator('#slots > button');
+  await slots.first().focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(slots.nth(2)).toHaveAttribute('aria-checked', 'true');
+  await expect(slots.nth(2)).toBeFocused();
+  await expect(slots.first()).toHaveAttribute('aria-checked', 'false');
+  await expect(slots.nth(1)).toHaveAttribute('aria-checked', 'false');
+  // 托盘里的单选选中的是块本身，不画滑块
+  await expect(page.locator('#slots > [data-part="glide"]')).toHaveCount(0);
+});

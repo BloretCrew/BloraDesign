@@ -25,12 +25,12 @@ summary: 看板、日程、套餐卡、文档阅读页这类画面是由组件�
 
 ## 有哪些
 
-| 示例页面                          | 模式                                                                                                                                                                                       |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [账单](pages/billing.html)        | `plan-grid` `plan-card` `plan-compare` `plan-faq` `quota` `usage-summary` `daily-cost` `cost-breakdown` `cost-rank` `invoice-table` `invoice-summary` `payment-row` `card-list` `add-card` |
-| [协作](pages/team.html)           | `kanban` `kanban-card` `board-metrics` `inbox` `message-list` `reader` `schedule` `week-grid` `agenda` `next-event` `profile-head` `skill-cloud` `activity-feed` `permissions`             |
-| [文档](pages/docs.html)           | `help-search` `category-card` `popular` `uptime` `support-options` `article-meta` `dns-records` `faq` `toc-progress` `release` `change-list` `search-results` `type-filter`                |
-| [组件全集](pages/components.html) | `control-rows` `well-panel` `status-preview` `context-zone` `file-meta` `command-snippet` `alert-stack`                                                                                    |
+| 示例页面                          | 模式                                                                                                                                                                           |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [账单](pages/billing.html)        | `plan-grid` `plan-card` `plan-compare` `plan-faq` `quota` `usage-summary` `daily-cost` `cost-breakdown` `cost-rank` `invoice-table` `invoice-summary` `card-list` `add-card`   |
+| [协作](pages/team.html)           | `kanban` `kanban-card` `board-metrics` `inbox` `message-list` `reader` `schedule` `week-grid` `agenda` `next-event` `profile-head` `skill-cloud` `activity-feed` `permissions` |
+| [文档](pages/docs.html)           | `help-search` `category-card` `popular` `uptime` `support-options` `article-meta` `dns-records` `faq` `toc-progress` `release` `change-list` `search-results` `type-filter`    |
+| [组件全集](pages/components.html) | `control-rows` `well-panel` `status-preview` `context-zone` `file-meta` `command-snippet` `alert-stack`                                                                        |
 
 ## 新的画面
 

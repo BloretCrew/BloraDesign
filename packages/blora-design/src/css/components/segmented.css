@@ -110,6 +110,20 @@
     width: auto;
   }
 
+  /* 手机上，页头和工具条里的分段控件占满一行、各段等分 */
+  @media (max-width: 640px) {
+    :is(.bd-tile[data-variant='page'] > [data-part='end'], .bd-toolbar) > .bd-segmented {
+      flex: 1 1 100%;
+      width: 100%;
+
+      > :is(button, [role='radio'], [role='tab']) {
+        flex: 1;
+        min-width: 0;
+        padding-inline: 4px;
+      }
+    }
+  }
+
   /* 小号：项高 26，放在格子标题右侧 */
   .bd-segmented[data-size='sm'] > :is(button, [role='radio'], [role='tab']) {
     height: 26px;

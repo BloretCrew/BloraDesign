@@ -63,6 +63,33 @@ summary: 胶囊形按钮，默认 35 高。七种变体分出主次；一个格�
 </button>
 ```
 
+## 开关按钮
+
+点赞、收藏、关注这类「按下 / 抬起」的按钮写 `aria-pressed`：按下时雾粉浅底、雾粉墨字。数量写在按钮里的 `<data value="14">14</data>`，等宽数字，不另画底。运行时点击切换 `aria-pressed`，并把数量加一或减一。
+
+```html preview
+<button type="button" class="bd-button" data-variant="ghost" data-size="sm" aria-pressed="true">
+  <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M7 10v12" />
+    <path
+      d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"
+    />
+  </svg>
+  <span>赞</span>
+  <data value="15">15</data>
+</button>
+<button type="button" class="bd-button" data-variant="ghost" data-size="sm" aria-pressed="false">
+  <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+  </svg>
+  <span>收藏</span>
+  <data value="4">4</data>
+</button>
+<button type="button" class="bd-button" data-size="sm" aria-pressed="false">关注</button>
+```
+
+数量以服务端为准（请求失败要退回）时，在按钮上写 `data-bd-controlled`：运行时只发 `bd-change`，由页面改 `aria-pressed` 和数量。互斥的一对（「有帮助 / 没帮助」）也写 `data-bd-controlled`，由页面决定哪一颗按下。
+
 ## 链接按钮
 
 跳转到别的页面时用 `<a class="bd-button">`，外观和按钮一样。
@@ -73,17 +100,32 @@ summary: 胶囊形按钮，默认 35 高。七种变体分出主次；一个格�
 
 ## 写法
 
-| 写在哪            | 写法                                                                               |
-| ----------------- | ---------------------------------------------------------------------------------- |
-| `<button>`、`<a>` | `class="bd-button"`；`<button>` 写 `type="button"`（提交表单的写 `type="submit"`） |
-| `data-variant`    | `primary` `blush` `sand` `elevated` `ghost` `rose`；不写是中性                     |
-| `data-size`       | `sm`（29）`lg`（40）                                                               |
-| `data-shape`      | `icon`：只有图标，必须写 `aria-label`                                              |
-| `data-dot`        | 右上角的未读小点                                                                   |
-| 状态              | `disabled`；忙碌 `aria-busy="true"`                                                |
-| 内部              | `<svg data-icon>` 图标、`<span data-part="count">` 计数、`bd-kbd` 快捷键           |
+| 写在哪            | 写法                                                                                                  |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| `<button>`、`<a>` | `class="bd-button"`；`<button>` 写 `type="button"`（提交表单的写 `type="submit"`）                    |
+| `data-variant`    | `primary` `blush` `sand` `elevated` `ghost` `rose`；不写是中性                                        |
+| `data-size`       | `sm`（29）`lg`（40）                                                                                  |
+| `data-shape`      | `icon`：只有图标，必须写 `aria-label`                                                                 |
+| `data-dot`        | 右上角的未读小点                                                                                      |
+| 状态              | `disabled`；忙碌 `aria-busy="true"`                                                                   |
+| `aria-pressed`    | 开关按钮（点赞、收藏、关注）：`"true"` 按下；数量写 `<data value="…">`；`data-bd-controlled` 只发事件 |
+| 内部              | `<svg data-icon>` 图标、`<span data-part="count">` 计数、`bd-kbd` 快捷键                              |
 
 `elevated` 是白底浮起的按钮，用在凹槽底（托盘、按钮组）里。几个小号按钮挤在一块凹槽里时用 [bd-group](components/group.md)；「一组里选一个」用 [bd-segmented](components/segmented.md)，不是按钮组。
+
+## 运行时
+
+写了 `aria-pressed` 的按钮：点击时先在按钮上发出可取消的 `bd-change`，`detail` 是 `{ pressed, value, item, count }`（`count` 是切换后的数量，没有 `<data>` 时没有这一项），没有被取消、也没写 `data-bd-controlled` 时再切换 `aria-pressed` 和数量。
+
+```js
+document.addEventListener('bd-change', async (event) => {
+  const button = event.target.closest('[data-post-like]');
+  if (!button) return;
+  await fetch(`/api/posts/${button.dataset.postLike}/like`, {
+    method: event.detail.pressed ? 'PUT' : 'DELETE',
+  });
+});
+```
 
 ## 对照
 

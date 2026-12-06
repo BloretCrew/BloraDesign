@@ -395,7 +395,7 @@
             style="--bd-columns: minmax(0, 1.55fr) minmax(0, 1fr)"
           >
             <article class="bd-tile" data-pattern="help-search">
-              <header class="bd-head">
+              <header class="bd-head" data-wrap>
                 <h2>搜索文档</h2>
                 <p>输入问题、报错信息或环境变量名，例如“证书一直显示签发中”</p>
                 <div data-part="end"><span data-part="tag">⌘ K</span></div>
@@ -642,7 +642,7 @@
               </div>
             </article>
             <article class="bd-tile">
-              <header class="bd-head">
+              <header class="bd-head" data-wrap>
                 <h2>还没找到答案？</h2>
                 <p>生产事故 7×24 热线，30 分钟内响应</p>
                 <div data-part="end"><span data-part="tag">平均回复 1.6 h</span></div>
@@ -963,6 +963,7 @@
                       data-size="sm"
                       data-fb="up"
                       aria-pressed="false"
+                      data-bd-controlled
                     >
                       <svg data-icon width="13" height="13" aria-hidden="true">
                         <use href="#i-thumbs-up" /></svg
@@ -975,6 +976,7 @@
                       data-size="sm"
                       data-fb="down"
                       aria-pressed="false"
+                      data-bd-controlled
                     >
                       <svg data-icon width="13" height="13" aria-hidden="true">
                         <use href="#i-thumbs-down" /></svg
@@ -1146,7 +1148,7 @@
             <div data-part="main" id="clList">
               <article class="bd-tile" data-pattern="release">
                 <span class="bd-corner"></span>
-                <header class="bd-head">
+                <header class="bd-head" data-wrap>
                   <h2>
                     <code>v4.2.0</code><span>分支级环境变量与预览休眠</span
                     ><span class="bd-pill" data-tone="blush">最新</span>
@@ -1456,7 +1458,7 @@
           <div class="bd-layout" style="--bd-columns: minmax(0, 1fr) 300px">
             <div data-part="main">
               <article class="bd-tile" data-pattern="search-results">
-                <header class="bd-head">
+                <header class="bd-head" data-wrap>
                   <h2>匹配的内容</h2>
                   <p id="srSub">输入关键词搜索全部文档</p>
                   <div data-part="end">

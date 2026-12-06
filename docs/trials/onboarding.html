@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>注册与新手引导 · Blora Cloud</title>
+    <link rel="stylesheet" href="../../packages/blora-design/dist/blora.css" />
+    <script type="module" src="../../packages/blora-design/dist/blora.js"></script>
+  </head>
+  <body>
+    <svg hidden>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect width="7" height="9" x="3" y="3" rx="1" />
+        <rect width="7" height="5" x="14" y="3" rx="1" />
+        <rect width="7" height="9" x="14" y="12" rx="1" />
+        <rect width="7" height="5" x="3" y="16" rx="1" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path
+          d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+        />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </symbol>
+      <symbol id="i-card" viewBox="0 0 24 24">
+        <rect width="20" height="14" x="2" y="5" rx="2" />
+        <path d="M2 10h20" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect width="20" height="16" x="2" y="4" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path
+          d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+        />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24">
+        <path
+          d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"
+        />
+        <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+        <path
+          d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"
+        />
+        <path d="m2 2 20 20" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5" />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path d="m12 19-7-7 7-7" />
+        <path d="M19 12H5" />
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24">
+        <path d="M12 22v-5" />
+        <path d="M9 8V2" />
+        <path d="M15 8V2" />
+        <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" />
+      </symbol>
+    </svg>
+
+    <div class="bd-app">
+      <nav class="bd-rail" aria-label="主导航">
+        <a data-part="brand" href="#">
+          <span data-part="logo">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle
+                cx="10"
+                cy="10"
+                r="7"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-dasharray="34.98 9"
+                stroke-linecap="round"
+                transform="rotate(-4 10 10)"
+              />
+              <circle cx="10" cy="10" r="2.6" fill="currentColor" />
+              <circle cx="15.5" cy="5.2" r="1.8" fill="currentColor" />
+            </svg>
+          </span>
+          <span>Blora Cloud</span>
+        </a>
+        <p data-part="section">开始</p>
+        <a href="#">
+          <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-grid" />
+          </svg>
+          <span>总览</span>
+        </a>
+        <a href="#" aria-current="page">
+          <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-folder" />
+          </svg>
+          <span>新手引导</span>
+        </a>
+        <a href="#">
+          <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-users" />
+          </svg>
+          <span>团队</span>
+        </a>
+        <a href="#">
+          <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-card" />
+          </svg>
+          <span>账单</span>
+        </a>
+      </nav>
+
+      <main class="bd-page">
+        <header class="bd-topbar">
+          <nav class="bd-breadcrumb" aria-label="位置">
+            <a href="#">Blora Cloud</a>
+            <span aria-current="page">注册与引导</span>
+          </nav>
+        </header>
+
+        <header class="bd-tile" data-variant="page">
+          <p data-part="eyebrow">Onboarding</p>
+          <h1>创建你的工作区</h1>
+          <p>五步完成账号、团队、成员和套餐设置，之后随时可以在设置里修改。</p>
+          <div class="bd-steps" data-bd-controlled data-wizard-steps>
+            <button type="button" aria-current="step">
+              <span data-part="title">创建账号</span><span data-part="desc">邮箱与密码</span>
+            </button>
+            <button type="button">
+              <span data-part="title">团队信息</span><span data-part="desc">名称与规模</span>
+            </button>
+            <button type="button">
+              <span data-part="title">邀请成员</span><span data-part="desc">添加同事邮箱</span>
+            </button>
+            <button type="button">
+              <span data-part="title">选择方案</span><span data-part="desc">套餐与计费</span>
+            </button>
+            <button type="button">
+              <span data-part="title">完成</span><span data-part="desc">开始使用</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- 第 1 步：创建账号 -->
+        <section class="bd-mosaic" data-cols="1" data-step="1">
+          <article class="bd-tile">
+            <header class="bd-head">
+              <h2 tabindex="-1" data-focus>创建账号</h2>
+              <p>用于登录和接收账单通知</p>
+              <div data-part="end"><span data-part="tag">STEP 01 / 05</span></div>
+            </header>
+            <form class="bd-form" novalidate>
+              <div class="bd-field" data-span="2">
+                <label data-part="label" for="ob-email">工作邮箱</label>
+                <label class="bd-input">
+                  <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-mail" />
+                  </svg>
+                  <input
+                    id="ob-email"
+                    type="email"
+                    name="email"
+                    autocomplete="email"
+                    value="lin.zhou@blora.dev"
+                    aria-invalid="true"
+                    aria-describedby="ob-email-error"
+                  />
+                </label>
+                <p data-part="error" id="ob-email-error">该邮箱已注册，可以直接登录或找回密码</p>
+              </div>
+              <div class="bd-field" data-span="2">
+                <label data-part="label" for="ob-password">登录密码</label>
+                <div class="bd-input">
+                  <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-lock" />
+                  </svg>
+                  <input
+                    id="ob-password"
+                    type="password"
+                    name="password"
+                    autocomplete="new-password"
+                    placeholder="至少 8 位，包含字母和数字"
+                  />
+                  <button
+                    type="button"
+                    data-part="reveal"
+                    aria-label="显示密码"
+                    aria-pressed="false"
+                    data-tip="显示密码"
+                  >
+                    <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-eye" />
+                    </svg>
+                    <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-eye-off" />
+                    </svg>
+                  </button>
+                </div>
+                <p data-part="hint">密码加密存储，团队管理员无法查看</p>
+              </div>
+              <div class="bd-field" data-span="full">
+                <label
+                  ><input
+                    type="checkbox"
+                    class="bd-checkbox"
+                    name="terms"
+                  />我已阅读并同意《服务条款》和《隐私政策》</label
+                >
+              </div>
+            </form>
+            <footer data-part="foot">
+              <div data-part="actions">
+                <button
+                  type="button"
+                  class="bd-button"
+                  data-variant="ghost"
+                  data-nav="prev"
+                  disabled
+                >
+                  上一步
+                </button>
+                <button type="button" class="bd-button" data-variant="primary" data-nav="next">
+                  下一步
+                </button>
+              </div>
+            </footer>
+          </article>
+        </section>
+
+        <!-- 第 2 步：团队信息 -->
+        <section class="bd-mosaic" data-cols="1" data-step="2" hidden>
+          <article class="bd-tile">
+            <header class="bd-head">
+              <h2 tabindex="-1" data-focus>团队信息</h2>
+              <p>之后可以在团队设置里修改</p>
+              <div data-part="end"><span data-part="tag">STEP 02 / 05</span></div>
+            </header>
+            <form class="bd-form" novalidate>
+              <div class="bd-field" data-span="2">
+                <label data-part="label" for="ob-team">团队名称</label>
+                <input class="bd-input" id="ob-team" name="team" value="Blora Labs" />
+                <p data-part="hint">显示在侧栏和邀请邮件中</p>
+              </div>
+              <div class="bd-field">
+                <span data-part="label">团队规模</span>
+                <div class="bd-segmented" data-block role="radiogroup" aria-label="团队规模">
+                  <button type="button" role="radio" aria-checked="false" data-value="1-5">
+                    1–5 人
+                  </button>
+                  <button type="button" role="radio" aria-checked="true" data-value="6-20">
+                    6–20 人
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-value="21-100">
+                    21–100 人
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-value="100+">
+                    100 人以上
+                  </button>
+                </div>
+              </div>
+              <div class="bd-field">
+                <span data-part="label">所在行业</span>
+                <div class="bd-select">
+                  <button type="button" data-part="trigger" aria-label="所在行业">
+                    <span data-part="value">企业软件 / SaaS</span>
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-chevron" />
+                    </svg>
+                  </button>
+                  <div data-part="panel" popover>
+                    <div role="listbox" aria-label="所在行业">
+                      <div role="option" data-value="saas" aria-selected="true">
+                        企业软件 / SaaS
+                      </div>
+                      <div role="option" data-value="commerce">电子商务</div>
+                      <div role="option" data-value="edu">教育培训</div>
+                      <div role="option" data-value="fintech">金融科技</div>
+                      <div role="option" data-value="mfg">制造业</div>
+                      <div role="option" data-value="other">其他</div>
+                    </div>
+                  </div>
+                  <input type="hidden" name="industry" value="saas" />
+                </div>
+              </div>
+              <div class="bd-field" data-span="full">
+                <span data-part="label">主要用途（可多选）</span>
+                <div class="bd-tray" data-cols="4" role="group" aria-label="主要用途">
+                  <label
+                    ><input
+                      type="checkbox"
+                      class="bd-checkbox"
+                      name="use"
+                      value="deploy"
+                      checked
+                    />部署发布</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      class="bd-checkbox"
+                      name="use"
+                      value="monitor"
+                      checked
+                    />监控告警</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      class="bd-checkbox"
+                      name="use"
+                      value="logs"
+                    />日志分析</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      class="bd-checkbox"
+                      name="use"
+                      value="billing"
+                    />账单管理</label
+                  >
+                </div>
+              </div>
+            </form>
+            <footer data-part="foot">
+              <div data-part="actions">
+                <button type="button" class="bd-button" data-variant="ghost" data-nav="prev">
+                  上一步
+                </button>
+                <button type="button" class="bd-button" data-variant="primary" data-nav="next">
+                  下一步
+                </button>
+              </div>
+            </footer>
+          </article>
+        </section>
+
+        <!-- 第 3 步：邀请成员 -->
+        <section class="bd-mosaic" data-cols="1" data-step="3" hidden>
+          <article class="bd-tile">
+            <header class="bd-head">
+              <h2 tabindex="-1" data-focus>邀请成员</h2>
+              <p>被邀请的人会收到一封加入邮件</p>
+              <div data-part="end">
+                <span class="bd-pill" data-tone="blush" data-invite-count>已邀请 2 人</span>
+              </div>
+            </header>
+            <form class="bd-form" novalidate>
+              <div class="bd-field" data-span="full">
+                <label data-part="label" for="ob-invite">成员邮箱</label>
+                <div class="bd-input" data-size="lg">
+                  <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-mail" />
+                  </svg>
+                  <input
+                    id="ob-invite"
+                    type="email"
+                    placeholder="name@company.com"
+                    aria-describedby="ob-invite-error"
+                  />
+                  <button type="button" class="bd-button" data-size="sm" id="ob-invite-add">
+                    <svg data-icon width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-plus" />
+                    </svg>
+                    <span>添加</span>
+                  </button>
+                </div>
+                <p data-part="error" id="ob-invite-error" hidden>请输入有效的邮箱地址</p>
+              </div>
+            </form>
+            <ul class="bd-tray" aria-label="待邀请成员" id="ob-invitees">
+              <li class="bd-item">
+                <span class="bd-avatar" data-tone="sand">LZ</span>
+                <div><strong>lin.zhou@blora.dev</strong><small>林舟 · 已添加</small></div>
+                <div data-part="end">
+                  <div class="bd-select">
+                    <button type="button" data-part="trigger" aria-label="林舟 的角色">
+                      <span data-part="value">管理员</span>
+                      <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-chevron" />
+                      </svg>
+                    </button>
+                    <div data-part="panel" popover>
+                      <div role="listbox" aria-label="林舟 的角色">
+                        <div role="option" data-value="admin" aria-selected="true">管理员</div>
+                        <div role="option" data-value="member">成员</div>
+                        <div role="option" data-value="guest">访客</div>
+                      </div>
+                    </div>
+                    <input type="hidden" name="role-lz" value="admin" />
+                  </div>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="ghost"
+                    data-shape="icon"
+                    data-size="sm"
+                    aria-label="移除 林舟"
+                    data-remove
+                  >
+                    <svg data-icon width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-x" />
+                    </svg>
+                  </button>
+                </div>
+              </li>
+              <li class="bd-item">
+                <span class="bd-avatar" data-tone="blush">SQ</span>
+                <div><strong>song.qing@blora.dev</strong><small>宋晴 · 已添加</small></div>
+                <div data-part="end">
+                  <div class="bd-select">
+                    <button type="button" data-part="trigger" aria-label="宋晴 的角色">
+                      <span data-part="value">成员</span>
+                      <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#i-chevron" />
+                      </svg>
+                    </button>
+                    <div data-part="panel" popover>
+                      <div role="listbox" aria-label="宋晴 的角色">
+                        <div role="option" data-value="admin">管理员</div>
+                        <div role="option" data-value="member" aria-selected="true">成员</div>
+                        <div role="option" data-value="guest">访客</div>
+                      </div>
+                    </div>
+                    <input type="hidden" name="role-sq" value="member" />
+                  </div>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="ghost"
+                    data-shape="icon"
+                    data-size="sm"
+                    aria-label="移除 宋晴"
+                    data-remove
+                  >
+                    <svg data-icon width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-x" />
+                    </svg>
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <footer data-part="foot">
+              <div data-part="actions">
+                <button type="button" class="bd-button" data-variant="ghost" data-nav="prev">
+                  上一步
+                </button>
+                <button type="button" class="bd-button" data-variant="primary" data-nav="next">
+                  下一步
+                </button>
+              </div>
+              <button type="button" class="bd-button" data-variant="ghost" data-nav="skip">
+                暂时跳过
+              </button>
+            </footer>
+          </article>
+        </section>
+
+        <!-- 第 4 步：选择方案 -->
+        <section
+          class="bd-mosaic"
+          data-cols="2"
+          data-step="4"
+          hidden
+          style="--bd-columns: minmax(0, 1.6fr) minmax(0, 1fr)"
+        >
+          <article class="bd-tile">
+            <header class="bd-head">
+              <h2 tabindex="-1" data-focus>选择方案</h2>
+              <p>试用期 14 天，到期前可随时更换</p>
+              <div data-part="end">
+                <div
+                  class="bd-segmented"
+                  data-size="sm"
+                  role="radiogroup"
+                  aria-label="计费周期"
+                  data-billing
+                >
+                  <button type="button" role="radio" aria-checked="true" data-value="month">
+                    按月付
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-value="year">
+                    按年付<span data-part="delta">省 17%</span>
+                  </button>
+                </div>
+              </div>
+            </header>
+            <div class="bd-tray" data-cols="3" role="radiogroup" aria-label="套餐" data-plans>
+              <label>
+                <input type="radio" class="bd-radio" name="plan" value="starter" />
+                入门版 · 5 人 · <small data-plan-price="starter">免费</small>
+              </label>
+              <label>
+                <input type="radio" class="bd-radio" name="plan" value="team" checked />
+                团队版 · 20 人 · <small data-plan-price="team">¥99 / 月</small>
+              </label>
+              <label>
+                <input type="radio" class="bd-radio" name="plan" value="business" />
+                企业版 · 不限 · <small data-plan-price="business">¥299 / 月</small>
+              </label>
+            </div>
+            <p data-part="lead">
+              团队版包含无限项目、7 天日志保留、优先邮件支持。企业版增加 SSO 和审计日志。
+            </p>
+          </article>
+          <article class="bd-tile">
+            <header class="bd-head">
+              <h2 tabindex="-1">本次订阅摘要</h2>
+              <p>试用结束后自动扣款</p>
+            </header>
+            <dl class="bd-spec">
+              <div>
+                <dt>套餐</dt>
+                <dd data-summary="plan">团队版</dd>
+              </div>
+              <div>
+                <dt>计费周期</dt>
+                <dd data-summary="cycle">按月付</dd>
+              </div>
+              <div>
+                <dt>席位</dt>
+                <dd data-summary="seats">20 人</dd>
+              </div>
+              <div>
+                <dt>今日应付</dt>
+                <dd data-summary="total">¥0（试用中）</dd>
+              </div>
+            </dl>
+            <footer data-part="foot">
+              <div data-part="actions">
+                <button type="button" class="bd-button" data-variant="ghost" data-nav="prev">
+                  上一步
+                </button>
+                <button type="button" class="bd-button" data-variant="primary" data-nav="next">
+                  确认方案
+                </button>
+              </div>
+            </footer>
+          </article>
+        </section>
+
+        <!-- 第 5 步：完成 -->
+        <section class="bd-mosaic" data-cols="1" data-step="5" hidden>
+          <article class="bd-tile">
+            <header class="bd-head">
+              <h2 tabindex="-1" data-focus>工作区已创建</h2>
+              <p>Blora Labs · 团队版试用中</p>
+              <div data-part="end"><span class="bd-pill" data-tone="sand">已完成</span></div>
+            </header>
+            <div class="bd-alert">
+              <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#i-check" />
+              </svg>
+              <span>账号已创建，已向 2 位成员发送邀请。</span>
+            </div>
+            <p>接下来推荐你做这三件事，都可以稍后再做。</p>
+            <div class="bd-tray">
+              <a class="bd-item" href="#">
+                <span data-part="icon" data-tone="blush">
+                  <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-folder" />
+                  </svg>
+                </span>
+                <div><strong>创建第一个项目</strong><small>几分钟完成首次部署</small></div>
+                <span data-part="end">
+                  <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-arrow-right" />
+                  </svg>
+                </span>
+              </a>
+              <a class="bd-item" href="#">
+                <span data-part="icon" data-tone="sand">
+                  <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-plug" />
+                  </svg>
+                </span>
+                <div><strong>连接代码仓库</strong><small>GitHub、GitLab 或 Gitee</small></div>
+                <span data-part="end">
+                  <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-arrow-right" />
+                  </svg>
+                </span>
+              </a>
+              <a class="bd-item" href="#">
+                <span data-part="icon" data-tone="rose">
+                  <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-users" />
+                  </svg>
+                </span>
+                <div><strong>邀请更多成员</strong><small>还可以再添加 18 个席位</small></div>
+                <span data-part="end">
+                  <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-arrow-right" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+            <footer data-part="foot">
+              <div data-part="actions">
+                <button type="button" class="bd-button" data-variant="ghost" data-nav="prev">
+                  <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-arrow-left" />
+                  </svg>
+                  <span>上一步</span>
+                </button>
+                <a class="bd-button" data-variant="primary" href="#">进入工作区</a>
+              </div>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <template id="ob-invitee-tpl">
+      <li class="bd-item">
+        <span class="bd-avatar" data-tone="sand" data-initials>--</span>
+        <div><strong data-email></strong><small>待接受</small></div>
+        <div data-part="end">
+          <div class="bd-select">
+            <button type="button" data-part="trigger" aria-label="成员角色">
+              <span data-part="value">成员</span>
+              <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#i-chevron" />
+              </svg>
+            </button>
+            <div data-part="panel" popover>
+              <div role="listbox" aria-label="成员角色">
+                <div role="option" data-value="admin">管理员</div>
+                <div role="option" data-value="member" aria-selected="true">成员</div>
+                <div role="option" data-value="guest">访客</div>
+              </div>
+            </div>
+            <input type="hidden" name="role" value="member" />
+          </div>
+          <button
+            type="button"
+            class="bd-button"
+            data-variant="ghost"
+            data-shape="icon"
+            data-size="sm"
+            aria-label="移除成员"
+            data-remove
+          >
+            <svg data-icon width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-x" />
+            </svg>
+          </button>
+        </div>
+      </li>
+    </template>
+
+    <script type="module">
+      import { toast } from '../../packages/blora-design/dist/blora.js';
+
+      const steps = document.querySelector('[data-wizard-steps]');
+      const stepButtons = [...steps.children];
+      const sections = [...document.querySelectorAll('[data-step]')];
+      const last = sections.length - 1;
+      let current = 0;
+
+      function go(i) {
+        current = Math.max(0, Math.min(last, i));
+        sections.forEach((s, n) => {
+          s.hidden = n !== current;
+          const prev = s.querySelector('[data-nav="prev"]');
+          if (prev) prev.disabled = current === 0;
+        });
+        stepButtons.forEach((b, n) => {
+          if (n === current && current !== last) b.setAttribute('aria-current', 'step');
+          else b.removeAttribute('aria-current');
+        });
+        if (current === last) steps.setAttribute('data-complete', '');
+        else steps.removeAttribute('data-complete');
+        sections[current].querySelector('[data-focus]')?.focus();
+      }
+
+      // 步骤条受控：只允许点回已完成的步骤
+      steps.addEventListener('bd-change', (e) => {
+        e.preventDefault();
+        if (e.detail.index < current) go(e.detail.index);
+      });
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-nav]');
+        if (!btn || btn.disabled) return;
+        const dir = btn.dataset.nav;
+        if (dir === 'next') go(current + 1);
+        if (dir === 'prev') go(current - 1);
+        if (dir === 'skip') go(current + 1);
+      });
+
+      // 第 3 步：邀请成员
+      const input = document.querySelector('#ob-invite');
+      const addBtn = document.querySelector('#ob-invite-add');
+      const inviteError = document.querySelector('#ob-invite-error');
+      const list = document.querySelector('#ob-invitees');
+      const tpl = document.querySelector('#ob-invitee-tpl');
+      const countPill = document.querySelector('[data-invite-count]');
+
+      function refreshCount() {
+        countPill.textContent = `已邀请 ${list.children.length} 人`;
+      }
+
+      function addInvitee() {
+        const email = input.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          inviteError.hidden = false;
+          input.setAttribute('aria-invalid', 'true');
+          input.focus();
+          return;
+        }
+        const node = tpl.content.firstElementChild.cloneNode(true);
+        node.querySelector('[data-email]').textContent = email;
+        node.querySelector('[data-initials]').textContent = email.slice(0, 2).toUpperCase();
+        list.append(node);
+        input.value = '';
+        input.removeAttribute('aria-invalid');
+        inviteError.hidden = true;
+        refreshCount();
+        toast(`已添加 ${email}`);
+      }
+
+      addBtn.addEventListener('click', addInvitee);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addInvitee();
+        }
+      });
+      list.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove]');
+        if (!btn) return;
+        btn.closest('li').remove();
+        refreshCount();
+      });
+
+      // 第 4 步：计费周期与套餐摘要
+      const plans = {
+        starter: { name: '入门版', seats: '5 人', month: 0, year: 0 },
+        team: { name: '团队版', seats: '20 人', month: 99, year: 990 },
+        business: { name: '企业版', seats: '不限', month: 299, year: 2990 },
+      };
+      let cycle = 'month';
+
+      function renderPlan() {
+        const planKey = document.querySelector('input[name="plan"]:checked').value;
+        const p = plans[planKey];
+        for (const [key, plan] of Object.entries(plans)) {
+          const label = document.querySelector(`[data-plan-price="${key}"]`);
+          if (!label) continue;
+          const price = plan[cycle];
+          label.textContent =
+            price === 0 ? '免费' : cycle === 'month' ? `¥${plan.month} / 月` : `¥${plan.year} / 年`;
+        }
+        document.querySelector('[data-summary="plan"]').textContent = p.name;
+        document.querySelector('[data-summary="cycle"]').textContent =
+          cycle === 'month' ? '按月付' : '按年付';
+        document.querySelector('[data-summary="seats"]').textContent = p.seats;
+        document.querySelector('[data-summary="total"]').textContent =
+          p.month === 0
+            ? '¥0'
+            : cycle === 'month'
+              ? `¥${p.month} / 月（试用中为 ¥0）`
+              : `¥${p.year} / 年（试用中为 ¥0）`;
+      }
+
+      document.querySelector('[data-billing]').addEventListener('bd-change', (e) => {
+        cycle = e.detail.value;
+        renderPlan();
+      });
+      document
+        .querySelectorAll('input[name="plan"]')
+        .forEach((r) => r.addEventListener('change', renderPlan));
+      renderPlan();
+
+      go(0);
+    </script>
+  </body>
+</html>

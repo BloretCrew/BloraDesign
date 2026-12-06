@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="blora-scenes" content="overview,compare" />
+    <title>Blora Labs · 营销数据报表</title>
+    <link rel="stylesheet" href="../../packages/blora-design/dist/blora.css" />
+    <script type="module" src="../../packages/blora-design/dist/blora.js"></script>
+  </head>
+  <body>
+    <!-- Lucide 图标（ISC License · lucide.dev） -->
+    <svg hidden>
+      <symbol id="i-layout-dashboard" viewBox="0 0 24 24">
+        <rect width="7" height="9" x="3" y="3" rx="1" />
+        <rect width="7" height="5" x="14" y="3" rx="1" />
+        <rect width="7" height="9" x="14" y="12" rx="1" />
+        <rect width="7" height="5" x="3" y="16" rx="1" />
+      </symbol>
+      <symbol id="i-git-compare" viewBox="0 0 24 24">
+        <circle cx="18" cy="18" r="3" />
+        <circle cx="6" cy="6" r="3" />
+        <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+        <path d="M11 18H8a2 2 0 0 1-2-2V9" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </symbol>
+      <symbol id="i-percent" viewBox="0 0 24 24">
+        <line x1="19" x2="5" y1="5" y2="19" />
+        <circle cx="6.5" cy="6.5" r="2.5" />
+        <circle cx="17.5" cy="17.5" r="2.5" />
+      </symbol>
+      <symbol id="i-credit-card" viewBox="0 0 24 24">
+        <rect width="20" height="14" x="2" y="5" rx="2" />
+        <path d="M2 10h20" />
+      </symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24">
+        <path
+          d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
+        />
+        <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+      </symbol>
+      <symbol id="i-triangle-alert" viewBox="0 0 24 24">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+        <path d="M12 9v4" />
+        <path d="M12 17h.01" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <path d="m7 10 5 5 5-5" />
+        <path d="M12 15V3" />
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24">
+        <rect width="20" height="14" x="2" y="3" rx="2" />
+        <line x1="8" x2="16" y1="21" y2="21" />
+        <line x1="12" x2="12" y1="17" y2="21" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+        />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+      </symbol>
+      <symbol id="i-panel-left-close" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M9 3v18" />
+        <path d="m16 15-3-3 3-3" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+        <path d="M2 12h20" />
+      </symbol>
+    </svg>
+
+    <div class="bd-app">
+      <nav class="bd-rail" aria-label="主导航">
+        <a data-part="brand" href="#overview">
+          <span data-part="logo">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle
+                cx="10"
+                cy="10"
+                r="7"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-dasharray="34.98 9"
+                stroke-linecap="round"
+                transform="rotate(-4 10 10)"
+              />
+              <circle cx="10" cy="10" r="2.6" fill="currentColor" />
+              <circle cx="15.5" cy="5.2" r="1.8" fill="currentColor" />
+            </svg>
+          </span>
+          <span>Blora Labs</span>
+        </a>
+        <p data-part="section">报表</p>
+        <button type="button" data-go="overview" aria-current="page">
+          <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-layout-dashboard" />
+          </svg>
+          <span>总览</span>
+        </button>
+        <button type="button" data-go="compare">
+          <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-git-compare" />
+          </svg>
+          <span>活动对比</span>
+          <span data-part="count">2</span>
+        </button>
+        <div data-part="foot">
+          <button type="button" data-part="collapse" aria-expanded="true" aria-label="收起侧栏">
+            <svg data-icon width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-panel-left-close" />
+            </svg>
+            <span>收起侧栏</span>
+          </button>
+        </div>
+      </nav>
+
+      <main class="bd-page">
+        <header class="bd-topbar">
+          <nav class="bd-breadcrumb" aria-label="位置">
+            <a href="#overview" data-go="overview">Blora Labs</a>
+            <span aria-current="page" id="crumb">总览</span>
+          </nav>
+          <div data-part="end">
+            <button
+              type="button"
+              class="bd-button"
+              data-shape="icon"
+              data-bd-display="theme"
+              aria-label="深色模式"
+              data-tip="深色模式"
+            >
+              <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-moon" /></svg>
+              <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-sun" /></svg>
+            </button>
+            <button
+              type="button"
+              class="bd-button"
+              data-shape="icon"
+              data-dot
+              aria-label="通知，有未读"
+            >
+              <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-bell" /></svg>
+            </button>
+            <span class="bd-avatar" data-tone="sand">陈</span>
+          </div>
+        </header>
+
+        <!-- 场景 1：总览 -->
+        <div data-part="view" data-scene="overview">
+          <header class="bd-tile" data-variant="page">
+            <p data-part="eyebrow">Overview</p>
+            <h1>营销数据总览</h1>
+            <p>内容与投放的流量、转化和受众，按时间范围查看。</p>
+            <div data-part="end">
+              <div class="bd-segmented" role="radiogroup" aria-label="时间范围" id="range">
+                <button type="button" role="radio" aria-checked="false" data-value="today">
+                  今天
+                </button>
+                <button type="button" role="radio" aria-checked="true" data-value="7d">7 天</button>
+                <button type="button" role="radio" aria-checked="false" data-value="30d">
+                  30 天
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <section class="bd-mosaic" data-cols="1">
+            <article class="bd-tile" data-variant="alert">
+              <span data-part="icon" data-tone="rose">
+                <svg data-icon width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#i-triangle-alert" />
+                </svg>
+              </span>
+              <div data-part="body">
+                <h3><span class="bd-pill" data-tone="rose">超限</span>落地页加载超过 3 秒阈值</h3>
+                <p>落地页 P95 加载 3.4 秒，移动端转化率较昨日下降 0.6 pt，主要集中在信息流来源。</p>
+              </div>
+              <div data-part="actions">
+                <button type="button" class="bd-button" data-size="sm" id="alert-view">
+                  查看落地页
+                </button>
+                <button
+                  type="button"
+                  class="bd-button"
+                  data-variant="ghost"
+                  data-shape="icon"
+                  data-size="sm"
+                  data-part="close"
+                  aria-label="关闭提醒"
+                >
+                  <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-x" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+          </section>
+
+          <section class="bd-mosaic" data-cols="4">
+            <article class="bd-tile" data-variant="metric">
+              <p data-part="label">访客</p>
+              <span data-part="icon" data-tone="blush">
+                <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#i-users" />
+                </svg>
+              </span>
+              <p data-part="value" id="kpi-visitors">58,930</p>
+              <p data-part="foot">
+                <span data-part="delta" id="kpi-visitors-delta">+9.4%</span>较上一周期
+              </p>
+            </article>
+            <article class="bd-tile" data-variant="metric">
+              <p data-part="label">转化率</p>
+              <span data-part="icon" data-tone="sand">
+                <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#i-percent" />
+                </svg>
+              </span>
+              <p data-part="value" id="kpi-rate">3.42<small>%</small></p>
+              <p data-part="foot">
+                <span data-part="delta" id="kpi-rate-delta">+0.21 pt</span>较上一周期
+              </p>
+            </article>
+            <article class="bd-tile" data-variant="metric">
+              <p data-part="label">新增付费</p>
+              <span data-part="icon">
+                <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#i-credit-card" />
+                </svg>
+              </span>
+              <p data-part="value" id="kpi-paid">287</p>
+              <p data-part="foot">
+                <span data-part="delta" id="kpi-paid-delta">+5.9%</span>较上一周期
+              </p>
+            </article>
+            <article class="bd-tile" data-variant="metric">
+              <p data-part="label">客单价</p>
+              <span data-part="icon">
+                <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#i-wallet" />
+                </svg>
+              </span>
+              <p data-part="value" id="kpi-arpu">¥192.10</p>
+              <p data-part="foot">
+                <span data-part="delta" id="kpi-arpu-delta">+2.3%</span>较上一周期
+              </p>
+            </article>
+          </section>
+
+          <section
+            class="bd-mosaic"
+            data-cols="2"
+            style="--bd-columns: minmax(0, 1.75fr) minmax(0, 1fr)"
+          >
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>访客趋势</h2>
+                <p>本期与上期对比</p>
+                <div data-part="end">
+                  <ul class="bd-legend">
+                    <li data-tone="blush">本期</li>
+                    <li data-tone="sand">上期</li>
+                  </ul>
+                </div>
+              </header>
+              <figure
+                class="bd-chart"
+                data-grow
+                aria-label="访客趋势折线图"
+                data-unit="人"
+                id="trend"
+                data-labels="周一,周二,周三,周四,周五,周六,周日"
+              >
+                <data data-tone="blush" data-label="本期" value="0"></data>
+                <data data-tone="sand" data-label="上期" value="0"></data>
+              </figure>
+              <dl class="bd-stats" data-part="foot">
+                <div>
+                  <dt>峰值访客</dt>
+                  <dd id="st-peak">—</dd>
+                </div>
+                <div>
+                  <dt>均值访客</dt>
+                  <dd id="st-avg">—</dd>
+                </div>
+                <div>
+                  <dt>较上一周期</dt>
+                  <dd id="st-delta">—</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>渠道转化漏斗</h2>
+                <p>占访客比例，随时间范围变化</p>
+              </header>
+              <ul class="bd-tray">
+                <li class="bd-item" data-stage="visit">
+                  <span data-part="index">01</span>
+                  <div><strong>访问</strong><small>—</small></div>
+                  <span class="bd-progress" aria-label="访问占比" aria-valuenow="100"></span>
+                  <span data-part="end">100%</span>
+                </li>
+                <li class="bd-item" data-stage="reg">
+                  <span data-part="index">02</span>
+                  <div><strong>注册</strong><small>—</small></div>
+                  <span class="bd-progress" aria-label="注册占比" aria-valuenow="37.9"></span>
+                  <span data-part="end">37.9%</span>
+                </li>
+                <li class="bd-item" data-stage="cart">
+                  <span data-part="index">03</span>
+                  <div><strong>加购</strong><small>—</small></div>
+                  <span class="bd-progress" aria-label="加购占比" aria-valuenow="12.2"></span>
+                  <span data-part="end">12.2%</span>
+                </li>
+                <li class="bd-item" data-stage="order">
+                  <span data-part="index">04</span>
+                  <div><strong>下单</strong><small>—</small></div>
+                  <span class="bd-progress" aria-label="下单占比" aria-valuenow="5.2"></span>
+                  <span data-part="end">5.2%</span>
+                </li>
+                <li class="bd-item" data-stage="paid">
+                  <span data-part="index">05</span>
+                  <div><strong>付费</strong><small>—</small></div>
+                  <span
+                    class="bd-progress"
+                    data-tone="sand"
+                    aria-label="付费占比"
+                    aria-valuenow="3.2"
+                  ></span>
+                  <span data-part="end">3.2%</span>
+                </li>
+              </ul>
+              <footer data-part="foot">
+                <p>下单 → 付费 61.5%，低于 70% 基线 · 留意</p>
+              </footer>
+            </article>
+          </section>
+
+          <section class="bd-mosaic" data-cols="1">
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>热门内容</h2>
+                <p>按阅读量排序</p>
+                <div data-part="end"><span data-part="tag">TOP 5</span></div>
+              </header>
+              <ul class="bd-tray" data-cols="2">
+                <li class="bd-item">
+                  <span data-part="index">01</span>
+                  <div>
+                    <strong>2026 年 Q4 投放复盘模板</strong><small>图文 · 较上期 +18%</small>
+                  </div>
+                  <span data-part="end">12.4k</span>
+                </li>
+                <li class="bd-item">
+                  <span data-part="index">02</span>
+                  <div><strong>种草素材的 5 个结构</strong><small>视频 · 较上期 +11%</small></div>
+                  <span data-part="end">9.8k</span>
+                </li>
+                <li class="bd-item">
+                  <span data-part="index">03</span>
+                  <div><strong>私域社群的首周激活路径</strong><small>图文 · 较上期 +4%</small></div>
+                  <span data-part="end">7.1k</span>
+                </li>
+                <li class="bd-item">
+                  <span data-part="index">04</span>
+                  <div><strong>落地页 A/B 测试清单</strong><small>图文 · 较上期 −6%</small></div>
+                  <span data-part="end">5.6k</span>
+                </li>
+                <li class="bd-item">
+                  <span data-part="index">05</span>
+                  <div><strong>直播切片二次分发指南</strong><small>视频 · 较上期 +23%</small></div>
+                  <span data-part="end">4.3k</span>
+                </li>
+              </ul>
+            </article>
+          </section>
+
+          <section class="bd-mosaic" data-cols="2">
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>设备</h2>
+                <p>访客去重后的占比</p>
+              </header>
+              <ul class="bd-tray">
+                <li class="bd-item">
+                  <div><strong>移动端</strong><small>iOS 与 Android</small></div>
+                  <span class="bd-progress" aria-label="移动端占比" aria-valuenow="68.4"></span>
+                  <span data-part="end">68.4%</span>
+                </li>
+                <li class="bd-item">
+                  <div><strong>桌面端</strong><small>Windows 与 macOS</small></div>
+                  <span class="bd-progress" aria-label="桌面端占比" aria-valuenow="24.1"></span>
+                  <span data-part="end">24.1%</span>
+                </li>
+                <li class="bd-item">
+                  <div><strong>平板</strong><small>iPad 与安卓平板</small></div>
+                  <span class="bd-progress" aria-label="平板占比" aria-valuenow="7.5"></span>
+                  <span data-part="end">7.5%</span>
+                </li>
+              </ul>
+            </article>
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>地区</h2>
+                <p>访客去重后的占比</p>
+              </header>
+              <ul class="bd-tray">
+                <li class="bd-item">
+                  <div><strong>华东</strong><small>上海、杭州、南京</small></div>
+                  <span class="bd-progress" aria-label="华东占比" aria-valuenow="31.2"></span>
+                  <span data-part="end">31.2%</span>
+                </li>
+                <li class="bd-item">
+                  <div><strong>华南</strong><small>广州、深圳</small></div>
+                  <span class="bd-progress" aria-label="华南占比" aria-valuenow="22.6"></span>
+                  <span data-part="end">22.6%</span>
+                </li>
+                <li class="bd-item">
+                  <div><strong>华北</strong><small>北京、天津</small></div>
+                  <span class="bd-progress" aria-label="华北占比" aria-valuenow="18.9"></span>
+                  <span data-part="end">18.9%</span>
+                </li>
+              </ul>
+            </article>
+          </section>
+        </div>
+
+        <!-- 场景 2：活动对比 -->
+        <div data-part="view" data-scene="compare" hidden>
+          <header class="bd-tile" data-variant="page">
+            <p data-part="eyebrow">Campaigns</p>
+            <h1>活动对比</h1>
+            <p>两个活动在同一投放窗口内的表现，胜出的活动标在卡片上。</p>
+          </header>
+
+          <section class="bd-mosaic" data-cols="1">
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>对比设置</h2>
+                <p>搜索指标，或导出本页数据</p>
+              </header>
+              <div class="bd-toolbar">
+                <label class="bd-input" data-part="search">
+                  <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-search" />
+                  </svg>
+                  <input placeholder="搜索指标" aria-label="搜索指标" id="metric-search" />
+                </label>
+                <span data-part="spacer"></span>
+                <div class="bd-menu">
+                  <button type="button" class="bd-button" data-part="trigger">
+                    <svg data-icon width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-download" />
+                    </svg>
+                    <span>导出</span>
+                    <svg data-icon width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#i-chevron-down" />
+                    </svg>
+                  </button>
+                  <div data-part="panel" popover role="menu">
+                    <button type="button" role="menuitem" data-export="CSV">导出 CSV</button>
+                    <button type="button" role="menuitem" data-export="PNG">导出图片</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="bd-mosaic" data-cols="2">
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>双十一预热</h2>
+                <p>11/01 – 11/07 · 站内与信息流</p>
+                <div data-part="end"><span class="bd-pill" data-tone="sand">已完成</span></div>
+              </header>
+              <dl class="bd-spec">
+                <div>
+                  <dt>投放周期</dt>
+                  <dd>7 天</dd>
+                </div>
+                <div>
+                  <dt>主要渠道</dt>
+                  <dd data-font="sans">信息流 · 站内 Banner</dd>
+                </div>
+                <div>
+                  <dt>投放花费</dt>
+                  <dd>¥38,400</dd>
+                </div>
+                <div>
+                  <dt>落地页</dt>
+                  <dd data-font="sans">预热会场 v3</dd>
+                </div>
+              </dl>
+              <dl class="bd-stats" data-part="foot">
+                <div>
+                  <dt>转化率</dt>
+                  <dd>4.12%</dd>
+                </div>
+                <div>
+                  <dt>ROI</dt>
+                  <dd>7.97</dd>
+                </div>
+                <div>
+                  <dt>新增付费</dt>
+                  <dd>1,738</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>新人礼包</h2>
+                <p>10/20 – 10/31 · 私域与搜索</p>
+                <div data-part="end"><span class="bd-pill" data-tone="blush">推荐</span></div>
+              </header>
+              <dl class="bd-spec">
+                <div>
+                  <dt>投放周期</dt>
+                  <dd>12 天</dd>
+                </div>
+                <div>
+                  <dt>主要渠道</dt>
+                  <dd data-font="sans">私域社群 · 品牌搜索</dd>
+                </div>
+                <div>
+                  <dt>投放花费</dt>
+                  <dd>¥21,900</dd>
+                </div>
+                <div>
+                  <dt>落地页</dt>
+                  <dd data-font="sans">新人礼包页 v2</dd>
+                </div>
+              </dl>
+              <dl class="bd-stats" data-part="foot">
+                <div>
+                  <dt>转化率</dt>
+                  <dd>5.07%</dd>
+                </div>
+                <div>
+                  <dt>ROI</dt>
+                  <dd>9.55</dd>
+                </div>
+                <div>
+                  <dt>新增付费</dt>
+                  <dd>1,584</dd>
+                </div>
+              </dl>
+            </article>
+          </section>
+
+          <section class="bd-mosaic" data-cols="1">
+            <article class="bd-tile">
+              <header class="bd-head">
+                <h2>指标对比</h2>
+                <p>数值越高越好，差值 = 新人礼包 − 双十一预热</p>
+                <div data-part="end"><span data-part="tag">6 ITEMS</span></div>
+              </header>
+              <table class="bd-table" id="metric-table" aria-label="活动指标对比">
+                <colgroup>
+                  <col />
+                  <col />
+                  <col />
+                  <col data-hide="sm" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th>指标</th>
+                    <th data-align="end">双十一预热</th>
+                    <th data-align="end">新人礼包</th>
+                    <th data-align="end" data-hide="sm">差值</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>访客</strong></td>
+                    <td data-align="end"><code>42,180</code></td>
+                    <td data-align="end"><code>31,240</code></td>
+                    <td data-align="end" data-hide="sm"><code>−10,940</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>转化率</strong></td>
+                    <td data-align="end"><code>4.12%</code></td>
+                    <td data-align="end"><code>5.07%</code></td>
+                    <td data-align="end" data-hide="sm"><code>+0.95 pt</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>新增付费</strong></td>
+                    <td data-align="end"><code>1,738</code></td>
+                    <td data-align="end"><code>1,584</code></td>
+                    <td data-align="end" data-hide="sm"><code>−154</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>客单价</strong></td>
+                    <td data-align="end"><code>¥176.00</code></td>
+                    <td data-align="end"><code>¥132.00</code></td>
+                    <td data-align="end" data-hide="sm"><code>−¥44.00</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>投放花费</strong></td>
+                    <td data-align="end"><code>¥38,400</code></td>
+                    <td data-align="end"><code>¥21,900</code></td>
+                    <td data-align="end" data-hide="sm"><code>−¥16,500</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>ROI</strong></td>
+                    <td data-align="end"><code>7.97</code></td>
+                    <td data-align="end"><code>9.55</code></td>
+                    <td data-align="end" data-hide="sm"><code>+1.58</code></td>
+                  </tr>
+                </tbody>
+              </table>
+              <footer data-part="foot">
+                <p>ROI = 新增付费 × 客单价 ÷ 投放花费</p>
+                <span data-part="tag">WINNER · 新人礼包</span>
+              </footer>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script type="module">
+      import { toast } from '../../packages/blora-design/dist/blora.js';
+
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => [...document.querySelectorAll(s)];
+      const fmt = (n) => n.toLocaleString('en-US');
+
+      /* ---------------- 场景切换 ---------------- */
+      const CRUMBS = { overview: '总览', compare: '活动对比' };
+      function go(name) {
+        if (!CRUMBS[name]) name = 'overview';
+        for (const v of $$('[data-scene]')) v.hidden = v.dataset.scene !== name;
+        for (const b of $$('.bd-rail [data-go]')) {
+          if (b.dataset.go === name) b.setAttribute('aria-current', 'page');
+          else b.removeAttribute('aria-current');
+        }
+        $('#crumb').textContent = CRUMBS[name];
+        history.replaceState(null, '', '#' + name);
+        window.scrollTo({ top: 0 });
+      }
+      $('.bd-rail').addEventListener('bd-change', (e) => go(e.detail.item.dataset.go));
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('.bd-breadcrumb [data-go]');
+        if (link) {
+          e.preventDefault();
+          go(link.dataset.go);
+        }
+        const exp = e.target.closest('[data-export]');
+        if (exp) toast(`已开始导出 ${exp.dataset.export}`);
+      });
+      $('#alert-view').addEventListener('click', () => toast('落地页诊断已加入待办'));
+
+      /* ---------------- 时间范围和数据 ---------------- */
+      const series = (n, base, amp, drift, phase) =>
+        Array.from({ length: n }, (_, i) =>
+          Math.round(base + amp * Math.sin(i * 0.9 + phase) + drift * i),
+        );
+
+      const RANGES = {
+        today: {
+          n: 12,
+          labels: '00,02,04,06,08,10,12,14,16,18,20,22',
+          base: 700,
+          amp: 260,
+          drift: 0,
+          visitors: 8412,
+          visitorsDelta: ['+6.1%', false],
+          rate: '3.18%',
+          rateDelta: ['+0.12 pt', false],
+          paid: 41,
+          paidDelta: ['+3', false],
+          arpu: '¥186.40',
+          arpuDelta: ['-2.4%', true],
+        },
+        '7d': {
+          n: 7,
+          labels: '周一,周二,周三,周四,周五,周六,周日',
+          base: 8400,
+          amp: 1800,
+          drift: 0,
+          visitors: 58930,
+          visitorsDelta: ['+9.4%', false],
+          rate: '3.42%',
+          rateDelta: ['+0.21 pt', false],
+          paid: 287,
+          paidDelta: ['+5.9%', false],
+          arpu: '¥192.10',
+          arpuDelta: ['+2.3%', false],
+        },
+        '30d': {
+          n: 30,
+          labels: '1 日,5 日,10 日,15 日,20 日,25 日,30 日',
+          base: 8000,
+          amp: 1500,
+          drift: 10,
+          visitors: 241600,
+          visitorsDelta: ['+12.8%', false],
+          rate: '3.27%',
+          rateDelta: ['-0.11 pt', true],
+          paid: 1164,
+          paidDelta: ['+8.5%', false],
+          arpu: '¥189.70',
+          arpuDelta: ['-1.2%', true],
+        },
+      };
+
+      const setDelta = (el, [text, bad]) => {
+        el.textContent = text;
+        if (bad) el.dataset.tone = 'rose';
+        else el.removeAttribute('data-tone');
+      };
+
+      function render(key) {
+        const r = RANGES[key];
+        const cur = series(r.n, r.base, r.amp, r.drift, 0);
+        const prev = series(r.n, r.base * 0.9, r.amp * 0.8, r.drift * 0.7, 0.6);
+
+        /* KPI */
+        $('#kpi-visitors').textContent = fmt(r.visitors);
+        setDelta($('#kpi-visitors-delta'), r.visitorsDelta);
+        $('#kpi-rate').innerHTML = `${r.rate.replace('%', '')}<small>%</small>`;
+        setDelta($('#kpi-rate-delta'), r.rateDelta);
+        $('#kpi-paid').textContent = fmt(r.paid);
+        setDelta($('#kpi-paid-delta'), r.paidDelta);
+        $('#kpi-arpu').textContent = r.arpu;
+        setDelta($('#kpi-arpu-delta'), r.arpuDelta);
+
+        /* 趋势图 */
+        const chart = $('#trend');
+        chart.dataset.labels = r.labels;
+        chart.querySelector('[data-label="本期"]').value = cur.join(',');
+        chart.querySelector('[data-label="上期"]').value = prev.join(',');
+
+        /* 图下读数 */
+        const avg = Math.round(cur.reduce((a, b) => a + b, 0) / cur.length);
+        $('#st-peak').textContent = fmt(Math.max(...cur));
+        $('#st-avg').textContent = fmt(avg);
+        setDelta($('#st-delta'), r.visitorsDelta);
+
+        /* 漏斗：占访客比例固定，人数随访客变化 */
+        const stages = [
+          ['visit', 1],
+          ['reg', 0.379],
+          ['cart', 0.122],
+          ['order', 0.052],
+          ['paid', 0.032],
+        ];
+        for (const [k, f] of stages) {
+          const li = $(`[data-stage="${k}"]`);
+          li.querySelector('small').textContent = `${fmt(Math.round(r.visitors * f))} 人`;
+        }
+      }
+
+      $('#range').addEventListener('bd-change', (e) => render(e.detail.value));
+
+      /* ---------------- 活动对比：指标搜索 ---------------- */
+      $('#metric-search').addEventListener('input', (e) => {
+        const q = e.target.value.trim();
+        for (const tr of $$('#metric-table tbody tr')) {
+          tr.hidden = q !== '' && !tr.textContent.includes(q);
+        }
+      });
+
+      /* ---------------- 启动 ---------------- */
+      render('7d');
+      go((location.hash || '#overview').slice(1));
+      window.addEventListener('hashchange', () => go(location.hash.slice(1)));
+    </script>
+  </body>
+</html>

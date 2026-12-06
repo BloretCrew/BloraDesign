@@ -260,7 +260,7 @@ summary: 页面里的一行格子。`data-cols` 定列数，格子之间 6px 细
 | 5           | 5    | 3     | 2     | 1     |
 | 6           | 6    | 3     | 2     | 2     |
 
-指标行（4 列）在手机上保持 2 × 2，其余行在 ≤900 变成单列。
+指标行（4 列）在手机上保持 2 × 2，其余行在 ≤900 变成单列。宽表格加右侧叠放、两张宽表单并排这类在 1100 以下就挤不下的行，写 `data-collapse="1100"`：≤1100 提前变成单列。
 
 ## 写法
 
@@ -271,6 +271,7 @@ summary: 页面里的一行格子。`data-cols` 定列数，格子之间 6px 细
 | `--bd-columns`  | 桌面列数下的列宽比例，写在 `style` 里，如 `minmax(0, 1.75fr) minmax(0, 1fr)` |
 | `data-align`    | `start`：顶部对齐、底边参差（看板）                                          |
 | `data-index`    | `none`：这一行不编号（同类卡片）                                             |
+| `data-collapse` | `1100`：≤1100 就变成单列（默认是 ≤900）                                      |
 | `data-grow`     | 撑满剩余高度（只用于弹性内容）；`fit`：正好填满窗口，两栏各自滚动            |
 | `--bd-fit-rows` | `data-grow="fit"` 在 ≤900 时两栏的高度，默认 `400px 640px`                   |
 | 孩子            | [bd-tile](components/tile.md)，或上下叠放的 [bd-stack](components/stack.md)  |

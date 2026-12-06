@@ -42,9 +42,10 @@
     white-space: nowrap;
     font-size: 12.5px;
     font-weight: 500;
+    font-variant-numeric: tabular-nums;
   }
 
-  .bd-tray[data-flow='wrap'] > :is(a, button):hover {
+  .bd-tray[data-flow='wrap'] > :is(a, button):hover:not(:disabled) {
     background: var(--bd-blush-soft);
     color: var(--bd-blush-ink);
   }
@@ -98,7 +99,8 @@
   }
 
   @media (max-width: 640px) {
-    .bd-tray[data-cols='2'] {
+    .bd-tray[data-cols='2'],
+    .bd-tray[data-variant='cards'] {
       grid-template-columns: minmax(0, 1fr);
     }
 
@@ -122,10 +124,94 @@
     box-shadow: 0 2px 8px color-mix(in srgb, var(--bd-ink) 8%, transparent);
   }
 
+  /* 高对比模式下选中格加一圈外圈（--bd-shadow-ring 平时透明） */
   .bd-tray > :is([role='option'][aria-selected='true'], label:has(> input:checked)) {
     background: var(--bd-blush-soft);
-    box-shadow: none;
+    box-shadow: var(--bd-shadow-ring);
     color: var(--bd-blush-ink);
+  }
+
+  /* 选择块：横排托盘里的 <button>，多选写 aria-pressed，单选（时间段）托盘写 role="radiogroup"、块写 role="radio"。
+     选中整块雾粉浅底；不可选的块（已约满）写 disabled：没有投影、文字最淡、划掉 */
+  .bd-tray[data-flow='wrap'] > button {
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      box-shadow 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .bd-tray[data-flow='wrap']
+    > :is(button[aria-pressed='true'], [role='radio'][aria-checked='true']) {
+    background: var(--bd-blush-soft);
+    box-shadow: var(--bd-shadow-ring);
+    color: var(--bd-blush-ink);
+  }
+
+  .bd-tray[data-flow='wrap']
+    > :is(button[aria-pressed='true'], [role='radio'][aria-checked='true']):hover {
+    background: var(--bd-blush-fill);
+  }
+
+  .bd-tray[data-flow='wrap'] > button:disabled {
+    background: transparent;
+    box-shadow: none;
+    color: var(--bd-ink-quaternary);
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+
+  /* 选项卡片（套餐、方案）：<div class="bd-tray" data-cols="3" data-variant="cards" role="radiogroup">，
+     每格一个 <label>：单选框（或勾选框）+ <strong> 名称（右边可放一个 bd-pill）+ <data data-part="price"> 价格 + <small> 说明 */
+  .bd-tray[data-variant='cards'] > label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-content: start;
+    align-items: center;
+    gap: 4px 8px;
+    padding: 14px;
+  }
+
+  .bd-tray[data-variant='cards'] > label > :not(input, strong, .bd-pill) {
+    grid-column: 1 / -1;
+  }
+
+  .bd-tray[data-variant='cards'] > label > strong {
+    min-width: 0;
+    color: var(--bd-ink);
+    font-size: 14px;
+    font-weight: 620;
+  }
+
+  .bd-tray[data-variant='cards'] > label > [data-part='price'] {
+    margin-top: 8px;
+    color: var(--bd-ink);
+    font-size: 20px;
+    font-weight: 640;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+
+  .bd-tray[data-variant='cards'] > label > [data-part='price'] > small {
+    margin-left: 2px;
+    color: var(--bd-ink-tertiary);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .bd-tray[data-variant='cards'] > label > small {
+    color: var(--bd-ink-description);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .bd-tray[data-variant='cards'] > label:has(> input:checked) > :is(strong, [data-part='price']) {
+    color: var(--bd-blush-ink);
+  }
+
+  /* 选中卡片的底色就是雾粉浅底，里面的雾粉标签换深一档，免得和底色混在一起 */
+  .bd-tray[data-variant='cards'] > label:has(> input:checked) > .bd-pill[data-tone='blush'] {
+    background: var(--bd-blush-fill);
   }
 
   /* 托盘小格里的空状态（看板空列、清空的收件箱） */

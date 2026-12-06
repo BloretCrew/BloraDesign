@@ -117,6 +117,7 @@ summary: 一组里选一个：时间范围、筛选、视图切换、规格档�
 | `data-shape` | `pill`：胶囊形，只有图标的段是正圆（写 `aria-label`）                                                                     |
 | `data-tone`  | `sand`：暖杏选中底，占满一行、各档等宽                                                                                    |
 | `data-block` | 占满一行、各段等宽                                                                                                        |
+| 手机上       | 页头格、工具条里的分段控件在 ≤640 自动占满一行、各段等分；放不下计数时由页面去掉                                          |
 | `data-size`  | `sm`：项高 26，放在格子标题右侧                                                                                           |
 | 段内         | `<span data-part="count">` 计数、`<span data-part="delta">` 小标签、`<svg data-icon>` 图标                                |
 | 状态         | 不可选的段写 `disabled`，键盘和点击都会跳过它                                                                             |

@@ -626,29 +626,6 @@
   }
 
   @media (max-width: 1100px) {
-    /* 核心候选：bd-mosaic 需要一个「≤1100 就收成一列」的写法（如 data-collapse="md"），
-       对比表 + 右侧叠放、支付方式两块都是在 1100 收成一列，而不是 data-cols="2" 默认的 900 */
-    :is([data-pattern='compare-row'], [data-pattern='payment-row']) {
-      grid-template-columns: minmax(0, 1fr);
-
-      > * {
-        --bd-corner-tl: var(--bd-radius-seam);
-        --bd-corner-tr: var(--bd-radius-seam);
-        --bd-corner-br: var(--bd-radius-seam);
-        --bd-corner-bl: var(--bd-radius-seam);
-      }
-
-      > :first-child {
-        --bd-corner-tl: var(--bd-radius-tile);
-        --bd-corner-tr: var(--bd-radius-tile);
-      }
-
-      > :last-child {
-        --bd-corner-bl: var(--bd-radius-tile);
-        --bd-corner-br: var(--bd-radius-tile);
-      }
-    }
-
     /* 发票表收起支付方式后，日期、金额、状态各占 19.94% */
     [data-pattern='invoice-table'] col:is(:nth-child(2), :nth-child(3), :nth-child(4)) {
       width: 19.94%;
@@ -684,12 +661,6 @@
       > [data-part='foot'] {
         flex-wrap: nowrap;
       }
-    }
-
-    /* 核心候选：≤640 时格子的间距统一收到 12，提醒格（data-variant="alert"）也应如此，
-       现在它自己的 14 压过了窄屏的 12 */
-    [data-pattern='expiry-alert'] > .bd-tile[data-variant='alert'] {
-      gap: 12px;
     }
 
     /* 套餐卡四张排成一列 */

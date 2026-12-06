@@ -177,12 +177,6 @@
     background: none;
   }
 
-  /* 核心候选：长文提示框里的状态标签沿用长文行高（参考页 11.5 × 1.65，标签高 23），
-     正文只有一行时提示框高 45 而不是 43。这里借 DNS 记录表把范围限定在这篇长文里 */
-  .bd-prose:has(> [data-pattern='dns-records']) > aside > .bd-pill {
-    line-height: inherit;
-  }
-
   /* ---- 常见问题 faq ----
      长文里的托盘手风琴 <div class="bd-accordion" data-variant="tray" data-pattern="faq">，
      每条 <details><summary><span>问题</span><svg …></summary><div><p>回答</p></div></details>；
@@ -222,12 +216,6 @@
       margin-top: 2px;
       font-size: 13px;
       line-height: 1.45;
-    }
-
-    [aria-pressed='true'] {
-      --bd-button-bg: var(--bd-blush-soft);
-      --bd-button-ink: var(--bd-blush-ink);
-      --bd-button-shadow: none;
     }
 
     > form {
@@ -530,39 +518,10 @@
    ≤1100 分类卡两列、可用性条缝隙收窄；≤640 手机：分类卡单列、搜索框去按钮、热门文章单列去时长、
    可用性托盘保持两列、几张格子的标题行把右侧槽位换到下一行 */
 @layer bd.patterns {
-  /* 核心候选：bd-layout 的外角跟着列数走。主区是第一列时，最后一格的左下角是外角；
-     ≤1280 右栏收起后主区第一格右上、最后一格右下是外角；≤900 单列时左侧导航条占上面两个外角，
-     主区最后一格（或最后一行拼图）占下面两个外角。这里只对文档页的三种布局生效 */
-  .bd-layout:is(
-    :has(> .bd-nav > [data-pattern='toc-progress']),
-    :has(> [data-part='main'] > :is([data-pattern='release'], [data-pattern='search-results']))
-  ) {
-    > [data-part='main']:first-child > :nth-last-child(1 of :not([hidden])) {
-      --bd-corner-bl: var(--bd-radius-tile);
-    }
-
-    @media (max-width: 1280px) {
-      > [data-part='main'] > :nth-child(1 of :not([hidden])) {
-        --bd-corner-tr: var(--bd-radius-tile);
-      }
-
-      > [data-part='main'] > :nth-last-child(1 of :not([hidden])):not(.bd-mosaic),
-      > [data-part='main'] > .bd-mosaic:last-child > :last-child {
-        --bd-corner-br: var(--bd-radius-tile);
-      }
-    }
-
+  /* 文档页最后一行是「上一篇 / 下一篇」两列拼图（≤900 仍是两列，到手机上才单列）：
+     左下外角落在它最后一行的第一格上。其余的外角由核心的 bd-layout 按列数分配 */
+  .bd-layout:has(> [data-part='main'] > [data-pattern='prev-next']:last-child) {
     @media (max-width: 900px) {
-      > .bd-nav {
-        --bd-corner-tr: var(--bd-radius-tile);
-        --bd-corner-bl: var(--bd-radius-seam);
-      }
-
-      > .bd-nav + [data-part='main'] > :first-child {
-        --bd-corner-tr: var(--bd-radius-seam);
-      }
-
-      > [data-part='main'] > :nth-last-child(1 of :not([hidden])):not(.bd-mosaic),
       > [data-part='main'] > .bd-mosaic:last-child > :first-child {
         --bd-corner-bl: var(--bd-radius-tile);
       }
@@ -625,8 +584,7 @@
     }
   }
 
-  /* 目录变成横向导航条，阅读进度不再显示。
-     核心候选：≤900 横排时导航项 32 高的规则要压过紧凑密度的 34（现在紧凑密度的选择器更具体，横排后仍是 34） */
+  /* 目录变成横向导航条，阅读进度不再显示 */
   @media (max-width: 900px) {
     [data-pattern='toc-progress'] {
       display: none;
@@ -634,10 +592,6 @@
 
     [data-pattern='release'] > .bd-tray[data-cols='3'] {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .bd-nav:has(> [data-pattern='toc-progress']) > :is(a, button) {
-      min-height: 32px;
     }
   }
 
@@ -734,20 +688,9 @@
       }
     }
 
-    /* 核心候选：页头和工具栏里的分段控件在手机上占满一行、各项等分、去掉计数 */
-    [data-pattern='type-filter'] {
-      flex: 1 1 100%;
-      width: 100%;
-
-      > button {
-        flex: 1;
-        min-width: 0;
-        padding-inline: 4px;
-      }
-
-      [data-part='count'] {
-        display: none;
-      }
+    /* 类型筛选在手机上占满一行、各段等分（核心）；段里的计数放不下，去掉 */
+    [data-pattern='type-filter'] [data-part='count'] {
+      display: none;
     }
 
     /* 搜索结果：图标底 32、间距 10，类型和日期一列收起；小格左右内边距仍是 12 */
@@ -777,25 +720,6 @@
 
       > [data-part='end'] {
         display: none;
-      }
-    }
-
-    /* 核心候选：bd-head 在 ≤640 时，标题和说明放不下右侧槽位就把槽位换到下一行（参考页是 flex-wrap、行距 8）。
-       框架的 bd-head 是网格，判断不了「放不下」，这里只对参考页里会换行的几张格子生效 */
-    :is(
-        [data-pattern='help-search'],
-        [data-pattern='search-results'],
-        .bd-tile:has(> [data-pattern='support-options']),
-        [data-pattern='release']:has(> .bd-corner)
-      )
-      > .bd-head {
-      grid-template-columns: minmax(0, 1fr);
-
-      > [data-part='end'] {
-        grid-column: 1;
-        grid-row: auto;
-        justify-content: flex-start;
-        margin-top: 8px;
       }
     }
   }
