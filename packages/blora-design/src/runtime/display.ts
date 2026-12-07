@@ -2,15 +2,17 @@
  * 深浅色与高对比模式（DESIGN.md · Components · 顶栏、Colors · 对比度）
  *   [data-bd-display="theme"]     顶栏上的深浅色切换按钮：aria-pressed 表示现在是深色，点一下切换
  *   [data-bd-display="scheme"]    「主题设定」里的配色分段（bd-segmented）：system / light / dark
+ *   [data-bd-display="accent"]    「主题设定」里的主题色分段（bd-segmented）：blush / ruby / ocean / teal / graphite
  *   [data-bd-display="contrast"]  「主题设定」里的高对比模式开关（bd-switch）
  *
- * 用户的选择记在 localStorage 的 bd-display 里（{ theme?: 'light' | 'dark', contrast?: 'more' | 'normal' }），
- * 写到 <html> 的 data-theme / data-contrast 上，颜色变量随之切换；没选过的跟随系统（也尊重页面自己写的属性）。
+ * 用户的选择记在 localStorage 的 bd-display 里（{ theme?: 'light' | 'dark', contrast?: 'more' | 'normal', accent?: 主题色 }），
+ * 写到 <html> 的 data-theme / data-contrast / data-accent 上，颜色变量随之切换；没选过的跟随系统（也尊重页面自己写的属性）。
+ * 主题色没选过、页面也没写时是默认的雾粉 blush（DESIGN.md · Colors · 主题色）。
  * 页面上同时有几个这样的控件时，状态始终一致。
  */
 import { define } from './core';
 
-type Prefs = { theme?: 'light' | 'dark'; contrast?: 'more' | 'normal' };
+type Prefs = { theme?: 'light' | 'dark'; contrast?: 'more' | 'normal'; accent?: string };
 
 const KEY = 'bd-display';
 // 用到时才取：服务端渲染、Node 里 import 运行时不能碰 document
@@ -24,6 +26,8 @@ function read(): Prefs {
     return {
       ...(p.theme === 'light' || p.theme === 'dark' ? { theme: p.theme } : {}),
       ...(p.contrast === 'more' || p.contrast === 'normal' ? { contrast: p.contrast } : {}),
+      // 主题色的名字是 DESIGN.md · accents 里的键（小写字母）；不认识的名字没有对应的颜色，等于雾粉
+      ...(typeof p.accent === 'string' && /^[a-z]+$/.test(p.accent) ? { accent: p.accent } : {}),
     };
   } catch {
     return {};
@@ -41,6 +45,7 @@ const isMore = (): boolean =>
 function apply(): void {
   if (prefs.theme) root().dataset.theme = prefs.theme;
   if (prefs.contrast) root().dataset.contrast = prefs.contrast;
+  if (prefs.accent) root().dataset.accent = prefs.accent;
 }
 
 /** 让页面上所有控件显示当前状态 */
@@ -48,12 +53,18 @@ function sync(): void {
   const dark = isDark();
   const more = isMore();
   const scheme = root().dataset.theme ?? 'system';
+  const accent = root().dataset.accent ?? 'blush';
   document.querySelectorAll<HTMLElement>('[data-bd-display="theme"]').forEach((el) => {
     el.setAttribute('aria-pressed', String(dark));
   });
   document.querySelectorAll<HTMLElement>('[data-bd-display="scheme"]').forEach((el) => {
     el.querySelectorAll<HTMLElement>('[data-value]').forEach((b) => {
       b.setAttribute('aria-checked', String(b.dataset.value === scheme));
+    });
+  });
+  document.querySelectorAll<HTMLElement>('[data-bd-display="accent"]').forEach((el) => {
+    el.querySelectorAll<HTMLElement>('[data-value]').forEach((b) => {
+      b.setAttribute('aria-checked', String(b.dataset.value === accent));
     });
   });
   document.querySelectorAll<HTMLElement>('[data-bd-display="contrast"]').forEach((el) => {
@@ -78,10 +89,10 @@ function watch(): void {
   watching = true;
   systemDark().addEventListener('change', sync);
   systemMore().addEventListener('change', sync);
-  // 页面脚本自己改了 data-theme / data-contrast，控件也跟着显示
+  // 页面脚本自己改了 data-theme / data-contrast / data-accent，控件也跟着显示
   new MutationObserver(sync).observe(root(), {
     attributes: true,
-    attributeFilter: ['data-theme', 'data-contrast'],
+    attributeFilter: ['data-theme', 'data-contrast', 'data-accent'],
   });
 }
 
@@ -111,6 +122,17 @@ function schemePicker(el: HTMLElement): () => void {
   return () => el.removeEventListener('bd-change', onChange);
 }
 
+function accentPicker(el: HTMLElement): () => void {
+  watch();
+  sync();
+  const onChange = (e: Event): void => {
+    const value = (e as CustomEvent<{ value?: string }>).detail?.value;
+    if (typeof value === 'string' && /^[a-z]+$/.test(value)) save({ ...prefs, accent: value });
+  };
+  el.addEventListener('bd-change', onChange);
+  return () => el.removeEventListener('bd-change', onChange);
+}
+
 function contrastSwitch(el: HTMLElement): () => void {
   watch();
   sync();
@@ -128,5 +150,6 @@ export function registerDisplay(): void {
   apply();
   define('[data-bd-display="theme"]', themeButton);
   define('[data-bd-display="scheme"]', schemePicker);
+  define('[data-bd-display="accent"]', accentPicker);
   define('[data-bd-display="contrast"]', contrastSwitch);
 }

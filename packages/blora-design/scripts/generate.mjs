@@ -61,6 +61,42 @@ const hcColorDecls = (base) =>
       `${colorVar(path)}: var(--cortado-${d.cortado[`${base}-contrast`]?.[path] ?? d.cortado[base][path]});`,
   );
 
+/* ---------- 主题色：accents.<名字>，只换主色这一组（primary、on-primary、blush.*） ---------- */
+const ACCENT_KEYS = [
+  'primary',
+  'on-primary',
+  ...flatColors.map(([p]) => p).filter((p) => p.startsWith('blush.')),
+];
+const accents = Object.entries(d.accents ?? {});
+if (!d.accents?.blush) fail('accents 缺少默认主色 blush');
+for (const [key, a] of accents) {
+  if (!/^[a-z]+$/.test(key)) fail(`accents.${key}：名字只用小写字母`);
+  if (!a?.name) fail(`accents.${key} 缺少 name`);
+  if (key === 'blush') {
+    if (Object.keys(a).some((k) => k !== 'name'))
+      fail('accents.blush 是默认主色，颜色写在 cortado 一栏，这里只写 name');
+    continue;
+  }
+  for (const mode of ['light', 'dark'])
+    for (const k of ACCENT_KEYS) if (!a[mode]?.[k]) fail(`accents.${key}.${mode} 缺少 ${k}`);
+  for (const mode of ['light', 'dark', ...HC])
+    for (const [k, name] of Object.entries(a[mode] ?? {})) {
+      if (!ACCENT_KEYS.includes(k)) fail(`accents.${key}.${mode}.${k} 不是主色这一组的键`);
+      if (!(name in cortado)) fail(`accents.${key}.${mode}.${k} 指向不存在的 Cortado 颜色 ${name}`);
+    }
+}
+// 高对比块里属于主色这一组的键：主题色的高对比块也要把它们全部覆盖，否则默认雾粉的高对比值会漏进来
+const hcAccentKeys = hcColorKeys.filter((k) => ACCENT_KEYS.includes(k));
+const accentName = (a, mode, p) => a[mode]?.[p] ?? a[mode.replace('-contrast', '')][p];
+const accentDecls = (a, mode, keys = ACCENT_KEYS) =>
+  keys.map((p) => `${colorVar(p)}: var(--cortado-${accentName(a, mode, p)});`);
+// 主题设定里色块的颜色：每个主题色在当前深浅色下的主色
+const swatchDecls = (mode) =>
+  accents.map(
+    ([key, a]) =>
+      `--bd-accent-${key}: var(--cortado-${key === 'blush' ? d.cortado[mode].primary : a[mode].primary});`,
+  );
+
 /* ---------- 投影：{颜色 百分比} → color-mix ---------- */
 const colorRef = (ref) => {
   if (ref in cortado) return `var(--cortado-${ref})`;
@@ -105,31 +141,59 @@ const staticDecls = [
 
 const block = (sel, decls, indent = '  ') =>
   `${indent}${sel} {\n${decls.map((x) => `${indent}  ${x}`).join('\n')}\n${indent}}`;
-const dark = ['color-scheme: dark;', ...colorDecls('dark'), ...shadowDecls('dark')];
+const dark = [
+  'color-scheme: dark;',
+  ...colorDecls('dark'),
+  ...swatchDecls('dark'),
+  ...shadowDecls('dark'),
+];
 const hcLight = [...hcColorDecls('light'), ...hcShadowDecls('light')];
 const hcDark = [...hcColorDecls('dark'), ...hcShadowDecls('dark')];
-const tokens = `/* 由 scripts/generate.mjs 从 DESIGN.md 生成，不要手改 */
-@layer bd.tokens {
-${block(':root', [...staticDecls, ...colorDecls('light'), ...shadowDecls('light')])}
+// 浅色、深色（跟随系统 / 写明）、高对比（系统 / 写明）× 深浅色。主题色在每个选择器后面多一个 [data-accent]，
+// 永远比默认配色的同一格更具体，所以各种组合下都是主题色这一格生效
+const matrix = (s, light, darkDecls, hcL, hcD) => `${block(`:root${s}`, light)}
   @media (prefers-color-scheme: dark) {
-${block(':root:not([data-theme="light"])', dark, '    ')}
+${block(`:root:not([data-theme="light"])${s}`, darkDecls, '    ')}
   }
-${block(':root[data-theme="dark"]', dark)}
-  /* 高对比模式：系统「增强对比度」（prefers-contrast: more），或 <html data-contrast="more">；data-contrast="normal" 关掉 */
-${block(':root[data-contrast="more"]', hcLight)}
+${block(`:root[data-theme="dark"]${s}`, darkDecls)}
+${block(`:root[data-contrast="more"]${s}`, hcL)}
   @media (prefers-contrast: more) {
-${block(':root:not([data-contrast="normal"])', hcLight, '    ')}
+${block(`:root:not([data-contrast="normal"])${s}`, hcL, '    ')}
   }
-${block(':root[data-theme="dark"][data-contrast="more"]', hcDark)}
+${block(`:root[data-theme="dark"][data-contrast="more"]${s}`, hcD)}
   @media (prefers-color-scheme: dark) {
-${block(':root:not([data-theme="light"])[data-contrast="more"]', hcDark, '    ')}
+${block(`:root:not([data-theme="light"])[data-contrast="more"]${s}`, hcD, '    ')}
   }
   @media (prefers-contrast: more) {
-${block(':root[data-theme="dark"]:not([data-contrast="normal"])', hcDark, '    ')}
+${block(`:root[data-theme="dark"]:not([data-contrast="normal"])${s}`, hcD, '    ')}
   }
   @media (prefers-color-scheme: dark) and (prefers-contrast: more) {
-${block(':root:not([data-theme="light"]):not([data-contrast="normal"])', hcDark, '    ')}
-  }
+${block(`:root:not([data-theme="light"]):not([data-contrast="normal"])${s}`, hcD, '    ')}
+  }`;
+const accentBlocks = accents
+  .filter(([key]) => key !== 'blush')
+  .map(
+    ([key, a]) => `  /* 主题色 ${a.name}：<html data-accent="${key}"> */
+${matrix(
+  `[data-accent="${key}"]`,
+  accentDecls(a, 'light'),
+  accentDecls(a, 'dark'),
+  accentDecls(a, 'light-contrast', hcAccentKeys),
+  accentDecls(a, 'dark-contrast', hcAccentKeys),
+)}`,
+  )
+  .join('\n');
+const tokens = `/* 由 scripts/generate.mjs 从 DESIGN.md 生成，不要手改 */
+/* 高对比模式：系统「增强对比度」（prefers-contrast: more），或 <html data-contrast="more">；data-contrast="normal" 关掉 */
+@layer bd.tokens {
+${matrix(
+  '',
+  [...staticDecls, ...colorDecls('light'), ...swatchDecls('light'), ...shadowDecls('light')],
+  dark,
+  hcLight,
+  hcDark,
+)}
+${accentBlocks}
 }
 `;
 
@@ -216,6 +280,27 @@ const json = {
       cortado[d.cortado['dark-contrast']?.[p] ?? d.cortado.dark[p]],
     ]),
   ),
+  accents: Object.fromEntries(
+    accents.map(([key, a]) => [
+      key,
+      {
+        name: a.name,
+        ...(key === 'blush'
+          ? {}
+          : Object.fromEntries(
+              ['light', 'dark', ...HC].map((mode) => [
+                mode,
+                Object.fromEntries(
+                  (mode.endsWith('-contrast') ? hcAccentKeys : ACCENT_KEYS).map((p) => [
+                    colorVar(p),
+                    cortado[accentName(a, mode, p)],
+                  ]),
+                ),
+              ]),
+            )),
+      },
+    ]),
+  ),
   radius: d.rounded,
   space: d.spacing,
   typography: d.typography,
@@ -224,5 +309,5 @@ const json = {
 };
 await writeFile(resolve(root, 'dist/tokens.json'), JSON.stringify(json, null, 2) + '\n');
 console.log(
-  `tokens: ${flatColors.length} colors × 2 modes, ${typeDecls.length} type vars → src/css/generated/`,
+  `tokens: ${flatColors.length} colors × 2 modes, ${accents.length} accents, ${typeDecls.length} type vars → src/css/generated/`,
 );

@@ -1,4 +1,4 @@
-/** 深浅色切换按钮与「主题设定」（配色、高对比模式）：切换、记住选择、跟随系统、几处控件状态一致 */
+/** 深浅色切换按钮与「主题设定」（配色、主题色、高对比模式）：切换、记住选择、跟随系统、几处控件状态一致 */
 import { expect, test, type Page } from '@playwright/test';
 
 const PAGE = '/recipes/pages/console.html';
@@ -88,4 +88,67 @@ test('高对比模式：开关写 data-contrast 并记住；没选过时跟随�
   expect(await attr(page, 'data-contrast')).toBe('normal');
   await page.reload();
   expect(await attr(page, 'data-contrast')).toBe('normal');
+});
+
+test('主题色：分段写 data-accent 并记住；只换主色这一组，深色和高对比模式下也是这个主题色', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light', contrast: 'no-preference' });
+  await open(page);
+  const v = (name: string) =>
+    page.evaluate(
+      (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim().toLowerCase(),
+      name,
+    );
+  const set = (theme: string | null, contrastValue: string | null) =>
+    page.evaluate(
+      ([t, c]) => {
+        const r = document.documentElement;
+        if (t) r.dataset.theme = t;
+        else delete r.dataset.theme;
+        if (c) r.dataset.contrast = c;
+        else delete r.dataset.contrast;
+      },
+      [theme, contrastValue],
+    );
+  const picker = page.locator('[data-bd-display="accent"]');
+  const canvas = await v('--bd-canvas');
+  const sand = await v('--bd-sand-solid');
+  expect(await v('--bd-primary')).toBe('#cb7868');
+
+  await openSettings(page);
+  await expect(picker.locator('[aria-checked="true"]')).toHaveAttribute('data-value', 'blush');
+  // 色点是各个主题色自己的颜色，不跟着当前主题色变
+  expect(
+    await picker
+      .locator('[data-value="teal"] [data-part="swatch"]')
+      .evaluate((e) => getComputedStyle(e).backgroundColor),
+  ).toBe('rgb(0, 147, 147)');
+
+  await picker.locator('[data-value="ocean"]').click();
+  expect(await attr(page, 'data-accent')).toBe('ocean');
+  await expect(picker.locator('[aria-checked="true"]')).toHaveAttribute('data-value', 'ocean');
+  expect(await v('--bd-primary')).toBe('#0082c0');
+  expect(await v('--bd-blush-soft')).toBe('#dfeffb');
+  // 灰色和状态色不变
+  expect(await v('--bd-canvas')).toBe(canvas);
+  expect(await v('--bd-sand-solid')).toBe(sand);
+
+  await page.reload();
+  expect(await attr(page, 'data-accent')).toBe('ocean');
+  // 深色、高对比、深色高对比：都是海蓝那一档，不会漏回雾粉
+  await set('dark', null);
+  expect(await v('--bd-primary')).toBe('#1a95d8');
+  await set('light', 'more');
+  expect(await v('--bd-primary')).toBe('#007bb5');
+  await set('dark', 'more');
+  expect(await v('--bd-primary')).toBe('#007bb5');
+  expect(await v('--bd-blush-soft')).toBe('#1e2a33');
+  await set(null, null);
+
+  // 选回雾粉
+  await openSettings(page);
+  await picker.locator('[data-value="blush"]').click();
+  expect(await attr(page, 'data-accent')).toBe('blush');
+  expect(await v('--bd-primary')).toBe('#cb7868');
 });

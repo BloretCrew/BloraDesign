@@ -164,9 +164,9 @@ document.querySelector('#view').addEventListener('bd-change', (e) => {
 });
 ```
 
-## 深色模式和高对比模式
+## 深色模式、主题色和高对比模式
 
-默认跟随系统。要让用户自己选，在顶栏右边放深浅色切换按钮和「主题设定」（写法见 [bd-topbar](components/topbar.md) · 深浅色和主题设定）：深浅色一键切换，高对比模式和「跟随系统」在主题设定里。运行时负责切换、记住选择（`localStorage` 键名 `bd-display`）并写到 `<html>` 的 `data-theme` / `data-contrast` 上，页面不写脚本。
+默认跟随系统。要让用户自己选，在顶栏右边放深浅色切换按钮和「主题设定」（写法见 [bd-topbar](components/topbar.md) · 深浅色和主题设定）：深浅色一键切换，主题色、高对比模式和「跟随系统」在主题设定里。运行时负责切换、记住选择（`localStorage` 键名 `bd-display`）并写到 `<html>` 的 `data-theme` / `data-accent` / `data-contrast` 上，页面不写脚本。
 
 ```html
 <button
@@ -183,6 +183,8 @@ document.querySelector('#view').addEventListener('bd-change', (e) => {
 ```
 
 页面自己决定配色时，直接在 `<html>` 上写 `data-theme="dark"` 或 `"light"`；所有颜色变量随之切换。
+
+**主题色**：默认主色是雾粉，另有玫瑰 `ruby`、海蓝 `ocean`、青碧 `teal`、墨黑 `graphite`。换的只是主色这一组（主按钮、开关、复选、进度、选中、编号、雾粉标签），灰色和状态色不变；组件里照常写 `data-tone="blush"`、`var(--bd-blush-soft)`，换了主题色会跟着变。产品想用别的主色做默认，在 `<html>` 上写 `data-accent="ocean"` 这样的值；用户在主题设定里选过的优先。细节见 DESIGN.md · Colors · 主题色。
 
 **高对比模式**：默认外观有三处有意低于 WCAG 2 的 4.5:1：主按钮的白字、标签（tertiary）、单位和占位（quaternary）。用户在系统里打开「增强对比度」，或在主题设定里打开高对比模式时，页面切换到高对比模式：主色更深一档，这些灰字加深到 4.5:1，输入框、勾选框、开关加上边界，选中底加外圈，焦点改成实色框。产品必须通过 WCAG 2 AA 审核时，在 `<html>` 上写 `data-contrast="more"`，让所有用户默认就是高对比模式。细节见 DESIGN.md · Colors · 对比度。
 
