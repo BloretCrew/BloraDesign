@@ -96,7 +96,7 @@ test('高对比模式：开关写 data-contrast 并记住；没选过时跟随�
   await expect(sw).toHaveAttribute('aria-checked', 'true');
 });
 
-test('主题色：分段写 data-accent 并记住；只换主色这一组，深色和高对比模式下也是这个主题色', async ({
+test('主题色：色条写 data-accent 并记住；只换主色这一组，深色和高对比模式下也是这个主题色', async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: 'light', contrast: 'no-preference' });
@@ -124,16 +124,26 @@ test('主题色：分段写 data-accent 并记住；只换主色这一组，深�
 
   await openSettings(page);
   await expect(picker.locator('[aria-checked="true"]')).toHaveAttribute('data-value', 'blush');
-  // 色点是各个主题色自己的颜色，不跟着当前主题色变
-  expect(
-    await picker
-      .locator('[data-value="teal"] [data-part="swatch"]')
-      .evaluate((e) => getComputedStyle(e).backgroundColor),
-  ).toBe('rgb(0, 147, 147)');
+  const bg = (value: string) =>
+    picker.locator(`[data-value="${value}"]`).evaluate((e) => getComputedStyle(e).backgroundColor);
+  const width = (value: string) =>
+    picker.locator(`[data-value="${value}"]`).evaluate((e) => e.getBoundingClientRect().width);
+  // 没选中的块是各个主题色自己的颜色，不跟着当前主题色变
+  expect(await bg('teal')).toBe('rgb(0, 147, 147)');
 
   await picker.locator('[data-value="ocean"]').click();
   expect(await attr(page, 'data-accent')).toBe('ocean');
   await expect(picker.locator('[aria-checked="true"]')).toHaveAttribute('data-value', 'ocean');
+  // 选中的块是当前的主按钮色，变宽
+  expect(await bg('ocean')).toBe('rgb(0, 130, 192)');
+  await expect.poll(async () => (await width('ocean')) / (await width('teal'))).toBeGreaterThan(2);
+  // 键盘：只有选中的块能 Tab 进入，方向键选下一个
+  await expect(picker.locator('[tabindex="0"]')).toHaveAttribute('data-value', 'ocean');
+  await picker.locator('[data-value="ocean"]').focus();
+  await page.keyboard.press('ArrowRight');
+  expect(await attr(page, 'data-accent')).toBe('teal');
+  await page.keyboard.press('ArrowLeft');
+  expect(await attr(page, 'data-accent')).toBe('ocean');
   expect(await v('--bd-primary')).toBe('#0082c0');
   expect(await v('--bd-blush-soft')).toBe('#dfeffb');
   // 灰色和状态色不变

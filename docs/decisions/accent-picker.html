@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>主题色选择器：样稿</title>
+    <link rel="stylesheet" href="../../packages/blora-design/dist/blora.css" />
+    <script type="module" src="../../packages/blora-design/dist/blora.js"></script>
+    <style>
+      /* 样稿专用：主题设定面板的几种主题色写法（data-sample-accent，不用框架的 data-bd-display="accent"，免得框架后来定稿的色条样式套上来） */
+      [data-sample='panel'] {
+        width: 320px;
+        margin: 4px auto 6px;
+        padding: 14px;
+        border-radius: 15px;
+        background: var(--bd-float);
+        box-shadow: var(--bd-shadow-float);
+
+        > * + * {
+          margin-top: 14px;
+        }
+
+        > [data-sample='label'] {
+          display: flex;
+          justify-content: space-between;
+          font-size: var(--bd-text-label-size);
+          font-weight: var(--bd-text-label-weight);
+          color: var(--bd-ink-tertiary);
+        }
+
+        > [data-sample='label'] + * {
+          margin-top: 6px;
+        }
+
+        > .bd-segmented {
+          display: grid;
+          grid-auto-columns: minmax(0, 1fr);
+          width: 100%;
+
+          > * {
+            justify-content: center;
+            gap: 6px;
+          }
+        }
+
+        > [data-sample='row'] {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 2px 2px 0;
+          font-size: 13px;
+          font-weight: 560;
+          color: var(--bd-ink-secondary);
+          cursor: pointer;
+        }
+      }
+
+      [data-sample-accent] > [data-value='blush'] {
+        --bd-accent-swatch: var(--bd-accent-blush);
+      }
+
+      [data-sample-accent] > [data-value='ruby'] {
+        --bd-accent-swatch: var(--bd-accent-ruby);
+      }
+
+      [data-sample-accent] > [data-value='ocean'] {
+        --bd-accent-swatch: var(--bd-accent-ocean);
+      }
+
+      [data-sample-accent] > [data-value='teal'] {
+        --bd-accent-swatch: var(--bd-accent-teal);
+      }
+
+      [data-sample-accent] > [data-value='graphite'] {
+        --bd-accent-swatch: var(--bd-accent-graphite);
+      }
+
+      [data-sample='current'] {
+        color: var(--bd-ink-secondary);
+      }
+
+      /* 对勾：在色点上挖出面板底色 */
+      [data-check] {
+        width: 14px;
+        height: 14px;
+        background: var(--bd-float);
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+          center / contain no-repeat;
+        opacity: 0;
+        transform: scale(0.4);
+        transition:
+          opacity var(--bd-duration-fade) ease,
+          transform var(--bd-duration-pop) var(--bd-ease-out);
+      }
+
+      [aria-checked='true'] [data-check] {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ---- 现在：分段控件 ---- */
+      [data-sample='now'] > * {
+        flex-direction: column;
+        gap: 6px;
+        height: 62px;
+        padding: 0;
+        font-size: 12px;
+      }
+
+      [data-sample='now'] [data-part='swatch'] {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--bd-accent-swatch);
+      }
+
+      /* ---- A 色点 + 对勾，名字在下面 ---- */
+      [data-sample='dots'] {
+        display: flex;
+        justify-content: space-between;
+        padding: 2px 4px 0;
+
+        > button {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 7px;
+          width: 46px;
+          font-size: 12px;
+          font-weight: 560;
+          color: var(--bd-ink-tertiary);
+          transition: color var(--bd-duration-hover) ease;
+        }
+
+        > button:hover,
+        > [aria-checked='true'] {
+          color: var(--bd-ink);
+        }
+
+        [data-part='swatch'] {
+          display: grid;
+          place-items: center;
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          background: var(--bd-accent-swatch);
+          transition: transform var(--bd-duration-pop) var(--bd-ease-out);
+        }
+
+        > button:hover [data-part='swatch'] {
+          transform: scale(1.08);
+        }
+      }
+
+      /* ---- B 双色圆片：浅色底 + 实色芯，选中时实色铺满 ---- */
+      [data-sample='disc'] {
+        display: flex;
+        justify-content: space-between;
+        padding: 2px 2px 0;
+
+        > button {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+          width: 50px;
+          font-size: 12px;
+          font-weight: 560;
+          color: var(--bd-ink-tertiary);
+          transition: color var(--bd-duration-hover) ease;
+        }
+
+        > button:hover,
+        > [aria-checked='true'] {
+          color: var(--bd-ink);
+        }
+
+        [data-part='swatch'] {
+          position: relative;
+          display: grid;
+          place-items: center;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background: color-mix(in oklab, var(--bd-accent-swatch) 22%, var(--bd-float));
+        }
+
+        [data-part='swatch']::before {
+          content: '';
+          position: absolute;
+          inset: 12px;
+          border-radius: 50%;
+          background: var(--bd-accent-swatch);
+          transition: inset var(--bd-duration) var(--bd-ease-out);
+        }
+
+        > button:hover [data-part='swatch']::before {
+          inset: 9px;
+        }
+
+        > [aria-checked='true'] [data-part='swatch']::before {
+          inset: 0;
+        }
+
+        [data-check] {
+          position: relative;
+        }
+      }
+
+      /* ---- C 色条：一排色块，选中的变宽，写上名字 ---- */
+      [data-sample='strip'] {
+        display: flex;
+        gap: 5px;
+        height: 40px;
+
+        > button {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 5px;
+          flex: 1 1 0;
+          min-width: 0;
+          overflow: hidden;
+          border-radius: 11px;
+          background: var(--bd-accent-swatch);
+          font-size: 12.5px;
+          font-weight: 620;
+          white-space: nowrap;
+          color: var(--bd-float);
+          transition: flex-grow var(--bd-duration) var(--bd-ease-out);
+        }
+
+        > button > [data-part='name'] {
+          display: none;
+        }
+
+        > [aria-checked='true'] {
+          flex-grow: 2.6;
+        }
+
+        > [aria-checked='true'] > [data-part='name'] {
+          display: inline;
+        }
+
+        > button:not([aria-checked='true']) [data-check] {
+          display: none;
+        }
+      }
+
+      /* ---- D 列表：一行一个，选中行浅底 + 对勾 ---- */
+      [data-sample='list'] {
+        display: grid;
+        gap: 2px;
+        margin-inline: -6px;
+
+        > button {
+          display: flex;
+          align-items: center;
+          gap: 11px;
+          height: 38px;
+          padding: 0 10px 0 12px;
+          border-radius: 10px;
+          font-size: 13.5px;
+          font-weight: 560;
+          color: var(--bd-ink-secondary);
+          transition: background-color var(--bd-duration-hover) ease;
+        }
+
+        > button:hover {
+          background: var(--bd-well);
+        }
+
+        > [aria-checked='true'] {
+          background: var(--bd-well);
+          color: var(--bd-ink);
+        }
+
+        [data-part='swatch'] {
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          background: var(--bd-accent-swatch);
+        }
+
+        small {
+          margin-left: -4px;
+          font-size: 11.5px;
+          font-weight: 500;
+          color: var(--bd-ink-tertiary);
+        }
+
+        [data-check] {
+          margin-left: auto;
+          background: var(--bd-ink);
+        }
+      }
+
+      /* ---- E 只放色点，名字写在标签右边 ---- */
+      [data-sample='bare'] {
+        display: flex;
+        justify-content: space-between;
+        padding: 0 10px;
+
+        > button {
+          display: grid;
+          place-items: center;
+          width: 34px;
+          height: 34px;
+          border-radius: 50%;
+          background: var(--bd-accent-swatch);
+          transition: transform var(--bd-duration-pop) var(--bd-ease-out);
+        }
+
+        > button:hover {
+          transform: scale(1.08);
+        }
+
+        > button > [data-part='name'] {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg hidden>
+      <symbol
+        id="i-palette"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+        <path
+          d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"
+        />
+      </symbol>
+      <symbol
+        id="i-monitor"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect width="20" height="14" x="2" y="3" rx="2" />
+        <path d="M8 21h8" />
+        <path d="M12 17v4" />
+      </symbol>
+      <symbol
+        id="i-sun"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2" />
+        <path d="M12 20v2" />
+        <path d="m4.93 4.93 1.41 1.41" />
+        <path d="m17.66 17.66 1.41 1.41" />
+        <path d="M2 12h2" />
+        <path d="M20 12h2" />
+        <path d="m6.34 17.66-1.41 1.41" />
+        <path d="m19.07 4.93-1.41 1.41" />
+      </symbol>
+      <symbol
+        id="i-moon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </symbol>
+    </svg>
+    <main class="bd-page" style="max-width: 1180px; margin: 12px auto; padding: 0 12px">
+      <header class="bd-topbar">
+        <nav class="bd-breadcrumb" aria-label="位置">
+          <span>设计决策</span><span aria-current="page">主题色选择器</span>
+        </nav>
+        <div data-part="end">
+          <button
+            type="button"
+            class="bd-button"
+            data-shape="icon"
+            data-bd-display="theme"
+            aria-label="深色模式"
+            data-tip="深色模式"
+          >
+            <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-moon" /></svg>
+            <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-sun" /></svg>
+          </button>
+        </div>
+      </header>
+      <header class="bd-tile" data-variant="page">
+        <p data-part="eyebrow">Accent picker · draft</p>
+        <h1>主题色选择器（样稿）</h1>
+        <p>
+          「主题设定」面板里主题色那一块的几种写法。配色、高对比模式两部分不变。每个面板都能直接点：换主题色、切深浅色，几个面板一起变。结论：选
+          C（色条），已收进框架。
+        </p>
+      </header>
+      <section class="bd-mosaic" data-cols="3" data-index="none">
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>现在</h2>
+            <p>分段控件：灰色凹槽、白色选中块，20px 色点，名字在下面</p>
+          </header>
+          <div data-sample="panel">
+            <span data-sample="label">配色</span>
+            <div class="bd-segmented" role="radiogroup" aria-label="配色" data-bd-display="scheme">
+              <button type="button" role="radio" aria-checked="true" data-value="system">
+                <svg data-icon width="14" height="14" aria-hidden="true">
+                  <use href="#i-monitor" /></svg
+                >跟随系统
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="light">
+                <svg data-icon width="14" height="14" aria-hidden="true"><use href="#i-sun" /></svg
+                >浅色
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="dark">
+                <svg data-icon width="14" height="14" aria-hidden="true"><use href="#i-moon" /></svg
+                >深色
+              </button>
+            </div>
+            <span data-sample="label"><span>主题色</span></span>
+            <div
+              class="bd-segmented"
+              role="radiogroup"
+              aria-label="主题色"
+              data-sample-accent
+              data-sample="now"
+            >
+              <button type="button" role="radio" aria-checked="true" data-value="blush">
+                <span data-part="swatch"></span>雾粉
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="ruby">
+                <span data-part="swatch"></span>玫瑰
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="ocean">
+                <span data-part="swatch"></span>海蓝
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="teal">
+                <span data-part="swatch"></span>青碧
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="graphite">
+                <span data-part="swatch"></span>墨黑
+              </button>
+            </div>
+            <label data-sample="row"
+              >高对比模式<button
+                type="button"
+                class="bd-switch"
+                role="switch"
+                aria-checked="false"
+                aria-label="高对比模式"
+                data-bd-display="contrast"
+              ></button
+            ></label>
+          </div>
+        </article>
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>A · 色点一排</h2>
+            <p>去掉凹槽；色点放大到 32px，选中的点里挖出对勾；名字在下面，选中的变深</p>
+          </header>
+          <div data-sample="panel">
+            <span data-sample="label">配色</span>
+            <div class="bd-segmented" role="radiogroup" aria-label="配色" data-bd-display="scheme">
+              <button type="button" role="radio" aria-checked="true" data-value="system">
+                <svg data-icon width="14" height="14" aria-hidden="true">
+                  <use href="#i-monitor" /></svg
+                >跟随系统
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="light">
+                <svg data-icon width="14" height="14" aria-hidden="true"><use href="#i-sun" /></svg
+                >浅色
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="dark">
+                <svg data-icon width="14" height="14" aria-hidden="true"><use href="#i-moon" /></svg
+                >深色
+              </button>
+            </div>
+            <span data-sample="label"><span>主题色</span></span>
+            <div role="radiogroup" aria-label="主题色" data-sample-accent data-sample="dots">
+              <button type="button" role="radio" aria-checked="true" data-value="blush">
+                <span data-part="swatch"><span data-check></span></span>雾粉
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="ruby">
+                <span data-part="swatch"><span data-check></span></span>玫瑰
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="ocean">
+                <span data-part="swatch"><span data-check></span></span>海蓝
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="teal">
+                <span data-part="swatch"><span data-check></span></span>青碧
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="graphite">
+                <span data-part="swatch"><span data-check></span></span>墨黑
+              </button>
+            </div>
+            <label data-sample="row"
+              >高对比模式<button
+                type="button"
+                class="bd-switch"
+                role="switch"
+                aria-checked="false"
+                aria-label="高对比模式"
+                data-bd-display="contrast"
+              ></button
+            ></label>
+          </div>
+        </article>
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>B · 双色圆片</h2>
+            <p>每个主题色是浅底 + 实色芯（这一组的浅色和主色）；选中时实色铺满、出现对勾</p>
+          </header>
+          <div data-sample="panel">
+            <span data-sample="label">配色</span>
+            <div class="bd-segmented" role="radiogroup" aria-label="配色" data-bd-display="scheme">
+              <button type="button" role="radio" aria-checked="true" data-value="system">
+                <svg data-icon width="14" height="14" aria-hidden="true">
+                  <use href="#i-monitor" /></svg
+                >跟随系统
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="light">
+                <svg data-icon width="14" height="14" aria-hidden="true"><use href="#i-sun" /></svg
+                >浅色
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="dark">
+                <svg data-icon width="14" height="14" aria-hidden="true"><use href="#i-moon" /></svg
+                >深色
+              </button>
+            </div>
+            <span data-sample="label"><span>主题色</span></span>
+            <div role="radiogroup" aria-label="主题色" data-sample-accent data-sample="disc">
+              <button type="button" role="radio" aria-checked="true" data-value="blush">
+                <span data-part="swatch"><span data-check></span></span>雾粉
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="ruby">
+                <span data-part="swatch"><span data-check></span></span>玫瑰
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="ocean">
+                <span data-part="swatch"><span data-check></span></span>海蓝
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="teal">
+                <span data-part="swatch"><span data-check></span></span>青碧
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="graphite">
+                <span data-part="swatch"><span data-check></span></span>墨黑
+              </button>
+            </div>
+            <label data-sample="row"
+              >高对比模式<button
+                type="button"
+                class="bd-switch"
+                role="switch"
+                aria-checked="false"
+                aria-label="高对比模式"
+                data-bd-display="contrast"
+              ></button
+            ></label>
+          </div>
+        </article>
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>C · 色条</h2>
+            <p>一排圆角色块，选中的那块变宽、写上名字；悬停看其他的名字</p>
+          </header>
+          <div data-sample="panel">
+            <span data-sample="label">配色</span>
+            <div class="bd-segmented" role="radiogroup" aria-label="配色" data-bd-display="scheme">
+              <button type="button" role="radio" aria-checked="true" data-value="system">
+                <svg data-icon width="14" height="14" aria-hidden="true">
+                  <use href="#i-monitor" /></svg
+                >跟随系统
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="light">
+                <svg data-icon width="14" height="14" aria-hidden="true"><use href="#i-sun" /></svg
+                >浅色
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="dark">
+                <svg data-icon width="14" height="14" aria-hidden="true"><use href="#i-moon" /></svg
+                >深色
+              </button>
+            </div>
+            <span data-sample="label"><span>主题色</span></span>
+            <div role="radiogroup" aria-label="主题色" data-sample-accent data-sample="strip">
+              <button
+                type="button"
+                role="radio"
+                aria-checked="true"
+                data-value="blush"
+                aria-label="雾粉"
+                data-tip="雾粉"
+              >
+                <span data-check></span><span data-part="name">雾粉</span>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked="false"
+                data-value="ruby"
+                aria-label="玫瑰"
+                data-tip="玫瑰"
+              >
+                <span data-check></span><span data-part="name">玫瑰</span>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked="false"
+                data-value="ocean"
+                aria-label="海蓝"
+                data-tip="海蓝"
+              >
+                <span data-check></span><span data-part="name">海蓝</span>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked="false"
+                data-value="teal"
+                aria-label="青碧"
+                data-tip="青碧"
+              >
+                <span data-check></span><span data-part="name">青碧</span>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked="false"
+                data-value="graphite"
+                aria-label="墨黑"
+                data-tip="墨黑"
+              >
+                <span data-check></span><span data-part="name">墨黑</span>
+              </button>
+            </div>
+            <label data-sample="row"
+              >高对比模式<button
+                type="button"
+                class="bd-switch"
+                role="switch"
+                aria-checked="false"
+                aria-label="高对比模式"
+                data-bd-display="contrast"
+              ></button
+            ></label>
+          </div>
+        </article>
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>D · 列表</h2>
+            <p>一行一个，选中行浅灰底 + 对勾；面板更高，但最好认</p>
+          </header>
+          <div data-sample="panel">
+            <span data-sample="label">配色</span>
+            <div class="bd-segmented" role="radiogroup" aria-label="配色" data-bd-display="scheme">
+              <button type="button" role="radio" aria-checked="true" data-value="system">
+                <svg data-icon width="14" height="14" aria-hidden="true">
+                  <use href="#i-monitor" /></svg
+                >跟随系统
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="light">
+                <svg data-icon width="14" height="14" aria-hidden="true"><use href="#i-sun" /></svg
+                >浅色
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="dark">
+                <svg data-icon width="14" height="14" aria-hidden="true"><use href="#i-moon" /></svg
+                >深色
+              </button>
+            </div>
+            <span data-sample="label"><span>主题色</span></span>
+            <div role="radiogroup" aria-label="主题色" data-sample-accent data-sample="list">
+              <button type="button" role="radio" aria-checked="true" data-value="blush">
+                <span data-part="swatch"></span>雾粉<small>默认</small><span data-check></span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="ruby">
+                <span data-part="swatch"></span>玫瑰<span data-check></span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="ocean">
+                <span data-part="swatch"></span>海蓝<span data-check></span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="teal">
+                <span data-part="swatch"></span>青碧<span data-check></span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="graphite">
+                <span data-part="swatch"></span>墨黑<span data-check></span>
+              </button>
+            </div>
+            <label data-sample="row"
+              >高对比模式<button
+                type="button"
+                class="bd-switch"
+                role="switch"
+                aria-checked="false"
+                aria-label="高对比模式"
+                data-bd-display="contrast"
+              ></button
+            ></label>
+          </div>
+        </article>
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>E · 只放色点</h2>
+            <p>五个 34px 色点，名字写在「主题色」右边；悬停看名字</p>
+          </header>
+          <div data-sample="panel">
+            <span data-sample="label">配色</span>
+            <div class="bd-segmented" role="radiogroup" aria-label="配色" data-bd-display="scheme">
+              <button type="button" role="radio" aria-checked="true" data-value="system">
+                <svg data-icon width="14" height="14" aria-hidden="true">
+                  <use href="#i-monitor" /></svg
+                >跟随系统
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="light">
+                <svg data-icon width="14" height="14" aria-hidden="true"><use href="#i-sun" /></svg
+                >浅色
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-value="dark">
+                <svg data-icon width="14" height="14" aria-hidden="true"><use href="#i-moon" /></svg
+                >深色
+              </button>
+            </div>
+            <span data-sample="label"
+              ><span>主题色</span><span data-sample="current">雾粉</span></span
+            >
+            <div role="radiogroup" aria-label="主题色" data-sample-accent data-sample="bare">
+              <button
+                type="button"
+                role="radio"
+                aria-checked="true"
+                data-value="blush"
+                data-tip="雾粉"
+              >
+                <span data-check></span><span data-part="name">雾粉</span>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked="false"
+                data-value="ruby"
+                data-tip="玫瑰"
+              >
+                <span data-check></span><span data-part="name">玫瑰</span>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked="false"
+                data-value="ocean"
+                data-tip="海蓝"
+              >
+                <span data-check></span><span data-part="name">海蓝</span>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked="false"
+                data-value="teal"
+                data-tip="青碧"
+              >
+                <span data-check></span><span data-part="name">青碧</span>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked="false"
+                data-value="graphite"
+                data-tip="墨黑"
+              >
+                <span data-check></span><span data-part="name">墨黑</span>
+              </button>
+            </div>
+            <label data-sample="row"
+              >高对比模式<button
+                type="button"
+                class="bd-switch"
+                role="switch"
+                aria-checked="false"
+                aria-label="高对比模式"
+                data-bd-display="contrast"
+              ></button
+            ></label>
+          </div>
+        </article>
+      </section>
+    </main>
+    <div hidden role="radiogroup" aria-label="主题色" data-bd-display="accent" id="real">
+      <button type="button" role="radio" data-value="blush">雾粉</button>
+      <button type="button" role="radio" data-value="ruby">玫瑰</button>
+      <button type="button" role="radio" data-value="ocean">海蓝</button>
+      <button type="button" role="radio" data-value="teal">青碧</button>
+      <button type="button" role="radio" data-value="graphite">墨黑</button>
+    </div>
+    <script type="module">
+      // 样稿：各写法点哪个主题色，就替它点一下藏起来的框架色条（#real），由框架写 <html data-accent> 并记住；
+      // 样稿各组的 aria-checked 跟着 <html data-accent> 同步
+      const NAMES = { blush: '雾粉', ruby: '玫瑰', ocean: '海蓝', teal: '青碧', graphite: '墨黑' };
+      const root = document.documentElement;
+      const pick = (value) => document.querySelector(`#real [data-value="${value}"]`)?.click();
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-sample-accent]:not(.bd-segmented) [data-value]');
+        if (b) pick(b.dataset.value);
+      });
+      document.addEventListener('bd-change', (e) => {
+        if (e.target.matches('.bd-segmented[data-sample-accent]')) pick(e.detail.value);
+      });
+      const sync = () => {
+        const accent = root.dataset.accent ?? 'blush';
+        document.querySelectorAll('[data-sample-accent] [data-value]').forEach((b) => {
+          b.setAttribute('aria-checked', String(b.dataset.value === accent));
+        });
+        document.querySelectorAll('[data-sample="current"]').forEach((el) => {
+          el.textContent = NAMES[accent] ?? NAMES.blush;
+        });
+      };
+      new MutationObserver(sync).observe(root, {
+        attributes: true,
+        attributeFilter: ['data-accent'],
+      });
+      sync();
+    </script>
+  </body>
+</html>

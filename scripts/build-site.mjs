@@ -118,6 +118,12 @@ export const PAGES = [
 /** 设计决策：docs/decisions 里的对比页 → 标题、日期、结论 */
 export const DECISIONS = [
   [
+    'accent-picker',
+    '主题色选择器',
+    '2026-12',
+    '五种写法对比（色点、双色圆片、色条、列表、只放色点），选 C：色条。一排圆角色块，选中的那块变宽、用主按钮色写上对勾和名字',
+  ],
+  [
     'scheme',
     '主题色与强调样式',
     '2026-12',
@@ -235,12 +241,12 @@ const DISPLAY = `<button type="button" class="bd-button" data-shape="icon" data-
                   <button type="button" role="radio" aria-checked="false" data-value="dark">${icon('moon', 14)}深色</button>
                 </div>
                 <span data-part="label">主题色</span>
-                <div class="bd-segmented" role="radiogroup" aria-label="主题色" data-bd-display="accent">
-                  <button type="button" role="radio" aria-checked="true" data-value="blush"><span data-part="swatch"></span>雾粉</button>
-                  <button type="button" role="radio" aria-checked="false" data-value="ruby"><span data-part="swatch"></span>玫瑰</button>
-                  <button type="button" role="radio" aria-checked="false" data-value="ocean"><span data-part="swatch"></span>海蓝</button>
-                  <button type="button" role="radio" aria-checked="false" data-value="teal"><span data-part="swatch"></span>青碧</button>
-                  <button type="button" role="radio" aria-checked="false" data-value="graphite"><span data-part="swatch"></span>墨黑</button>
+                <div role="radiogroup" aria-label="主题色" data-bd-display="accent">
+                  <button type="button" role="radio" aria-checked="true" data-value="blush" data-tip="雾粉">雾粉</button>
+                  <button type="button" role="radio" aria-checked="false" data-value="ruby" data-tip="玫瑰">玫瑰</button>
+                  <button type="button" role="radio" aria-checked="false" data-value="ocean" data-tip="海蓝">海蓝</button>
+                  <button type="button" role="radio" aria-checked="false" data-value="teal" data-tip="青碧">青碧</button>
+                  <button type="button" role="radio" aria-checked="false" data-value="graphite" data-tip="墨黑">墨黑</button>
                 </div>
                 <label data-part="row">高对比模式<button type="button" class="bd-switch" role="switch" aria-checked="false" aria-label="高对比模式" data-bd-display="contrast"></button></label>
               </div>

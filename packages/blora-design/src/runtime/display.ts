@@ -2,7 +2,7 @@
  * 深浅色与高对比模式（DESIGN.md · Components · 顶栏、Colors · 对比度）
  *   [data-bd-display="theme"]     顶栏上的深浅色切换按钮：aria-pressed 表示现在是深色，点一下切换
  *   [data-bd-display="scheme"]    「主题设定」里的配色分段（bd-segmented）：system / light / dark
- *   [data-bd-display="accent"]    「主题设定」里的主题色分段（bd-segmented）：blush / ruby / ocean / teal / graphite
+ *   [data-bd-display="accent"]    「主题设定」里的主题色色条（role="radiogroup"）：blush / ruby / ocean / teal / graphite
  *   [data-bd-display="contrast"]  「主题设定」里的高对比模式开关（bd-switch）
  *
  * 用户的选择记在 localStorage 的 bd-display 里（{ theme?: 'light' | 'dark', contrast?: 'more' | 'normal', accent?: 主题色 }），
@@ -10,6 +10,7 @@
  * 主题色没选过、页面也没写时是默认的雾粉 blush（DESIGN.md · Colors · 主题色）。
  * 页面上同时有几个这样的控件时，状态始终一致。
  */
+import { choice } from './choice';
 import { define } from './core';
 
 type Prefs = { theme?: 'light' | 'dark'; contrast?: 'more' | 'normal'; accent?: string };
@@ -125,12 +126,21 @@ function schemePicker(el: HTMLElement): () => void {
 function accentPicker(el: HTMLElement): () => void {
   watch();
   sync();
+  // 色条不是分段控件：点击、方向键、只有选中项能 Tab 进入，这些单选行为在这里接上；选中的块自己变宽，不画滑块
+  const offChoice = choice(el, {
+    items: ':scope > [role="radio"]',
+    orientation: 'horizontal',
+    glide: false,
+  });
   const onChange = (e: Event): void => {
     const value = (e as CustomEvent<{ value?: string }>).detail?.value;
     if (typeof value === 'string' && /^[a-z]+$/.test(value)) save({ ...prefs, accent: value });
   };
   el.addEventListener('bd-change', onChange);
-  return () => el.removeEventListener('bd-change', onChange);
+  return () => {
+    el.removeEventListener('bd-change', onChange);
+    offChoice();
+  };
 }
 
 function contrastSwitch(el: HTMLElement): () => void {

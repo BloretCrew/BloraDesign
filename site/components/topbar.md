@@ -52,7 +52,7 @@ summary: 页面最上面的一条：左边面包屑或当前位置，右边全�
 顶栏右边放两个东西，运行时负责切换和记住选择，页面不写脚本：
 
 - **深浅色切换按钮**：`data-bd-display="theme"`，里面放月亮、太阳两个图标，点一下在浅色和深色之间切换。运行时用 `aria-pressed` 表示现在是深色（所以名字写「深色模式」），深色时显示太阳。
-- **主题设定**：`<div class="bd-popover" data-bd-display="settings">`，调色板图标按钮点开。上面是配色分段 `data-bd-display="scheme"`（跟随系统 / 浅色 / 深色，`data-value` 写 `system` / `light` / `dark`），中间是**主题色**分段 `data-bd-display="accent"`（雾粉 / 玫瑰 / 海蓝 / 青碧 / 墨黑，`data-value` 写 `blush` / `ruby` / `ocean` / `teal` / `graphite`，每项一个色点 `<span data-part="swatch"></span>` 加名字，色点在上、名字在下），最下面一行**高对比模式**：`<label data-part="row">` 里写「高对比模式」和开关 `data-bd-display="contrast"`，点文字也能切换。面板以配色和主题色为主，高对比模式只占一行。
+- **主题设定**：`<div class="bd-popover" data-bd-display="settings">`，调色板图标按钮点开。上面是配色分段 `data-bd-display="scheme"`（跟随系统 / 浅色 / 深色，`data-value` 写 `system` / `light` / `dark`），中间是**主题色**色条 `<div role="radiogroup" aria-label="主题色" data-bd-display="accent">`（雾粉 / 玫瑰 / 海蓝 / 青碧 / 墨黑，每项 `<button type="button" role="radio" data-value="…" data-tip="名字">名字</button>`，`data-value` 写 `blush` / `ruby` / `ocean` / `teal` / `graphite`）：一排圆角色块，每块是那个主题色的颜色，选中的那块变宽、写上对勾和名字，其他块悬停看名字；方向键也能选，和分段控件一样。最下面一行**高对比模式**：`<label data-part="row">` 里写「高对比模式」和开关 `data-bd-display="contrast"`，点文字也能切换。面板以配色和主题色为主，高对比模式只占一行。
 
 选择记在 `localStorage`（键名 `bd-display`），写到 `<html>` 的 `data-theme` / `data-contrast` / `data-accent` 上；没选过的跟随系统（深色模式、「增强对比度」），主题色默认雾粉。主题色只换主色这一组（主按钮、开关、选中、编号、雾粉标签），灰色和状态色不变（DESIGN.md · Colors · 主题色）。页面上几处控件的状态始终一致。引入运行时的 `<script>` 写 `blocking="render"`，打开页面的第一帧就是用户选过的配色。
 
@@ -89,21 +89,33 @@ summary: 页面最上面的一条：左边面包屑或当前位置，右边全�
           <button type="button" role="radio" aria-checked="false" data-value="dark">深色</button>
         </div>
         <span data-part="label">主题色</span>
-        <div class="bd-segmented" role="radiogroup" aria-label="主题色" data-bd-display="accent">
-          <button type="button" role="radio" aria-checked="true" data-value="blush">
-            <span data-part="swatch"></span>雾粉
+        <div role="radiogroup" aria-label="主题色" data-bd-display="accent">
+          <button type="button" role="radio" aria-checked="true" data-value="blush" data-tip="雾粉">
+            雾粉
           </button>
-          <button type="button" role="radio" aria-checked="false" data-value="ruby">
-            <span data-part="swatch"></span>玫瑰
+          <button type="button" role="radio" aria-checked="false" data-value="ruby" data-tip="玫瑰">
+            玫瑰
           </button>
-          <button type="button" role="radio" aria-checked="false" data-value="ocean">
-            <span data-part="swatch"></span>海蓝
+          <button
+            type="button"
+            role="radio"
+            aria-checked="false"
+            data-value="ocean"
+            data-tip="海蓝"
+          >
+            海蓝
           </button>
-          <button type="button" role="radio" aria-checked="false" data-value="teal">
-            <span data-part="swatch"></span>青碧
+          <button type="button" role="radio" aria-checked="false" data-value="teal" data-tip="青碧">
+            青碧
           </button>
-          <button type="button" role="radio" aria-checked="false" data-value="graphite">
-            <span data-part="swatch"></span>墨黑
+          <button
+            type="button"
+            role="radio"
+            aria-checked="false"
+            data-value="graphite"
+            data-tip="墨黑"
+          >
+            墨黑
           </button>
         </div>
         <label data-part="row">
@@ -184,7 +196,7 @@ summary: 页面最上面的一条：左边面包屑或当前位置，右边全�
 | 搜索按钮          | `<button class="bd-button" data-shape="icon" data-part="search">`：只在 ≤640 出现                                                                                                                                        |
 | 头像              | [bd-avatar](components/avatar.md)，在顶栏里是 35 × 35                                                                                                                                                                    |
 | 深浅色切换        | `<button class="bd-button" data-shape="icon" data-bd-display="theme">`，月亮、太阳两个图标                                                                                                                               |
-| 主题设定          | `<div class="bd-popover" data-bd-display="settings">`：配色分段（`data-bd-display="scheme"`）+ 主题色分段（`data-bd-display="accent"`）+ 一行高对比模式（`<label data-part="row">` + 开关 `data-bd-display="contrast"`） |
+| 主题设定          | `<div class="bd-popover" data-bd-display="settings">`：配色分段（`data-bd-display="scheme"`）+ 主题色色条（`data-bd-display="accent"`）+ 一行高对比模式（`<label data-part="row">` + 开关 `data-bd-display="contrast"`） |
 
 在 [bd-app](components/app.md) 里，≤900 时顶栏排在最上面，侧栏变成的横向导航条紧跟在它下面。页面标题不放在顶栏里，写在下面的页头格（`bd-tile data-variant="page"`，见 [bd-tile](components/tile.md)）。
 

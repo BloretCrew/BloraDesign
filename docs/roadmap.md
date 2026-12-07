@@ -170,8 +170,9 @@
 - 主题色（2026-12-06，对比页：`docs/decisions/scheme.html`）：用户觉得整体太淡，但要改的是主色、不是灰色。二十个方案里留下五个：雾粉（默认）、玫瑰 `ruby`、海蓝 `ocean`、青碧 `teal`、墨黑 `graphite`。
   - 只换主色这一组（`primary`、`on-primary`、`blush.*`），画布、格子、墨色文字、暖杏、蔷薇不变；`blush` 仍是这一组的角色名。
   - DESIGN.md 新增 YAML `accents`（各主题色在浅色、深色、高对比下取 Cortado 的哪个颜色），生成器给每个选择器多加一个 `[data-accent]`，所以深浅色、高对比的各种组合下都是主题色那一格生效；另有色点变量 `--bd-accent-<名字>`。
-  - 顶栏「主题设定」里加主题色分段 `data-bd-display="accent"`，运行时写 `<html data-accent>` 并记住。
+  - 顶栏「主题设定」里加主题色选择 `data-bd-display="accent"`，运行时写 `<html data-accent>` 并记住。
   - 颜色补进 Cortado 0.2.0（red、sky、teal、slate 四个色系，共 62 个）。
+  - 主题色选择器（2026-12-07，对比页：`docs/decisions/accent-picker.html`）：分段控件里放色点太像表单，五种写法里选 C 色条：一排圆角色块，选中的那块变宽、用主按钮色写上对勾和名字。不再是 `bd-segmented`，单选行为由运行时接上。
 
 **已定（2026-11-27，对比页：`docs/decisions/phase-1.html`）**
 

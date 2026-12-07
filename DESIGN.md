@@ -542,7 +542,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 
 深色模式由 `cortado.dark` 决定：默认跟随系统，`<html data-theme="light|dark">` 可以强制指定。深色下格子不加投影。
 
-**主题色**：默认主色是雾粉，用户可以在顶栏「主题设定」里换成另外四种：玫瑰 `ruby`、海蓝 `ocean`、青碧 `teal`、墨黑 `graphite`。换的只是主色这一组：`primary`、`on-primary` 和 `blush.*`（主按钮、开关、复选、进度、选中、编号、雾粉标签、强调格的实色标记）；画布、格子、墨色文字和暖杏、蔷薇两组状态色都不变。`blush` 是这一组的角色名，换了主题色仍然叫 blush。YAML 的 `accents` 列出每个主题色在浅色、深色和高对比模式下各取 Cortado 的哪个颜色，运行时写到 `<html data-accent="ruby|ocean|teal|graphite">` 上（不写或写 `blush` 是雾粉）。墨黑在深色模式下是浅灰底、深色字的主按钮。主按钮白字在默认外观下：雾粉 3.27、玫瑰 4.30、海蓝 4.24、青碧 3.75、墨黑 13.7；高对比模式下都 ≥ 4.5:1。`--bd-accent-<名字>` 是各主题色在当前深浅色下的主按钮色，只给主题设定里的色点用。
+**主题色**：默认主色是雾粉，用户可以在顶栏「主题设定」里换成另外四种：玫瑰 `ruby`、海蓝 `ocean`、青碧 `teal`、墨黑 `graphite`。换的只是主色这一组：`primary`、`on-primary` 和 `blush.*`（主按钮、开关、复选、进度、选中、编号、雾粉标签、强调格的实色标记）；画布、格子、墨色文字和暖杏、蔷薇两组状态色都不变。`blush` 是这一组的角色名，换了主题色仍然叫 blush。YAML 的 `accents` 列出每个主题色在浅色、深色和高对比模式下各取 Cortado 的哪个颜色，运行时写到 `<html data-accent="ruby|ocean|teal|graphite">` 上（不写或写 `blush` 是雾粉）。墨黑在深色模式下是浅灰底、深色字的主按钮。主按钮白字在默认外观下：雾粉 3.27、玫瑰 4.30、海蓝 4.24、青碧 3.75、墨黑 13.7；高对比模式下都 ≥ 4.5:1。`--bd-accent-<名字>` 是各主题色在当前深浅色下的主按钮色，只给主题设定里的色条用。
 
 **对比度**：主标准是 WCAG 2 AA（各国无障碍法规引用的都是它），APCA 作辅助。
 
@@ -807,7 +807,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 | `fonts.<名>`            | `--bd-font-<名>`                                                   | `--bd-font-sans`、`--bd-font-mono`                |
 | `motion.<名>`           | `--bd-<名>`                                                        | `--bd-ease-out`、`--bd-duration`                  |
 | `elevation.<模式>.<名>` | `--bd-shadow-<名>`                                                 | `--bd-shadow-tile`、`--bd-shadow-focus`           |
-| `accents.<名字>`        | 换掉主色这一组；另有色点 `--bd-accent-<名字>`                      | `<html data-accent="ocean">`、`--bd-accent-ocean` |
+| `accents.<名字>`        | 换掉主色这一组；另有色条用的 `--bd-accent-<名字>`                  | `<html data-accent="ocean">`、`--bd-accent-ocean` |
 
 ### 外壳与构图
 
@@ -848,7 +848,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 ```
 
 - **侧栏**：底部用量 `data-part="note"` 里是 `<span>` 标签、`<data>` 数值和一条 `bd-progress`。导航项是 `bd-rail` 里没有 `data-part` 的 `<a>` / `<button>`，当前项写 `aria-current="page"`。链接的 `aria-current` 由页面或路由设置；按钮型导航项由运行时在点击时切换（加 `data-bd-controlled` 则只发 `bd-change` 事件）。收起状态写在收起按钮的 `aria-expanded` 上，运行时会记住用户的选择；≤1280 自动收起、不能手动展开；≤900 同一份标记变成横向导航条，不需要另写移动端导航。导航项是链接的多页面网站，换页时选中底也从上一页的位置连续滑到新位置（运行时在离开页面时记下位置，新页面从那里滑过去；引入运行时的脚本写 `blocking="render"`，新页面第一帧就有选中底）。
-- **深浅色和主题设定**：顶栏右边放两个东西。一是深浅色切换按钮 `<button class="bd-button" data-shape="icon" data-bd-display="theme" aria-label="深色模式">`，里面放月亮、太阳两个图标，点一下切换；运行时用 `aria-pressed` 表示现在是深色，深色时显示太阳。二是「主题设定」`<div class="bd-popover" data-bd-display="settings">`，调色板图标按钮点开：配色分段 `data-bd-display="scheme"`（`data-value` 为 `system` / `light` / `dark`），主题色分段 `data-bd-display="accent"`（`data-value` 为 `blush` / `ruby` / `ocean` / `teal` / `graphite`，每项一个色点 `<span data-part="swatch"></span>` 加名字，Colors · 主题色），最下面一行高对比模式（`<label data-part="row">`：文字「高对比模式」+ 开关 `data-bd-display="contrast"`，点文字也能切换）。面板以配色和主题色为主：主题色每项是 20px 色点、名字在下面；高对比模式只占一行，不放图标和说明。深浅色放在外面，一键切换；高对比模式放在主题设定里，入口在顶栏上、点一下就能找到（Colors · 对比度）。运行时把选择记在 `localStorage`（键名 `bd-display`）、写到 `<html>` 的 `data-theme` / `data-contrast` / `data-accent` 上，没选过的跟随系统；页面不写脚本。
+- **深浅色和主题设定**：顶栏右边放两个东西。一是深浅色切换按钮 `<button class="bd-button" data-shape="icon" data-bd-display="theme" aria-label="深色模式">`，里面放月亮、太阳两个图标，点一下切换；运行时用 `aria-pressed` 表示现在是深色，深色时显示太阳。二是「主题设定」`<div class="bd-popover" data-bd-display="settings">`，调色板图标按钮点开：配色分段 `data-bd-display="scheme"`（`data-value` 为 `system` / `light` / `dark`），主题色色条 `<div role="radiogroup" aria-label="主题色" data-bd-display="accent">`（每项 `<button type="button" role="radio" data-value="…" data-tip="名字">名字</button>`，`data-value` 为 `blush` / `ruby` / `ocean` / `teal` / `graphite`，键盘和分段控件一样；Colors · 主题色），最下面一行高对比模式（`<label data-part="row">`：文字「高对比模式」+ 开关 `data-bd-display="contrast"`，点文字也能切换）。面板以配色和主题色为主。主题色是一排五个圆角色块（高 40、圆角 11、间距 5），每块是那个主题色自己的颜色；选中的那块变宽到其他块的 2.6 倍，底色和字是当前的主按钮色（`primary` / `on-primary`，高对比模式下也够清楚），写上对勾和名字；其他几块只有颜色，名字悬停时看。这里的颜色就是要选的内容，不算装饰色块。高对比模式只占一行，不放图标和说明。深浅色放在外面，一键切换；高对比模式放在主题设定里，入口在顶栏上、点一下就能找到（Colors · 对比度）。运行时把选择记在 `localStorage`（键名 `bd-display`）、写到 `<html>` 的 `data-theme` / `data-contrast` / `data-accent` 上，没选过的跟随系统；页面不写脚本。
 - **拼图**：`data-cols` 1–6 决定列数，`--bd-columns` 只在桌面列数下生效，用来设定列宽比例。`data-grow` 让这一行撑满剩余高度（只用于弹性内容），`data-align="start"` 让格子顶部对齐、底边参差（看板），`data-index="none"` 让这一行不编号（同类卡片），`data-grow="fit"` 让这一行正好填满窗口剩余高度、不被内容撑高（主从视图：收件箱，两栏各自滚动）。上下叠放的格子用 `bd-stack` 包起来放进拼图，最后一个格子吃掉剩余高度。
 - **格子**：`data-grow` 的子元素跟随格子长高；`data-density="compact"` 用紧凑内边距（可写在格子或任意祖先上）。收束行 `<footer data-part="foot">` 固定在底部，两端对齐：左边一行说明 `<p>`（可带 13px 图标）或一组按钮 `data-part="actions"`，右边等宽标签 `data-part="tag"`、分页或文字链接 `<a data-part="link">`（雾粉墨色，悬停时箭头往外挪）。`data-variant="tint"` 是一条浅底说明条，`data-align="start"` 左对齐排开（一组复选框）；收束元素本身是一个组件（上传区、步骤条）时直接在组件上写 `data-part="foot"`。格子里的说明段落直接写 `<p>`（13 / ink-description），导语写 `<p data-part="lead">`，一组按钮写 `data-part="actions"`；整个格子可点时用 `<a class="bd-tile">`（悬停浅底）。
 - **强调格**：`<article class="bd-tile" data-featured>`，一行同类格子里突出一个（Shapes · 强调）。标题前的编号徽标（拼图、`bd-layout` 里）、标题行 `bd-item` 的图标底 `data-part="icon"` 变成主色实底、白字；指标格的读数 `data-part="value"` 用雾粉墨色。没有装饰线、没有底色，手机上也保留。

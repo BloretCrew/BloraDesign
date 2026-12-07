@@ -210,12 +210,15 @@ test('选择块：多选切换并带上全部按下的值；单选的时间段�
   await page.locator('#chips > button').nth(1).click();
   expect(await values).toEqual(['待付款', 'shipping']);
   await expect(page.locator('#chips > button').nth(1)).toHaveAttribute('aria-pressed', 'true');
-  // 选中的块雾粉浅底、去掉投影
-  const bg = await page
-    .locator('#chips > button')
-    .nth(1)
-    .evaluate((el) => getComputedStyle(el).boxShadow);
-  expect(bg).not.toContain('rgba(0, 0, 0');
+  // 选中的块雾粉浅底、去掉投影（投影淡出有过渡，等它走完再看；刚点完时 WebKit 可能还读到透明的投影）
+  await expect
+    .poll(() =>
+      page
+        .locator('#chips > button')
+        .nth(1)
+        .evaluate((el) => getComputedStyle(el).boxShadow),
+    )
+    .not.toContain('rgba(0, 0, 0');
   const slots = page.locator('#slots > button');
   await slots.first().focus();
   await page.keyboard.press('ArrowRight');
