@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "@bloret-crew/blora-check": "workspace:*",
-    "@bloret-crew/cortado": "^0.1.2",
+    "@bloret-crew/cortado": "^0.2.0",
     "@bloret-crew/stylelint-config-blora": "workspace:*",
     "@changesets/cli": "^3.0.3",
     "@eslint/js": "^10.0.1",

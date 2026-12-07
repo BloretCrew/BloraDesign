@@ -46,7 +46,7 @@
     "prepack": "node ../../scripts/build-site.mjs"
   },
   "dependencies": {
-    "@bloret-crew/cortado": "^0.1.2"
+    "@bloret-crew/cortado": "^0.2.0"
   },
   "browserslist": [
     "last 2 Chrome major versions",
