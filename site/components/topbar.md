@@ -52,7 +52,7 @@ summary: 页面最上面的一条：左边面包屑或当前位置，右边全�
 顶栏右边放两个东西，运行时负责切换和记住选择，页面不写脚本：
 
 - **深浅色切换按钮**：`data-bd-display="theme"`，里面放月亮、太阳两个图标，点一下在浅色和深色之间切换。运行时用 `aria-pressed` 表示现在是深色（所以名字写「深色模式」），深色时显示太阳。
-- **主题设定**：`<div class="bd-popover" data-bd-display="settings">`，调色板图标按钮点开。上面是配色分段 `data-bd-display="scheme"`（跟随系统 / 浅色 / 深色，`data-value` 写 `system` / `light` / `dark`），中间是**主题色**分段 `data-bd-display="accent"`（雾粉 / 玫瑰 / 海蓝 / 青碧 / 墨黑，`data-value` 写 `blush` / `ruby` / `ocean` / `teal` / `graphite`，每项前面放一个色点 `<span data-part="swatch"></span>`），下面托盘里一行**高对比模式**：图标、一句说明、开关 `data-bd-display="contrast"`。
+- **主题设定**：`<div class="bd-popover" data-bd-display="settings">`，调色板图标按钮点开。上面是配色分段 `data-bd-display="scheme"`（跟随系统 / 浅色 / 深色，`data-value` 写 `system` / `light` / `dark`），中间是**主题色**分段 `data-bd-display="accent"`（雾粉 / 玫瑰 / 海蓝 / 青碧 / 墨黑，`data-value` 写 `blush` / `ruby` / `ocean` / `teal` / `graphite`，每项一个色点 `<span data-part="swatch"></span>` 加名字，色点在上、名字在下），最下面一行**高对比模式**：`<label data-part="row">` 里写「高对比模式」和开关 `data-bd-display="contrast"`，点文字也能切换。面板以配色和主题色为主，高对比模式只占一行。
 
 选择记在 `localStorage`（键名 `bd-display`），写到 `<html>` 的 `data-theme` / `data-contrast` / `data-accent` 上；没选过的跟随系统（深色模式、「增强对比度」），主题色默认雾粉。主题色只换主色这一组（主按钮、开关、选中、编号、雾粉标签），灰色和状态色不变（DESIGN.md · Colors · 主题色）。页面上几处控件的状态始终一致。引入运行时的 `<script>` 写 `blocking="render"`，打开页面的第一帧就是用户选过的配色。
 
@@ -106,30 +106,17 @@ summary: 页面最上面的一条：左边面包屑或当前位置，右边全�
             <span data-part="swatch"></span>墨黑
           </button>
         </div>
-        <ul class="bd-tray">
-          <li class="bd-item">
-            <span data-part="icon" data-tone="blush">
-              <svg data-icon width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 18a6 6 0 0 0 0-12v12z" fill="currentColor" />
-              </svg>
-            </span>
-            <div>
-              <strong>高对比模式</strong>
-              <small>加深文字、边界和焦点，更容易看清。系统开启「增强对比度」时自动打开。</small>
-            </div>
-            <span data-part="end">
-              <button
-                type="button"
-                class="bd-switch"
-                role="switch"
-                aria-checked="false"
-                aria-label="高对比模式"
-                data-bd-display="contrast"
-              ></button>
-            </span>
-          </li>
-        </ul>
+        <label data-part="row">
+          高对比模式
+          <button
+            type="button"
+            class="bd-switch"
+            role="switch"
+            aria-checked="false"
+            aria-label="高对比模式"
+            data-bd-display="contrast"
+          ></button>
+        </label>
       </div>
     </div>
   </div>
@@ -188,16 +175,16 @@ summary: 页面最上面的一条：左边面包屑或当前位置，右边全�
 
 ## 写法
 
-| 写在哪            | 写法                                                                                                                                                                                    |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<header>`        | `class="bd-topbar"`，[bd-page](components/page.md) 的第一个孩子                                                                                                                         |
-| 左边              | [bd-breadcrumb](components/breadcrumb.md)、一个 [bd-pill](components/pill.md) 或一段标题                                                                                                |
-| `data-part="end"` | 右边的一组东西，自动靠右                                                                                                                                                                |
-| 搜索框            | `<label class="bd-input" data-part="search">`：240 宽，≤1100 是 190，≤640 隐藏                                                                                                          |
-| 搜索按钮          | `<button class="bd-button" data-shape="icon" data-part="search">`：只在 ≤640 出现                                                                                                       |
-| 头像              | [bd-avatar](components/avatar.md)，在顶栏里是 35 × 35                                                                                                                                   |
-| 深浅色切换        | `<button class="bd-button" data-shape="icon" data-bd-display="theme">`，月亮、太阳两个图标                                                                                              |
-| 主题设定          | `<div class="bd-popover" data-bd-display="settings">`：配色分段（`data-bd-display="scheme"`）+ 主题色分段（`data-bd-display="accent"`）+ 高对比模式开关（`data-bd-display="contrast"`） |
+| 写在哪            | 写法                                                                                                                                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `<header>`        | `class="bd-topbar"`，[bd-page](components/page.md) 的第一个孩子                                                                                                                                                          |
+| 左边              | [bd-breadcrumb](components/breadcrumb.md)、一个 [bd-pill](components/pill.md) 或一段标题                                                                                                                                 |
+| `data-part="end"` | 右边的一组东西，自动靠右                                                                                                                                                                                                 |
+| 搜索框            | `<label class="bd-input" data-part="search">`：240 宽，≤1100 是 190，≤640 隐藏                                                                                                                                           |
+| 搜索按钮          | `<button class="bd-button" data-shape="icon" data-part="search">`：只在 ≤640 出现                                                                                                                                        |
+| 头像              | [bd-avatar](components/avatar.md)，在顶栏里是 35 × 35                                                                                                                                                                    |
+| 深浅色切换        | `<button class="bd-button" data-shape="icon" data-bd-display="theme">`，月亮、太阳两个图标                                                                                                                               |
+| 主题设定          | `<div class="bd-popover" data-bd-display="settings">`：配色分段（`data-bd-display="scheme"`）+ 主题色分段（`data-bd-display="accent"`）+ 一行高对比模式（`<label data-part="row">` + 开关 `data-bd-display="contrast"`） |
 
 在 [bd-app](components/app.md) 里，≤900 时顶栏排在最上面，侧栏变成的横向导航条紧跟在它下面。页面标题不放在顶栏里，写在下面的页头格（`bd-tile data-variant="page"`，见 [bd-tile](components/tile.md)）。
 

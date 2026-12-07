@@ -6,7 +6,7 @@
  *   bd-popover     触发按钮 + 任意内容的浮层
  *   bd-popconfirm  原位确认：标题、说明、取消 / 确认（data-part="cancel" / "confirm"）
  *   悬浮提示：任何元素写 data-tip="文字"（不要用 title，它会露出浏览器原生的提示框）
- *   深浅色与主题设定：顶栏上的 [data-bd-display="theme"] 按钮、bd-popover[data-bd-display="settings"] 面板（配色、主题色、高对比；运行时见 display.ts）
+ *   深浅色与主题设定：顶栏上的 [data-bd-display="theme"] 按钮、bd-popover[data-bd-display="settings"] 面板（配色、主题色、一行高对比模式；运行时见 display.ts）
  * 面板的底座、定位和展开动画见 overlay.css；这里只管面板里的内容
  */
 @layer bd.components {
@@ -208,43 +208,14 @@
     display: none;
   }
 
-  /* ---- 主题色的色点：颜色是那个主题色在当前深浅色下的主按钮色（DESIGN.md · Colors · 主题色） ---- */
-  [data-bd-display='accent'] [data-part='swatch'] {
-    flex-shrink: 0;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--bd-accent-swatch, var(--bd-primary));
-  }
-
-  [data-bd-display='accent'] > [data-value='blush'] {
-    --bd-accent-swatch: var(--bd-accent-blush);
-  }
-
-  [data-bd-display='accent'] > [data-value='ruby'] {
-    --bd-accent-swatch: var(--bd-accent-ruby);
-  }
-
-  [data-bd-display='accent'] > [data-value='ocean'] {
-    --bd-accent-swatch: var(--bd-accent-ocean);
-  }
-
-  [data-bd-display='accent'] > [data-value='teal'] {
-    --bd-accent-swatch: var(--bd-accent-teal);
-  }
-
-  [data-bd-display='accent'] > [data-value='graphite'] {
-    --bd-accent-swatch: var(--bd-accent-graphite);
-  }
-
-  /* ---- 主题设定面板：配色分段 + 主题色分段 + 高对比模式（托盘里的一行，带说明和开关） ---- */
+  /* ---- 主题设定面板：配色分段、主题色分段，最下面一行高对比模式（DESIGN.md · Components · 顶栏） ---- */
   .bd-popover[data-bd-display='settings'] > [data-part='panel'] {
-    width: 300px;
+    width: 320px;
     padding: 14px;
     border-radius: 15px;
 
     > * + * {
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     > [data-part='label'] {
@@ -269,16 +240,55 @@
       }
     }
 
-    /* 主题色分段：五项放得下，左右留白收窄；每项一个色点 + 名字 */
+    /* 主题色：一项一个大色点，名字写在下面 */
     > [data-bd-display='accent'] > * {
-      gap: 5px;
-      padding: 0 4px;
+      flex-direction: column;
+      gap: 6px;
+      height: 62px;
+      padding: 0;
+      font-size: 12px;
     }
 
-    .bd-item small {
-      overflow: visible;
-      white-space: normal;
-      text-overflow: clip;
+    /* 高对比模式：一行，左边文字、右边开关；点文字也能切换 */
+    > [data-part='row'] {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 2px 0;
+      font-size: 13px;
+      font-weight: 560;
+      color: var(--bd-ink-secondary);
+      cursor: pointer;
     }
+  }
+
+  /* 主题色的色点：颜色是那个主题色在当前深浅色下的主按钮色（DESIGN.md · Colors · 主题色） */
+  [data-bd-display='accent'] [data-part='swatch'] {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--bd-accent-swatch, var(--bd-primary));
+  }
+
+  [data-bd-display='accent'] > [data-value='blush'] {
+    --bd-accent-swatch: var(--bd-accent-blush);
+  }
+
+  [data-bd-display='accent'] > [data-value='ruby'] {
+    --bd-accent-swatch: var(--bd-accent-ruby);
+  }
+
+  [data-bd-display='accent'] > [data-value='ocean'] {
+    --bd-accent-swatch: var(--bd-accent-ocean);
+  }
+
+  [data-bd-display='accent'] > [data-value='teal'] {
+    --bd-accent-swatch: var(--bd-accent-teal);
+  }
+
+  [data-bd-display='accent'] > [data-value='graphite'] {
+    --bd-accent-swatch: var(--bd-accent-graphite);
   }
 }

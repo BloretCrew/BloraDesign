@@ -88,6 +88,12 @@ test('高对比模式：开关写 data-contrast 并记住；没选过时跟随�
   expect(await attr(page, 'data-contrast')).toBe('normal');
   await page.reload();
   expect(await attr(page, 'data-contrast')).toBe('normal');
+
+  // 高对比模式只占一行：点「高对比模式」几个字也能切换
+  await openSettings(page);
+  await page.locator(`${settings} [data-part="row"]`).click({ position: { x: 12, y: 8 } });
+  expect(await attr(page, 'data-contrast')).toBe('more');
+  await expect(sw).toHaveAttribute('aria-checked', 'true');
 });
 
 test('主题色：分段写 data-accent 并记住；只换主色这一组，深色和高对比模式下也是这个主题色', async ({

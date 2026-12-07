@@ -63,10 +63,6 @@
         <path d="M8 21h8" />
         <path d="M12 17v4" />
       </symbol>
-      <symbol id="i-contrast" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="10" />
-        <path d="M12 18a6 6 0 0 0 0-12v12z" fill="currentColor" />
-      </symbol>
       <symbol id="i-moon" viewBox="0 0 24 24">
         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
       </symbol>
@@ -344,31 +340,17 @@
                     <span data-part="swatch"></span>墨黑
                   </button>
                 </div>
-                <ul class="bd-tray">
-                  <li class="bd-item">
-                    <span data-part="icon" data-tone="blush">
-                      <svg data-icon width="15" height="15" aria-hidden="true">
-                        <use href="#i-contrast" />
-                      </svg>
-                    </span>
-                    <div>
-                      <strong>高对比模式</strong>
-                      <small
-                        >加深文字、边界和焦点，更容易看清。系统开启「增强对比度」时自动打开。</small
-                      >
-                    </div>
-                    <span data-part="end">
-                      <button
-                        type="button"
-                        class="bd-switch"
-                        role="switch"
-                        aria-checked="false"
-                        aria-label="高对比模式"
-                        data-bd-display="contrast"
-                      ></button>
-                    </span>
-                  </li>
-                </ul>
+                <label data-part="row">
+                  高对比模式
+                  <button
+                    type="button"
+                    class="bd-switch"
+                    role="switch"
+                    aria-checked="false"
+                    aria-label="高对比模式"
+                    data-bd-display="contrast"
+                  ></button>
+                </label>
               </div>
             </div>
             <button
