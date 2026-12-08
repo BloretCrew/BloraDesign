@@ -30,7 +30,7 @@ summary: 外壳右边的主区：顶栏、页头格、一行一行的拼图从�
 
 ## 页头格
 
-每页的标题写成一个格子 `<header class="bd-tile" data-variant="page">`，不让文字直接漂在画布上。里面依次是等宽小标题 `data-part="eyebrow"`、`<h1>`、一句说明 `<p>`，本页操作放在右边的 `data-part="end"`。页头格不编号。
+每页的标题写成一个格子 `<header class="bd-tile" data-variant="page">`，不让文字直接漂在画布上（唯一的例外是[官网类页面](#官网类页面)每段开头的段落标题）。里面依次是等宽小标题 `data-part="eyebrow"`、`<h1>`、一句说明 `<p>`，本页操作放在右边的 `data-part="end"`。页头格不编号。
 
 ```html canvas
 <header class="bd-tile" data-variant="page">
@@ -213,6 +213,40 @@ go(location.hash.slice(1), { focus: false });
 
 内容少的页面也按[构图规则](guides/layout.md)把内容排满一行，不要把一个窄表单格子孤零零地放在画布正中。
 
+## 官网类页面
+
+产品官网、落地页、价格页这类给访客从上往下读的页面写 `<main class="bd-page" data-width="site">`：最宽 1280（含页边距）、居中，宽屏上两边露出画布，顶栏也跟着变窄。控制台、设置、文档中心这类工作页面不要写，仍然铺满。
+
+页面按内容分成几段（首屏、功能、价格、客户……），段与段之间空 48（≤900 是 32，≤640 是 24），段内的行仍然是 6 的细缝。
+
+- **段落标题**：一段开头写一个 `<header class="bd-head">`，直接放在 `bd-page` 里、这一段的第一行前面，前面自动空出段距。标题 26 号 / 650（≤640 是 22），说明 14.5 号，右边 `data-part="end"` 放这一段的一个操作（文字链接、分段控件、分页）。左右缩进 18（≤640 是 16），和格子里的文字对齐；不编号。手机上右边放不下时照样写 `data-wrap`。
+- **没有标题的一段**（服务状态、预约表单、页脚）：在这一段的第一行写 `data-break`。
+- 首屏是第一段，大标题放在首屏格子里，不写段落标题。
+- 画布上只放段落标题这一行：正文、列表、按钮组、表单仍然放在格子里，同类卡片仍然拼在一起。
+
+```html
+<body>
+  <main class="bd-page" data-width="site">
+    <header class="bd-topbar">…</header>
+    <section class="bd-mosaic" data-cols="2" data-index="none">…首屏…</section>
+
+    <header class="bd-head" data-wrap id="pricing">
+      <h2>简单透明的价格</h2>
+      <p>按月或按年付费，随时升降级，超出部分按量计费</p>
+      <div data-part="end">
+        <div class="bd-segmented" role="radiogroup" aria-label="付费周期">…</div>
+      </div>
+    </header>
+    <section class="bd-mosaic" data-cols="4" data-index="none">…套餐卡…</section>
+    <section class="bd-mosaic" data-cols="2" data-index="none">…费用估算…</section>
+
+    <section class="bd-mosaic" data-break data-cols="2" data-index="none">…预约表单…</section>
+  </main>
+</body>
+```
+
+导航里的锚点（`href="#pricing"`）写在段落标题上，跳过去时标题在最上面。完整的页面见[官网首页](pages/home.html)。
+
 ## 写法
 
 | 写在哪                | 写法                                                                                                                  |
@@ -225,6 +259,9 @@ go(location.hash.slice(1), { focus: false });
 | `data-part="end"`     | 页头格右边的本页操作，竖向居中；≤640 换到说明下面                                                                     |
 | `bd-tabs`             | 页头格最后一行的页签，占满整行                                                                                        |
 | `data-part="view"`    | 一个场景或页签面板，`hidden` 切换；不占盒子                                                                           |
+| `data-width="site"`   | 官网类页面：最宽 1280、居中；只用于没有侧栏的页面                                                                     |
+| 段落标题              | 官网类页面里直接放在 `bd-page` 里的 `bd-head`：26 号 / 650（≤640 是 22），缩进 18（≤640 是 16），前面空出段距，不编号 |
+| `data-break`          | 官网类页面里没有段落标题的一段，写在这一段的第一行上：前面空出段距 48（≤900 是 32，≤640 是 24）                       |
 
 ## 对照
 
@@ -250,4 +287,4 @@ go(location.hash.slice(1), { focus: false });
 </main>
 ```
 
-标题写进页头格，不要漂在画布上；页面的边距和行距由外壳和页面决定，不要自己加 `padding` 或空白占位。
+标题写进页头格，不要漂在画布上（官网类页面的段落标题是唯一的例外）；页面的边距和行距由外壳和页面决定，不要自己加 `padding` 或空白占位，官网类页面的段距用 `data-break`。

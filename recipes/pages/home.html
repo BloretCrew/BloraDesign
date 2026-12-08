@@ -291,7 +291,7 @@
       </symbol>
     </svg>
 
-    <main class="bd-page" id="top">
+    <main class="bd-page" data-width="site" id="top">
       <header class="bd-topbar">
         <a data-pattern="brand" href="#top"
           ><span data-part="logo"
@@ -681,18 +681,18 @@
       </section>
 
       <!-- 功能 -->
-      <section class="bd-mosaic" data-cols="1" data-index="none" id="features">
+      <header class="bd-head" data-wrap id="features">
+        <h2>从提交到上线，一个平台管完</h2>
+        <p>构建、预览、网络和监控不用再拼四家服务</p>
+        <div data-part="end">
+          <a class="bd-button" data-variant="ghost" data-size="sm" href="docs.html"
+            >产品文档<svg data-icon width="13" height="13" aria-hidden="true">
+              <use href="#i-arrow-right" /></svg
+          ></a>
+        </div>
+      </header>
+      <section class="bd-mosaic" data-cols="1" data-index="none">
         <article class="bd-tile">
-          <header class="bd-head">
-            <h2>从提交到上线，一个平台管完</h2>
-            <p>构建、预览、网络和监控不用再拼四家服务</p>
-            <div data-part="end">
-              <a class="bd-button" data-variant="ghost" data-size="sm" href="docs.html"
-                >产品文档<svg data-icon width="13" height="13" aria-hidden="true">
-                  <use href="#i-arrow-right" /></svg
-              ></a>
-            </div>
-          </header>
           <div class="bd-tabs" role="tablist" aria-label="产品功能" id="featureTabs">
             <button type="button" role="tab" aria-selected="true" aria-controls="f-deploy">
               部署
@@ -1206,6 +1206,10 @@ cache-control = "immutable"</pre>
       </section>
 
       <!-- 三步上线 -->
+      <header class="bd-head">
+        <h2>三步上线</h2>
+        <p>连接仓库、选一个模板、推送代码，不用写配置文件</p>
+      </header>
       <section class="bd-mosaic" data-cols="3" data-index="none" id="start">
         <article class="bd-tile" data-variant="step">
           <span data-part="index">1</span>
@@ -1364,22 +1368,20 @@ cache-control = "immutable"</pre>
       </section>
 
       <!-- 价格 -->
-      <section class="bd-mosaic" data-cols="1" data-index="none" id="pricing">
+      <header class="bd-head" data-wrap id="pricing">
+        <h2>简单透明的价格</h2>
+        <p>按月或按年付费，随时升降级，超出部分按量计费</p>
+        <div data-part="end">
+          <div class="bd-segmented" role="radiogroup" aria-label="付费周期" id="cycleSeg">
+            <button type="button" role="radio" data-value="m" aria-checked="true">按月付</button>
+            <button type="button" role="radio" data-value="y" aria-checked="false">
+              按年付<span data-part="delta">省 17%</span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <section class="bd-mosaic" data-cols="1" data-index="none">
         <article class="bd-tile">
-          <header class="bd-head" data-wrap>
-            <h2>简单透明的价格</h2>
-            <p>按月或按年付费，随时升降级，超出部分按量计费</p>
-            <div data-part="end">
-              <div class="bd-segmented" role="radiogroup" aria-label="付费周期" id="cycleSeg">
-                <button type="button" role="radio" data-value="m" aria-checked="true">
-                  按月付
-                </button>
-                <button type="button" role="radio" data-value="y" aria-checked="false">
-                  按年付<span data-part="delta">省 17%</span>
-                </button>
-              </div>
-            </div>
-          </header>
           <ul class="bd-tray" data-cols="3">
             <li class="bd-item">
               <span data-part="icon" data-tone="blush"
@@ -1867,22 +1869,17 @@ cache-control = "immutable"</pre>
       </section>
 
       <!-- 客户 -->
-      <section class="bd-mosaic" data-cols="1" data-index="none" id="customers">
-        <article class="bd-tile">
-          <header class="bd-head">
-            <h2>客户怎么说</h2>
-            <p id="quoteRange">来自 12,000 多个团队 · 第 1 组，共 3 组</p>
-            <div data-part="end">
-              <nav class="bd-pager" aria-label="客户评价分页" id="quotePager">
-                <button type="button" aria-current="page">1</button>
-                <button type="button">2</button>
-                <button type="button">3</button>
-              </nav>
-            </div>
-          </header>
-          <p data-part="lead">从一个人的独立开发者到上千人的电商团队，都在用 Blora 发布产品。</p>
-        </article>
-      </section>
+      <header class="bd-head" data-wrap id="customers">
+        <h2>客户怎么说</h2>
+        <p>从独立开发者到上千人的电商团队，12,000 多个团队在用 Blora 发布产品</p>
+        <div data-part="end">
+          <nav class="bd-pager" aria-label="客户评价分页" id="quotePager">
+            <button type="button" aria-current="page">1</button>
+            <button type="button">2</button>
+            <button type="button">3</button>
+          </nav>
+        </div>
+      </header>
 
       <section class="bd-mosaic" data-cols="3" data-index="none">
         <article class="bd-tile" data-quote>
@@ -1929,6 +1926,7 @@ cache-control = "immutable"</pre>
       <!-- 服务状态 + 更新日志 -->
       <section
         class="bd-mosaic"
+        data-break
         data-cols="2"
         data-index="none"
         data-collapse="1100"
@@ -2042,6 +2040,7 @@ cache-control = "immutable"</pre>
       <!-- 预约演示 -->
       <section
         class="bd-mosaic"
+        data-break
         data-cols="2"
         data-index="none"
         data-collapse="1100"
@@ -2350,7 +2349,7 @@ cache-control = "immutable"</pre>
       </section>
 
       <!-- 页脚 -->
-      <section class="bd-mosaic" data-cols="1" data-index="none">
+      <section class="bd-mosaic" data-break data-cols="1" data-index="none">
         <footer class="bd-tile" data-pattern="site-footer">
           <div data-part="about">
             <a data-pattern="brand" href="#top"
@@ -2899,7 +2898,6 @@ cache-control = "immutable"</pre>
         '<div class="bd-item"><span class="bd-skeleton" data-shape="circle"></span><div><span class="bd-skeleton"></span><span class="bd-skeleton"></span></div></div><p data-part="lead"><span class="bd-skeleton"></span><span class="bd-skeleton"></span><span class="bd-skeleton"></span></p>';
       $('#quotePager').addEventListener('bd-change', (e) => {
         const page = Number(e.detail.value) - 1;
-        $('#quoteRange').textContent = `来自 12,000 多个团队 · 第 ${page + 1} 组，共 3 组`;
         const tiles = $$('[data-quote]');
         for (const t of tiles) {
           t.setAttribute('aria-busy', 'true');

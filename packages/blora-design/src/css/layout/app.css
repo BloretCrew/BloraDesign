@@ -40,6 +40,41 @@
     padding: 0 12px;
   }
 
+  /*
+   * 官网类页面（DESIGN.md · Layout · 官网类页面）：最宽 1280、居中；页面分成几段，段与段之间空 48。
+   * 一段从画布上的段落标题 bd-head 开始，或者从写了 data-break 的一行开始。段内的行仍然是 6 的细缝。
+   */
+  :not(.bd-app) > .bd-page[data-width='site'] {
+    --bd-site-break: 48px;
+
+    max-width: 1280px;
+  }
+
+  .bd-page[data-width='site'] > :is(.bd-head, [data-break]):not(:first-child) {
+    margin-top: calc(var(--bd-site-break) - var(--bd-space-seam));
+  }
+
+  /* 段落标题直接放在画布上：左右和格子里的文字对齐，和下面的格子相距 14；不编号 */
+  .bd-page[data-width='site'] > .bd-head {
+    padding: 0 18px 8px;
+
+    > :is(h2, h3, h4) {
+      font-family: var(--bd-text-section-title-family);
+      font-size: var(--bd-text-section-title-size);
+      font-weight: var(--bd-text-section-title-weight);
+      line-height: var(--bd-text-section-title-leading);
+      letter-spacing: var(--bd-text-section-title-tracking);
+      color: var(--bd-ink);
+    }
+
+    > p {
+      margin-top: 6px;
+      font-size: 14.5px;
+      line-height: var(--bd-text-body-leading);
+      color: var(--bd-ink-secondary);
+    }
+  }
+
   .bd-topbar {
     display: flex;
     align-items: center;
@@ -101,6 +136,10 @@
       margin: 10px auto;
       padding: 0 10px;
     }
+
+    :not(.bd-app) > .bd-page[data-width='site'] {
+      --bd-site-break: 32px;
+    }
   }
 
   @media (max-width: 640px) {
@@ -117,6 +156,18 @@
     :not(.bd-app) > .bd-page {
       margin: 8px auto;
       padding: 0 8px;
+    }
+
+    :not(.bd-app) > .bd-page[data-width='site'] {
+      --bd-site-break: 24px;
+    }
+
+    .bd-page[data-width='site'] > .bd-head {
+      padding: 0 16px 8px;
+
+      > :is(h2, h3, h4) {
+        font-size: 22px;
+      }
     }
 
     .bd-topbar {

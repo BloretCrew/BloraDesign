@@ -278,7 +278,10 @@ test('官网首页：功能页签、环境筛选、目录树换文件、年付�
 
   // 客户评价：翻到第 2 组
   await page.locator('#quotePager button', { hasText: '2' }).click();
-  await expect(page.locator('#quoteRange')).toContainText('第 2 组');
+  await expect(page.locator('#quotePager button', { hasText: '2' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
   await expect(page.locator('[data-quote]').first()).toContainText('许然');
 
   // 更新日志：三个类型全关掉出现空状态，点「显示全部」恢复

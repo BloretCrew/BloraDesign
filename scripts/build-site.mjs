@@ -121,6 +121,12 @@ export const SHOWCASE = ['components', '组件全集', '全部组件放在一页
 /** 设计决策：docs/decisions 里的对比页 → 标题、日期、结论 */
 export const DECISIONS = [
   [
+    'site-layout',
+    '官网类页面的宽度与留白',
+    '2026-12',
+    '四个方案对比，选 B：最宽 1280、居中，段与段之间空 48，每段的标题直接放在画布上；段内仍然拼在一起，控制台类页面仍然铺满',
+  ],
+  [
     'accent-picker',
     '主题色选择器',
     '2026-12',

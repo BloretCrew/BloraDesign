@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>官网类页面的宽度与留白：对比页</title>
+    <link rel="stylesheet" href="../../packages/blora-design/dist/blora.css" />
+    <script type="module" src="../../packages/blora-design/dist/blora.js"></script>
+    <style>
+      /* 决策页：每个方案的改动列表 */
+      .opt > ul {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-left: 18px;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--bd-ink-secondary);
+        list-style: disc;
+      }
+
+      .opt > ul > li::marker {
+        color: var(--bd-ink-tertiary);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="bd-page" style="max-width: 1480px; margin: 12px auto; padding: 0 12px">
+      <header class="bd-tile" data-variant="page">
+        <p data-part="eyebrow">Layout · site</p>
+        <h1>官网首页：限宽与留白</h1>
+        <p>
+          原来的官网首页铺满 1760，所有格子挨在一起，不像一个网站。四个方案都把内容限宽到
+          1280、居中，宽屏上两边露出画布；区别在于页面里哪些地方也让画布露出来，从 A 到 D
+          一步比一步放得开。控制台、账单这类后台页面不变，仍然铺满。结论：选 B，已写进
+          DESIGN.md（Layout · 官网类页面）并收进框架：<code>bd-page data-width="site"</code>、段距
+          48、段落标题 <code>section-title</code>。
+        </p>
+        <div data-part="end">
+          <a class="bd-button" data-variant="primary" href="../../recipes/pages/home.html"
+            >看官网首页</a
+          >
+        </div>
+      </header>
+
+      <section class="bd-mosaic" data-cols="4" data-index="none">
+        <article class="bd-tile opt">
+          <header class="bd-head">
+            <h2>A · 分段留白</h2>
+            <div data-part="end"><span class="bd-pill">改动最小</span></div>
+          </header>
+          <ul>
+            <li>首页按内容分成几段：首屏、功能、上手、价格、客户、动态、预约、页脚</li>
+            <li>段与段之间空 48，段内仍然是 6 的细缝、拼在一起</li>
+            <li>放开的规则：「页面左右只留 12、最宽 1760」</li>
+          </ul>
+          <footer data-part="foot">
+            <p>格子的样子完全不变</p>
+          </footer>
+        </article>
+        <article class="bd-tile opt" data-featured>
+          <header class="bd-head">
+            <h2>B · 标题放在画布上</h2>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">已选</span></div>
+          </header>
+          <ul>
+            <li>A 的全部</li>
+            <li>每段开头的标题直接写在画布上：26 号粗体 + 一句说明，右边放这一段的操作</li>
+            <li>放开的规则：「不让文字直接漂在画布上」，只对段落标题放开</li>
+          </ul>
+          <footer data-part="foot">
+            <p>段落一眼分得清</p>
+          </footer>
+        </article>
+        <article class="bd-tile opt">
+          <header class="bd-head">
+            <h2>C · 同类卡片分开</h2>
+          </header>
+          <ul>
+            <li>B 的全部</li>
+            <li>一排同类卡片（上手三步、模板、套餐、客户评价）之间空 14，每张卡片四个角都是 20</li>
+            <li>产品界面的组合（首屏右侧、费用估算、状态和更新日志）仍然拼在一起</li>
+          </ul>
+          <footer data-part="foot">
+            <p>拼在一起的地方有了理由</p>
+          </footer>
+        </article>
+        <article class="bd-tile opt">
+          <header class="bd-head">
+            <h2>D · 首屏也放开</h2>
+          </header>
+          <ul>
+            <li>C 的全部</li>
+            <li>
+              首屏的大标题、介绍、按钮、命令行和读数也放在画布上，右边的部署卡片和图表仍是格子
+            </li>
+            <li>最像常见的产品官网，离控制台的样子最远</li>
+          </ul>
+          <footer data-part="foot">
+            <p>首屏没有格子框住</p>
+          </footer>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
