@@ -256,6 +256,9 @@ test('官网首页：功能页签、环境筛选、目录树换文件、年付�
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/recipes/pages/home.html');
 
+  // 画布上的段落标题：说明也不留孤字（末尾 5 个字连在一起）
+  await expect(page.locator('#pricing > p')).toContainText('按\u2060量\u2060计\u2060费');
+
   // 部署页签：只看生产环境
   await page.locator('#envSeg [data-value="prod"]').click();
   await expect(page.locator('#deploys tbody tr:visible')).toHaveCount(2);

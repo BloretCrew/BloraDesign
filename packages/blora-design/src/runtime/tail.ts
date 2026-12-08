@@ -37,6 +37,8 @@ function bind(el: Element): void {
 
 const SELECTOR = [
   '.bd-tile p',
+  // 官网类页面里直接放在画布上的段落标题，说明不在格子里
+  '.bd-head > p',
   '.bd-prose p',
   '.bd-field > [data-part="hint"]',
   '.bd-tile[data-variant="metric"] > [data-part="foot"]',
