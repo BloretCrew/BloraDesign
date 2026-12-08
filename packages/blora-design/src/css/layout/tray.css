@@ -99,7 +99,7 @@
   }
 
   @media (max-width: 640px) {
-    .bd-tray[data-cols='2'],
+    .bd-tray:is([data-cols='2'], [data-cols='3'], [data-cols='4']),
     .bd-tray[data-variant='cards'] {
       grid-template-columns: minmax(0, 1fr);
     }
