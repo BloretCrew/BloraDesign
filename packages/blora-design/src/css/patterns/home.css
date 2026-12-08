@@ -1,0 +1,350 @@
+/* 官网首页的页面模式：由 recipes/pages/home.html 整理。产品官网里组件拼不出来的那一小部分：
+   顶栏左边的品牌和站点导航、首屏大标题、功能页签里的左文右图、费用估算的合计、页脚 */
+@layer bd.patterns {
+  /* ---- 品牌 brand ----
+     顶栏最左边 <a data-pattern="brand" href="…"><span data-part="logo"><svg …></span><span>产品名</span></a>：
+     32 的雾粉浅底 Logo（和侧栏的 Logo 同一画法）+ 15 号粗体名字 */
+  [data-pattern='brand'] {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 10px;
+    margin-right: 6px;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--bd-ink);
+
+    > [data-part='logo'] {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--bd-blush-soft);
+      color: var(--bd-blush-solid);
+    }
+  }
+
+  /* ---- 站点导航 site-nav ----
+     品牌后面一排 ghost 按钮（产品是 bd-menu 下拉，其余是 <a class="bd-button" data-variant="ghost">）。
+     ≤900 收起，换成 data-pattern="nav-toggle" 的菜单按钮，点开抽屉里的导航 */
+  [data-pattern='site-nav'] {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  [data-pattern='nav-toggle'] {
+    display: none;
+  }
+
+  /* 顶栏右边的「登录 / 免费开始」包一层 data-pattern="site-cta"：
+     不是 end 的直接孩子，≤640 时顶栏不会因为文字按钮换成两行；手机上收起，入口在抽屉里 */
+  [data-pattern='site-cta'] {
+    display: flex;
+    gap: 6px;
+    margin-left: 2px;
+  }
+
+  @media (max-width: 900px) {
+    [data-pattern='site-nav'] {
+      display: none;
+    }
+
+    .bd-topbar > [data-part='end'] > [data-pattern='nav-toggle'] {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 640px) {
+    [data-pattern='site-cta'] {
+      display: none;
+    }
+  }
+
+  /* ---- 首屏 hero ----
+     <article class="bd-tile" data-pattern="hero">：一个状态标签、<h1> 大标题、<p data-part="lead"> 一段介绍、
+     data-part="actions" 一排主要操作、命令行代码块、bd-stats 读数，收束行放头像组和合规标签 */
+  [data-pattern='hero'] {
+    gap: 16px;
+    padding: 28px 28px 22px;
+
+    > .bd-pill {
+      align-self: flex-start;
+    }
+
+    /* 中文标题只在标点和空格处折行，不把一个词拆到两行 */
+    > h1 {
+      max-width: 15em;
+      word-break: keep-all;
+      text-wrap: balance;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--bd-ink);
+    }
+
+    > [data-part='lead'] {
+      max-width: 34em;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--bd-ink-secondary);
+    }
+
+    > [data-part='actions'] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    [data-pattern='hero'] {
+      padding: 22px 20px 18px;
+
+      > h1 {
+        font-size: 32px;
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    [data-pattern='hero'] {
+      padding: 18px 16px 16px;
+
+      > h1 {
+        font-size: 27px;
+      }
+
+      > [data-part='lead'] {
+        font-size: 14.5px;
+      }
+
+      /* 手机上不让第三颗按钮单独掉到下一行：主操作占满一行，另外两颗各占一半 */
+      > [data-part='actions'] {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      > [data-part='actions'] > :first-child {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  /* ---- 功能页签的面板 feature-panel ----
+     <div role="tabpanel" data-pattern="feature-panel">：左边 <div data-part="copy">（导语、一组 bd-item、一个按钮），
+     右边 <div data-part="preview">（产品界面的一小块：表格、目录树 + 代码、图表）。格子窄于 900 时上下排 */
+  [data-pattern='feature-panel'] {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
+    gap: 28px;
+    align-items: start;
+    padding-top: 6px;
+
+    > [data-part='copy'] {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 4px;
+    }
+
+    > [data-part='copy'] > [data-part='lead'] {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--bd-ink-secondary);
+    }
+
+    > [data-part='copy'] > .bd-button {
+      align-self: flex-start;
+    }
+
+    > [data-part='preview'] {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    /* 目录树和代码并排 */
+    > [data-part='preview']:has(> .bd-tree) {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  @container bd-tile (max-width: 900px) {
+    [data-pattern='feature-panel'] {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+  }
+
+  @container bd-tile (max-width: 560px) {
+    [data-pattern='feature-panel'] > [data-part='preview']:has(> .bd-tree) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---- 费用估算的合计 estimate ----
+     <div data-pattern="estimate"><p><small>¥</small><b>1,286</b><span>/ 月</span></p><p>说明</p></div>：
+     和套餐卡的价格同一排法，金额 34 号 */
+  [data-pattern='estimate'] {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    > p:first-child {
+      display: flex;
+      align-items: baseline;
+      line-height: 1.3;
+    }
+
+    small {
+      margin-right: 2px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--bd-ink-secondary);
+    }
+
+    b {
+      font-family: var(--bd-font-mono);
+      font-size: 34px;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      color: var(--bd-blush-ink);
+    }
+
+    span {
+      margin-left: 6px;
+      font-size: 13px;
+      color: var(--bd-ink-tertiary);
+    }
+
+    > p + p {
+      font-size: 12.5px;
+      color: var(--bd-ink-description);
+    }
+  }
+
+  /* ---- 跟着同一行等高的滚动区 match-row ----
+     <div class="bd-scroll" data-pattern="match-row">（更新日志这种可长可短的列表）：自己的内容不撑高这一行，
+     高度跟着同一行别的格子，多出来的部分滚动；这一行变成一列时至少 260 高 */
+  [data-pattern='match-row'] {
+    flex: 1 1 0;
+    min-height: 260px;
+    contain: size;
+  }
+
+  /* ---- 页脚 site-footer ----
+     <footer class="bd-tile" data-pattern="site-footer">：<div data-part="about">（品牌、一句话、订阅框）+
+     几组 <nav>（<p> 组名 + 一列 <a>），最下面 <div data-part="bottom">（版权 + 语言、社交按钮） */
+  [data-pattern='site-footer'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr));
+    gap: 24px 20px;
+    padding: 26px 28px 18px;
+
+    > [data-part='about'] {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      max-width: 340px;
+    }
+
+    > [data-part='about'] > p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--bd-ink-description);
+    }
+
+    > [data-part='about'] > form {
+      display: flex;
+      gap: 6px;
+      align-self: stretch;
+    }
+
+    > [data-part='about'] > form > .bd-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    > nav {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+    }
+
+    > nav > p {
+      margin-bottom: 2px;
+      font-size: var(--bd-text-label-size);
+      font-weight: var(--bd-text-label-weight);
+      color: var(--bd-ink-tertiary);
+    }
+
+    > nav > a {
+      align-self: flex-start;
+      color: var(--bd-ink-secondary);
+      transition: color var(--bd-duration-hover) ease;
+    }
+
+    > nav > a:hover {
+      color: var(--bd-ink);
+    }
+
+    > [data-part='bottom'] {
+      display: flex;
+      flex-wrap: wrap;
+      grid-column: 1 / -1;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding-top: 14px;
+      font-size: 12.5px;
+      color: var(--bd-ink-tertiary);
+    }
+
+    > [data-part='bottom'] > div {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    [data-pattern='site-footer'] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+
+      > [data-part='about'] {
+        grid-column: 1 / -1;
+        max-width: none;
+      }
+
+      > [data-part='about'] > form {
+        max-width: 420px;
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    [data-pattern='site-footer'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 20px 16px 14px;
+
+      /* 手机上链接至少 24 高，好点 */
+      > nav {
+        gap: 4px;
+      }
+
+      > nav > a {
+        padding-block: 3px;
+      }
+    }
+  }
+}

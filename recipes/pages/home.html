@@ -1,0 +1,3021 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blora Cloud · 推送代码，剩下的交给我们</title>
+    <!-- 官网首页：只用框架写的产品官网，一页里用到几乎所有组件 -->
+    <link rel="stylesheet" href="../../packages/blora-design/dist/blora.css" />
+    <link rel="stylesheet" href="../../packages/blora-design/dist/patterns.css" />
+    <script type="module" src="../../packages/blora-design/dist/blora.js"></script>
+  </head>
+  <body>
+    <!-- Lucide 图标（ISC License · lucide.dev） -->
+    <svg hidden>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+      </symbol>
+      <symbol id="i-book-open" viewBox="0 0 24 24">
+        <path d="M12 7v14" />
+        <path
+          d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+        />
+      </symbol>
+      <symbol id="i-building-2" viewBox="0 0 24 24">
+        <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+        <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+        <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+        <path d="M10 6h4" />
+        <path d="M10 10h4" />
+        <path d="M10 14h4" />
+        <path d="M10 18h4" />
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <path d="M8 2v4" />
+        <path d="M16 2v4" />
+        <rect width="18" height="18" x="3" y="4" rx="2" />
+        <path d="M3 10h18" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+      <symbol id="i-command" viewBox="0 0 24 24">
+        <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      </symbol>
+      <symbol id="i-credit-card" viewBox="0 0 24 24">
+        <rect width="20" height="14" x="2" y="5" rx="2" />
+        <line x1="2" x2="22" y1="10" y2="10" />
+      </symbol>
+      <symbol id="i-database" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="9" ry="3" />
+        <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+        <path d="M3 12A9 3 0 0 0 21 12" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" x2="12" y1="15" y2="3" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      </symbol>
+      <symbol id="i-file-text" viewBox="0 0 24 24">
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+        <path d="M10 9H8" />
+        <path d="M16 13H8" />
+        <path d="M16 17H8" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path
+          d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+        />
+      </symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24">
+        <path d="m12 14 4-4" />
+        <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+      </symbol>
+      <symbol id="i-git-pull-request" viewBox="0 0 24 24">
+        <circle cx="18" cy="18" r="3" />
+        <circle cx="6" cy="6" r="3" />
+        <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+        <line x1="6" x2="6" y1="9" y2="21" />
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path
+          d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+        />
+        <path d="M9 18c-4.51 2-5-2-7-2" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+        <path d="M2 12h20" />
+      </symbol>
+      <symbol id="i-history" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
+        <path d="M12 7v5l4 2" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 16v-4" />
+        <path d="M12 8h.01" />
+      </symbol>
+      <symbol id="i-layout-dashboard" viewBox="0 0 24 24">
+        <rect width="7" height="9" x="3" y="3" rx="1" />
+        <rect width="7" height="5" x="14" y="3" rx="1" />
+        <rect width="7" height="9" x="14" y="12" rx="1" />
+        <rect width="7" height="5" x="3" y="16" rx="1" />
+      </symbol>
+      <symbol id="i-layout-template" viewBox="0 0 24 24">
+        <rect width="18" height="7" x="3" y="3" rx="1" />
+        <rect width="9" height="7" x="3" y="14" rx="1" />
+        <rect width="5" height="7" x="16" y="14" rx="1" />
+      </symbol>
+      <symbol id="i-life-buoy" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m4.93 4.93 4.24 4.24" />
+        <path d="m14.83 9.17 4.24-4.24" />
+        <path d="m14.83 14.83 4.24 4.24" />
+        <path d="m9.17 14.83-4.24 4.24" />
+        <circle cx="12" cy="12" r="4" />
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect width="20" height="16" x="2" y="4" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+      </symbol>
+      <symbol id="i-map-pin" viewBox="0 0 24 24">
+        <path
+          d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+        />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 12h16" />
+        <path d="M4 6h16" />
+        <path d="M4 18h16" />
+      </symbol>
+      <symbol id="i-message-square" viewBox="0 0 24 24">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24">
+        <rect width="20" height="14" x="2" y="3" rx="2" />
+        <path d="M8 21h8" />
+        <path d="M12 17v4" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </symbol>
+      <symbol id="i-network" viewBox="0 0 24 24">
+        <rect x="16" y="16" width="6" height="6" rx="1" />
+        <rect x="2" y="16" width="6" height="6" rx="1" />
+        <rect x="9" y="2" width="6" height="6" rx="1" />
+        <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+        <path d="M12 12V8" />
+      </symbol>
+      <symbol id="i-package" viewBox="0 0 24 24">
+        <path
+          d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"
+        />
+        <path d="M12 22V12" />
+        <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+        <path d="m7.5 4.27 9 5.15" />
+      </symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24">
+        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+        <path
+          d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"
+        />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </symbol>
+      <symbol id="i-rocket" viewBox="0 0 24 24">
+        <path
+          d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"
+        />
+        <path
+          d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"
+        />
+        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+      </symbol>
+      <symbol id="i-rotate-cw" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+        <path d="M21 3v5h-5" />
+      </symbol>
+      <symbol id="i-rss" viewBox="0 0 24 24">
+        <path d="M4 11a9 9 0 0 1 9 9" />
+        <path d="M4 4a16 16 0 0 1 16 16" />
+        <circle cx="5" cy="19" r="1" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </symbol>
+      <symbol id="i-search-x" viewBox="0 0 24 24">
+        <path d="m13.5 8.5-5 5" />
+        <path d="m8.5 8.5 5 5" />
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </symbol>
+      <symbol id="i-server" viewBox="0 0 24 24">
+        <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+        <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+        <line x1="6" x2="6.01" y1="6" y2="6" />
+        <line x1="6" x2="6.01" y1="18" y2="18" />
+      </symbol>
+      <symbol id="i-shield-check" viewBox="0 0 24 24">
+        <path
+          d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+        />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24">
+        <path
+          d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"
+        />
+        <path d="M20 3v4" />
+        <path d="M22 5h-4" />
+        <path d="M4 17v2" />
+        <path d="M5 18H3" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path
+          d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"
+        />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2" />
+        <path d="M12 20v2" />
+        <path d="m4.93 4.93 1.41 1.41" />
+        <path d="m17.66 17.66 1.41 1.41" />
+        <path d="M2 12h2" />
+        <path d="M20 12h2" />
+        <path d="m6.34 17.66-1.41 1.41" />
+        <path d="m19.07 4.93-1.41 1.41" />
+      </symbol>
+      <symbol id="i-trending-up" viewBox="0 0 24 24">
+        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+        <polyline points="16 7 22 7 22 13" />
+      </symbol>
+      <symbol id="i-triangle-alert" viewBox="0 0 24 24">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+        <path d="M12 9v4" />
+        <path d="M12 17h.01" />
+      </symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="17 8 12 3 7 8" />
+        <line x1="12" x2="12" y1="3" y2="15" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </symbol>
+      <symbol id="i-video" viewBox="0 0 24 24">
+        <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
+        <rect x="2" y="6" width="14" height="12" rx="2" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24">
+        <path
+          d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"
+        />
+      </symbol>
+    </svg>
+
+    <main class="bd-page" id="top">
+      <header class="bd-topbar">
+        <a data-pattern="brand" href="#top"
+          ><span data-part="logo"
+            ><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle
+                cx="10"
+                cy="10"
+                r="7"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-dasharray="34.98 9"
+                stroke-linecap="round"
+                transform="rotate(-4 10 10)"
+              />
+              <circle cx="10" cy="10" r="2.6" fill="currentColor" />
+              <circle cx="15.5" cy="5.2" r="1.8" fill="currentColor" /></svg></span
+          ><span>Blora Cloud</span></a
+        >
+        <nav data-pattern="site-nav" aria-label="站点导航">
+          <div class="bd-menu" id="productMenu">
+            <button type="button" class="bd-button" data-variant="ghost" data-part="trigger">
+              <span>产品</span
+              ><svg data-icon width="13" height="13" aria-hidden="true">
+                <use href="#i-chevron-down" />
+              </svg>
+            </button>
+            <div data-part="panel" popover role="menu">
+              <button type="button" role="menuitem" data-value="deploy">部署与构建</button>
+              <button type="button" role="menuitem" data-value="preview">预览环境</button>
+              <button type="button" role="menuitem" data-value="edge">边缘网络</button>
+              <button type="button" role="menuitem" data-value="observe">监控与告警</button>
+              <div data-part="separator" role="separator"></div>
+              <button type="button" role="menuitem" data-value="enterprise">企业版</button>
+            </div>
+          </div>
+          <a class="bd-button" data-variant="ghost" href="#pricing">价格</a>
+          <a class="bd-button" data-variant="ghost" href="#customers">客户</a>
+          <a class="bd-button" data-variant="ghost" href="#changelog">更新日志</a>
+          <a class="bd-button" data-variant="ghost" href="docs.html">文档</a>
+        </nav>
+        <div data-part="end">
+          <label class="bd-input" data-part="search">
+            <svg data-icon width="14" height="14" aria-hidden="true"><use href="#i-search" /></svg>
+            <input placeholder="搜索文档和功能…" id="siteSearch" aria-label="搜索" />
+            <kbd class="bd-kbd"
+              ><svg data-icon width="10" height="10" aria-hidden="true">
+                <use href="#i-command" /></svg
+              >K</kbd
+            >
+          </label>
+          <button
+            type="button"
+            class="bd-button"
+            data-shape="icon"
+            data-part="search"
+            aria-label="搜索"
+            data-bd-open="command"
+          >
+            <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-search" /></svg>
+          </button>
+          <button
+            type="button"
+            class="bd-button"
+            data-shape="icon"
+            data-bd-display="theme"
+            aria-label="深色模式"
+            data-tip="深色模式"
+          >
+            <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-moon" /></svg>
+            <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-sun" /></svg>
+          </button>
+          <div class="bd-popover" data-bd-display="settings">
+            <button
+              type="button"
+              class="bd-button"
+              data-shape="icon"
+              data-part="trigger"
+              aria-label="主题设定"
+              data-tip="主题设定"
+            >
+              <svg data-icon width="15" height="15" aria-hidden="true">
+                <use href="#i-palette" />
+              </svg>
+            </button>
+            <div data-part="panel" popover>
+              <span data-part="label">配色</span>
+              <div
+                class="bd-segmented"
+                role="radiogroup"
+                aria-label="配色"
+                data-bd-display="scheme"
+              >
+                <button type="button" role="radio" aria-checked="true" data-value="system">
+                  <svg data-icon width="14" height="14" aria-hidden="true">
+                    <use href="#i-monitor" /></svg
+                  >跟随系统
+                </button>
+                <button type="button" role="radio" aria-checked="false" data-value="light">
+                  <svg data-icon width="14" height="14" aria-hidden="true">
+                    <use href="#i-sun" /></svg
+                  >浅色
+                </button>
+                <button type="button" role="radio" aria-checked="false" data-value="dark">
+                  <svg data-icon width="14" height="14" aria-hidden="true">
+                    <use href="#i-moon" /></svg
+                  >深色
+                </button>
+              </div>
+              <span data-part="label">主题色</span>
+              <div role="radiogroup" aria-label="主题色" data-bd-display="accent">
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="true"
+                  data-value="blush"
+                  data-tip="雾粉"
+                >
+                  雾粉
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  data-value="ruby"
+                  data-tip="玫瑰"
+                >
+                  玫瑰
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  data-value="ocean"
+                  data-tip="海蓝"
+                >
+                  海蓝
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  data-value="teal"
+                  data-tip="青碧"
+                >
+                  青碧
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  data-value="graphite"
+                  data-tip="墨黑"
+                >
+                  墨黑
+                </button>
+              </div>
+              <label data-part="row">
+                高对比模式
+                <button
+                  type="button"
+                  class="bd-switch"
+                  role="switch"
+                  aria-checked="false"
+                  aria-label="高对比模式"
+                  data-bd-display="contrast"
+                ></button>
+              </label>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="bd-button"
+            data-shape="icon"
+            data-pattern="nav-toggle"
+            aria-label="打开导航"
+            data-bd-open="nav"
+          >
+            <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+          <div data-pattern="site-cta">
+            <a class="bd-button" href="console.html">登录</a>
+            <a class="bd-button" data-variant="primary" href="console.html">免费开始</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- 公告 -->
+      <section class="bd-mosaic" data-cols="1" data-index="none">
+        <article class="bd-tile" data-variant="alert">
+          <span data-part="icon"
+            ><svg data-icon width="16" height="16" aria-hidden="true">
+              <use href="#i-sparkles" /></svg
+          ></span>
+          <div data-part="body">
+            <h3>
+              <span class="bd-pill" data-tone="blush">v4.2</span>分支级环境变量和预览自动休眠已上线
+            </h3>
+            <p>每个分支的预览环境都可以有自己的变量；闲置 30 分钟自动休眠，休眠期间不计费。</p>
+          </div>
+          <div data-part="actions">
+            <a class="bd-button" data-variant="blush" data-size="sm" href="#changelog">查看更新</a>
+            <button
+              type="button"
+              class="bd-button"
+              data-variant="ghost"
+              data-shape="icon"
+              data-size="sm"
+              data-part="close"
+              aria-label="关闭公告"
+            >
+              <svg data-icon width="13" height="13" aria-hidden="true"><use href="#i-x" /></svg>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- 首屏 -->
+      <section
+        class="bd-mosaic"
+        data-cols="2"
+        data-index="none"
+        data-collapse="1100"
+        style="--bd-columns: minmax(0, 1.22fr) minmax(0, 1fr)"
+      >
+        <article class="bd-tile" data-pattern="hero">
+          <span class="bd-pill" data-tone="sand" data-dot
+            >全部系统运行正常 · 过去 90 天 99.99%</span
+          >
+          <h1>推送代码，剩下的交给 Blora</h1>
+          <p data-part="lead">
+            从 <code>git push</code> 到全球 32 个区域，构建、预览、HTTPS
+            证书和回滚都自动完成。你只管写代码，凌晨三点的告警交给我们。
+          </p>
+          <div data-part="actions">
+            <a class="bd-button" data-variant="primary" data-size="lg" href="console.html"
+              >免费开始部署<svg data-icon width="15" height="15" aria-hidden="true">
+                <use href="#i-arrow-right" /></svg
+            ></a>
+            <a class="bd-button" data-size="lg" href="#contact">预约演示</a>
+            <button
+              type="button"
+              class="bd-button"
+              data-variant="ghost"
+              data-size="lg"
+              data-toast="产品演示视频即将播放"
+            >
+              <svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-video" /></svg
+              >看 2 分钟介绍
+            </button>
+          </div>
+          <figure class="bd-code">
+            <figcaption>
+              <span>终端</span>
+              <button
+                type="button"
+                class="bd-button"
+                data-variant="ghost"
+                data-size="sm"
+                data-part="copy"
+              >
+                <svg data-icon width="13" height="13" aria-hidden="true"><use href="#i-copy" /></svg
+                ><span>复制</span>
+              </button>
+            </figcaption>
+            <pre><span data-part="prompt">$ </span>npm i -g @blora/cli
+<span data-part="prompt">$ </span>blora deploy
+<span data-tone="comment"># ✓ 构建完成 · 38 秒 · 缓存命中 92%</span>
+<span data-tone="comment"># ✓ 已上线 https://acme.blora.app · 32 个区域</span></pre>
+          </figure>
+          <dl class="bd-stats">
+            <div>
+              <dt>边缘区域</dt>
+              <dd>32<small>个</small></dd>
+            </div>
+            <div>
+              <dt>平均构建</dt>
+              <dd>38<small>秒</small></dd>
+            </div>
+            <div>
+              <dt>每天部署</dt>
+              <dd>240<small>万次</small></dd>
+            </div>
+            <div>
+              <dt>可用性</dt>
+              <dd>99.99<small>%</small></dd>
+            </div>
+          </dl>
+          <footer data-part="foot">
+            <p>
+              <span
+                ><span class="bd-avatar" data-size="sm" data-tone="blush">林</span
+                ><span class="bd-avatar" data-size="sm" data-tone="sand">MC</span
+                ><span class="bd-avatar" data-size="sm" data-tone="rose">周</span
+                ><span class="bd-avatar" data-size="sm">+9k</span></span
+              >12,000 多个团队在用 Blora 发布产品
+            </p>
+            <span data-part="tag">SOC 2 · 等保三级</span>
+          </footer>
+        </article>
+
+        <div class="bd-stack">
+          <article class="bd-tile" id="deployCard">
+            <header class="bd-head">
+              <h2>acme-web · main</h2>
+              <p id="deployCommit">a3f9c21 · 结账页支持分期付款 · 林舟</p>
+              <div data-part="end">
+                <span class="bd-pill" data-tone="blush" data-dot id="deployState">检查中</span>
+              </div>
+            </header>
+            <div class="bd-steps" data-bd-controlled id="deploySteps">
+              <button type="button">
+                <span data-part="title">构建</span
+                ><span data-part="desc">36 秒 · 缓存命中 92%</span>
+              </button>
+              <button type="button" aria-current="step">
+                <span data-part="title">预览检查</span><span data-part="desc">38 项检查进行中</span>
+              </button>
+              <button type="button">
+                <span data-part="title">全球上线</span><span data-part="desc">32 个区域</span>
+              </button>
+            </div>
+            <div class="bd-progress" aria-label="部署进度" aria-valuenow="64" id="deployBar"></div>
+            <footer data-part="foot">
+              <p id="deployNote">预计 14 秒后上线</p>
+              <div class="bd-split">
+                <button type="button" class="bd-button" data-size="sm" id="redeploy">
+                  <svg data-icon width="13" height="13" aria-hidden="true">
+                    <use href="#i-rotate-cw" /></svg
+                  >重新部署
+                </button>
+                <button
+                  type="button"
+                  class="bd-button"
+                  data-size="sm"
+                  data-part="trigger"
+                  aria-label="选择部署方式"
+                >
+                  <svg data-icon width="13" height="13" aria-hidden="true">
+                    <use href="#i-chevron-down" />
+                  </svg>
+                </button>
+                <div data-part="panel" popover role="menu">
+                  <button type="button" role="menuitemradio" aria-checked="true">
+                    使用构建缓存
+                  </button>
+                  <button type="button" role="menuitemradio" aria-checked="false">
+                    清除缓存后重新构建
+                  </button>
+                  <button type="button" role="menuitemradio" aria-checked="false">
+                    只发布到预览环境
+                  </button>
+                </div>
+              </div>
+            </footer>
+          </article>
+          <article class="bd-tile">
+            <header class="bd-head">
+              <h2>全球访问延迟</h2>
+              <p>过去 24 小时 · 中位数</p>
+              <div data-part="end">
+                <ul class="bd-legend">
+                  <li data-tone="blush">Blora 边缘</li>
+                  <li data-tone="sand">单区域部署</li>
+                </ul>
+              </div>
+            </header>
+            <figure
+              class="bd-chart"
+              aria-label="全球访问延迟折线图"
+              data-unit="ms"
+              data-labels="00,04,08,12,16,20,24"
+              data-grow
+            >
+              <data
+                data-tone="blush"
+                data-label="Blora 边缘"
+                value="34,31,29,30,36,41,44,42,39,37,40,38,35"
+              ></data>
+              <data
+                data-tone="sand"
+                data-label="单区域部署"
+                value="118,104,96,112,146,171,186,179,162,150,158,141,126"
+              ></data>
+            </figure>
+          </article>
+        </div>
+      </section>
+
+      <!-- 功能 -->
+      <section class="bd-mosaic" data-cols="1" data-index="none" id="features">
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>从提交到上线，一个平台管完</h2>
+            <p>构建、预览、网络和监控不用再拼四家服务</p>
+            <div data-part="end">
+              <a class="bd-button" data-variant="ghost" data-size="sm" href="docs.html"
+                >产品文档<svg data-icon width="13" height="13" aria-hidden="true">
+                  <use href="#i-arrow-right" /></svg
+              ></a>
+            </div>
+          </header>
+          <div class="bd-tabs" role="tablist" aria-label="产品功能" id="featureTabs">
+            <button type="button" role="tab" aria-selected="true" aria-controls="f-deploy">
+              部署
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="f-preview">
+              预览
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="f-edge">
+              网络
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="f-observe">
+              监控
+            </button>
+          </div>
+
+          <div role="tabpanel" id="f-deploy" aria-label="部署与构建" data-pattern="feature-panel">
+            <div data-part="copy">
+              <p data-part="lead">
+                每次推送自动构建，每个提交都有一条不可变的部署记录。线上出了问题，一键回滚到任意一次。
+              </p>
+              <ul class="bd-tray">
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="blush"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-zap" /></svg
+                  ></span>
+                  <div><strong>增量构建</strong><small>依赖和产物都缓存，平均 38 秒</small></div>
+                </li>
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="sand"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-history" /></svg
+                  ></span>
+                  <div><strong>不可变部署</strong><small>每次部署都保留，回滚只要 1 秒</small></div>
+                </li>
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="rose"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-git-pull-request" /></svg
+                  ></span>
+                  <div>
+                    <strong>合并前检查</strong><small>构建、测试和性能预算都过了才能合并</small>
+                  </div>
+                </li>
+              </ul>
+              <a class="bd-button" href="docs.html"
+                >阅读部署文档<svg data-icon width="13" height="13" aria-hidden="true">
+                  <use href="#i-arrow-right" /></svg
+              ></a>
+            </div>
+            <div data-part="preview">
+              <div class="bd-toolbar">
+                <div
+                  class="bd-segmented"
+                  data-size="sm"
+                  role="radiogroup"
+                  aria-label="环境"
+                  id="envSeg"
+                >
+                  <button type="button" role="radio" aria-checked="true" data-value="all">
+                    全部
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-value="prod">
+                    生产
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-value="preview">
+                    预览
+                  </button>
+                </div>
+                <div class="bd-group">
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="elevated"
+                    data-toast="部署列表已刷新"
+                  >
+                    刷新
+                  </button>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="ghost"
+                    data-toast="已导出最近 30 天的部署记录"
+                  >
+                    导出
+                  </button>
+                </div>
+              </div>
+              <div class="bd-bulk" data-for="deploys">
+                <span>已选 <span data-part="count">0</span> 次部署</span>
+                <span data-part="actions">
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="elevated"
+                    data-toast="正在对比两次部署的改动"
+                  >
+                    对比改动
+                  </button>
+                  <button type="button" class="bd-button" data-variant="ghost" data-part="clear">
+                    清空选择
+                  </button>
+                </span>
+              </div>
+              <div class="bd-context">
+                <table class="bd-table" id="deploys" aria-label="最近的部署">
+                  <colgroup>
+                    <col style="width: 8%" />
+                    <col style="width: 54%" />
+                    <col style="width: 22%" />
+                    <col />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th><input type="checkbox" class="bd-checkbox" aria-label="全选" /></th>
+                      <th>提交</th>
+                      <th>状态</th>
+                      <th data-align="end" aria-sort="none"><button type="button">耗时</button></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-env="prod">
+                      <td>
+                        <input type="checkbox" class="bd-checkbox" aria-label="选择 a3f9c21" />
+                      </td>
+                      <td><strong>结账页支持分期付款</strong> <code>a3f9c21</code></td>
+                      <td><span class="bd-pill" data-tone="sand" data-dot>生产</span></td>
+                      <td data-align="end"><code>38 s</code></td>
+                    </tr>
+                    <tr data-env="preview">
+                      <td>
+                        <input type="checkbox" class="bd-checkbox" aria-label="选择 9c1e0b4" />
+                      </td>
+                      <td><strong>修复移动端导航遮挡</strong> <code>9c1e0b4</code></td>
+                      <td><span class="bd-pill" data-tone="blush" data-dot>预览</span></td>
+                      <td data-align="end"><code>41 s</code></td>
+                    </tr>
+                    <tr data-env="preview">
+                      <td>
+                        <input type="checkbox" class="bd-checkbox" aria-label="选择 1b6c7d0" />
+                      </td>
+                      <td><strong>结账页 A/B 实验</strong> <code>1b6c7d0</code></td>
+                      <td><span class="bd-pill" data-tone="rose" data-dot>构建失败</span></td>
+                      <td data-align="end"><code>12 s</code></td>
+                    </tr>
+                    <tr data-env="preview">
+                      <td>
+                        <input type="checkbox" class="bd-checkbox" aria-label="选择 77d2a19" />
+                      </td>
+                      <td><strong>商品图片懒加载</strong> <code>77d2a19</code></td>
+                      <td><span class="bd-pill" data-tone="blush" data-dot>预览</span></td>
+                      <td data-align="end"><code>36 s</code></td>
+                    </tr>
+                    <tr data-env="prod">
+                      <td>
+                        <input type="checkbox" class="bd-checkbox" aria-label="选择 e40b8f3" />
+                      </td>
+                      <td><strong>升级到 Node 24</strong> <code>e40b8f3</code></td>
+                      <td><span class="bd-pill" data-tone="sand" data-dot>生产</span></td>
+                      <td data-align="end"><code>52 s</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div data-part="panel" popover role="menu">
+                  <button type="button" role="menuitem" data-toast="部署链接已复制">
+                    复制部署链接
+                  </button>
+                  <button type="button" role="menuitem" data-toast="已打开构建日志">
+                    查看构建日志
+                  </button>
+                  <div data-part="separator" role="separator"></div>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    data-tone="rose"
+                    data-toast="已回滚到这次部署"
+                  >
+                    回滚到这一版
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            role="tabpanel"
+            id="f-preview"
+            aria-label="预览环境"
+            data-pattern="feature-panel"
+            hidden
+          >
+            <div data-part="copy">
+              <p data-part="lead">
+                每个拉取请求都有一个独立的预览地址，带着分支自己的环境变量。评审的人点开就能看，评论直接留在页面上。
+              </p>
+              <ul class="bd-tray">
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="blush"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-link" /></svg
+                  ></span>
+                  <div><strong>每个 PR 一个地址</strong><small>推送后几十秒就能打开</small></div>
+                </li>
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="sand"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-message-square" /></svg
+                  ></span>
+                  <div><strong>页面上评论</strong><small>圈出问题，评论同步到 PR</small></div>
+                </li>
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="rose"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-moon" /></svg
+                  ></span>
+                  <div><strong>闲置自动休眠</strong><small>休眠期间不计费，2 秒内唤醒</small></div>
+                </li>
+              </ul>
+              <a class="bd-button" href="docs.html"
+                >了解预览环境<svg data-icon width="13" height="13" aria-hidden="true">
+                  <use href="#i-arrow-right" /></svg
+              ></a>
+            </div>
+            <div data-part="preview">
+              <ul class="bd-tray">
+                <li class="bd-item">
+                  <span class="bd-avatar" data-tone="blush">林</span>
+                  <div>
+                    <strong>#482 结账页支持分期付款</strong
+                    ><small>pr-482.acme.blora.app · 3 条评论</small>
+                  </div>
+                  <span class="bd-pill" data-tone="sand" data-dot>就绪</span>
+                </li>
+                <li class="bd-item">
+                  <span class="bd-avatar" data-tone="sand">MC</span>
+                  <div>
+                    <strong>#479 修复移动端导航遮挡</strong
+                    ><small>pr-479.acme.blora.app · 等待评审</small>
+                  </div>
+                  <span class="bd-pill" data-tone="blush" data-dot>构建中</span>
+                </li>
+                <li class="bd-item">
+                  <span class="bd-avatar" data-tone="rose">周</span>
+                  <div>
+                    <strong>#476 商品图片懒加载</strong
+                    ><small>pr-476.acme.blora.app · 闲置 2 小时</small>
+                  </div>
+                  <span class="bd-pill" data-dot>已休眠</span>
+                </li>
+              </ul>
+              <ul class="bd-tray">
+                <li class="bd-item">
+                  <div>
+                    <span>闲置 30 分钟后自动休眠</span><small>下一个请求到来时自动唤醒</small>
+                  </div>
+                  <button
+                    type="button"
+                    class="bd-switch"
+                    role="switch"
+                    aria-checked="true"
+                    aria-label="闲置 30 分钟后自动休眠"
+                  ></button>
+                </li>
+                <li class="bd-item">
+                  <div><span>合并后删除预览环境</span><small>同时清理分支的环境变量</small></div>
+                  <button
+                    type="button"
+                    class="bd-switch"
+                    role="switch"
+                    aria-checked="false"
+                    aria-label="合并后删除预览环境"
+                  ></button>
+                </li>
+              </ul>
+              <div class="bd-alert">
+                <svg data-icon width="15" height="15" aria-hidden="true">
+                  <use href="#i-info" />
+                </svg>
+                <span>本月预览环境共休眠 412 小时，省下约 ¥186。</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            role="tabpanel"
+            id="f-edge"
+            aria-label="边缘网络"
+            data-pattern="feature-panel"
+            hidden
+          >
+            <div data-part="copy">
+              <p data-part="lead">
+                静态资源和函数一起部署到 32
+                个区域，请求在离用户最近的节点处理。缓存、重写和跳转写在一个配置文件里，跟着代码一起评审。
+              </p>
+              <ul class="bd-tray">
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="blush"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-globe" /></svg
+                  ></span>
+                  <div><strong>32 个区域</strong><small>中国大陆 9 个，海外 23 个</small></div>
+                </li>
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="sand"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-shield-check" /></svg
+                  ></span>
+                  <div><strong>自动 HTTPS</strong><small>证书自动签发和续期</small></div>
+                </li>
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="rose"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-network" /></svg
+                  ></span>
+                  <div><strong>私有网络</strong><small>数据库不用暴露到公网</small></div>
+                </li>
+              </ul>
+              <a class="bd-button" href="docs.html"
+                >了解边缘网络<svg data-icon width="13" height="13" aria-hidden="true">
+                  <use href="#i-arrow-right" /></svg
+              ></a>
+            </div>
+            <div data-part="preview">
+              <ul class="bd-tree" role="tree" aria-label="项目文件" id="edgeTree">
+                <li role="treeitem" aria-expanded="true">
+                  <span data-part="node"
+                    ><svg data-icon data-part="chevron" width="11" height="11" aria-hidden="true">
+                      <use href="#i-chevron-down" /></svg
+                    ><svg data-icon width="14" height="14" aria-hidden="true">
+                      <use href="#i-folder" /></svg
+                    ><span>acme-web/</span></span
+                  >
+                  <ul role="group">
+                    <li role="treeitem" aria-selected="true" data-file="config">
+                      <span data-part="node"
+                        ><svg data-icon width="13" height="13" aria-hidden="true">
+                          <use href="#i-file" /></svg
+                        ><span>blora.toml</span></span
+                      >
+                    </li>
+                    <li role="treeitem" aria-selected="false" data-file="middleware">
+                      <span data-part="node"
+                        ><svg data-icon width="13" height="13" aria-hidden="true">
+                          <use href="#i-file" /></svg
+                        ><span>middleware.ts</span></span
+                      >
+                    </li>
+                    <li role="treeitem" aria-selected="false" data-file="redirects">
+                      <span data-part="node"
+                        ><svg data-icon width="13" height="13" aria-hidden="true">
+                          <use href="#i-file" /></svg
+                        ><span>_redirects</span></span
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li role="treeitem" aria-expanded="false">
+                  <span data-part="node"
+                    ><svg data-icon data-part="chevron" width="11" height="11" aria-hidden="true">
+                      <use href="#i-chevron-down" /></svg
+                    ><svg data-icon width="14" height="14" aria-hidden="true">
+                      <use href="#i-folder" /></svg
+                    ><span>functions/</span></span
+                  >
+                  <ul role="group">
+                    <li role="treeitem" aria-selected="false" data-file="checkout">
+                      <span data-part="node"
+                        ><svg data-icon width="13" height="13" aria-hidden="true">
+                          <use href="#i-file" /></svg
+                        ><span>checkout.ts</span></span
+                      >
+                    </li>
+                    <li role="treeitem" aria-selected="false" data-file="geo">
+                      <span data-part="node"
+                        ><svg data-icon width="13" height="13" aria-hidden="true">
+                          <use href="#i-file" /></svg
+                        ><span>geo.ts</span></span
+                      >
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+              <figure class="bd-code">
+                <figcaption>
+                  <span id="edgeFile">blora.toml</span>
+                  <button
+                    type="button"
+                    class="bd-button"
+                    data-variant="ghost"
+                    data-size="sm"
+                    data-part="copy"
+                  >
+                    <svg data-icon width="13" height="13" aria-hidden="true">
+                      <use href="#i-copy" /></svg
+                    ><span>复制</span>
+                  </button>
+                </figcaption>
+                <pre id="edgeCode"><span data-tone="comment"># 部署到哪些区域、怎么缓存</span>
+regions = ["cn-east", "cn-south", "hk", "sg", "fra"]
+
+[cache]
+static = "1y"
+html = "60s"
+
+[[headers]]
+path = "/assets/*"
+cache-control = "immutable"</pre>
+              </figure>
+            </div>
+          </div>
+
+          <div
+            role="tabpanel"
+            id="f-observe"
+            aria-label="监控与告警"
+            data-pattern="feature-panel"
+            hidden
+          >
+            <div data-part="copy">
+              <p data-part="lead">
+                日志、指标和链路追踪默认开启。错误率一升高就告警，点开告警直接看到出问题的那次部署和那一行日志。
+              </p>
+              <ul class="bd-tray">
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="blush"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-gauge" /></svg
+                  ></span>
+                  <div><strong>实时指标</strong><small>延迟、错误率和流量，秒级刷新</small></div>
+                </li>
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="sand"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-bell" /></svg
+                  ></span>
+                  <div><strong>智能告警</strong><small>自动关联到最近的一次部署</small></div>
+                </li>
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="rose"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-file-text" /></svg
+                  ></span>
+                  <div><strong>日志全文搜索</strong><small>正则匹配，保留 30 天</small></div>
+                </li>
+              </ul>
+              <a class="bd-button" href="docs.html"
+                >了解监控与告警<svg data-icon width="13" height="13" aria-hidden="true">
+                  <use href="#i-arrow-right" /></svg
+              ></a>
+            </div>
+            <div data-part="preview">
+              <dl class="bd-stats">
+                <div>
+                  <dt>请求 / 分钟</dt>
+                  <dd>18.4<small>k</small></dd>
+                </div>
+                <div>
+                  <dt>P95 延迟</dt>
+                  <dd>86<small>ms</small></dd>
+                </div>
+                <div>
+                  <dt>错误率</dt>
+                  <dd>0.02<small>%</small></dd>
+                </div>
+                <div>
+                  <dt>Apdex</dt>
+                  <dd>0.98</dd>
+                </div>
+              </dl>
+              <ul class="bd-tray">
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="sand"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-rocket" /></svg
+                  ></span>
+                  <div><span>部署 a3f9c21 已上线</span><small>生产 · 32 个区域 · 林舟</small></div>
+                  <time>09:12</time>
+                </li>
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="rose"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-triangle-alert" /></svg
+                  ></span>
+                  <div>
+                    <span>/api/checkout P95 超过 300 ms</span
+                    ><small>持续 4 分钟 · 已自动恢复</small>
+                  </div>
+                  <time>09:04</time>
+                </li>
+                <li class="bd-item">
+                  <span data-part="icon"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-trending-up" /></svg
+                  ></span>
+                  <div><span>扩容到 6 个实例</span><small>自动伸缩 · 流量上涨 2.4 倍</small></div>
+                  <time>08:58</time>
+                </li>
+                <li class="bd-item">
+                  <span data-part="icon" data-tone="blush"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-shield-check" /></svg
+                  ></span>
+                  <div><span>证书已续期</span><small>shop.acme.com · 90 天</small></div>
+                  <time>08:31</time>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 三步上线 -->
+      <section class="bd-mosaic" data-cols="3" data-index="none" id="start">
+        <article class="bd-tile" data-variant="step">
+          <span data-part="index">1</span>
+          <header>
+            <h3>连接代码仓库</h3>
+            <span class="bd-pill">30 秒</span>
+          </header>
+          <p>授权 GitHub、GitLab 或 Gitee，选择要部署的仓库和分支。</p>
+          <footer data-part="foot">
+            <span>支持私有仓库</span>
+            <a class="bd-button" data-variant="ghost" data-size="sm" href="docs.html">怎么授权</a>
+          </footer>
+        </article>
+        <article class="bd-tile" data-variant="step">
+          <span data-part="index">2</span>
+          <header>
+            <h3>选择框架模板</h3>
+            <span class="bd-pill">1 分钟</span>
+          </header>
+          <p>自动识别 Next.js、Nuxt、Astro 等 40 多个框架，构建命令不用自己写。</p>
+          <footer data-part="foot">
+            <span>40 多个框架</span>
+            <a class="bd-button" data-variant="ghost" data-size="sm" href="#templates">浏览模板</a>
+          </footer>
+        </article>
+        <article class="bd-tile" data-variant="step">
+          <span data-part="index">3</span>
+          <header>
+            <h3>推送即上线</h3>
+            <span class="bd-pill" data-tone="blush">38 秒</span>
+          </header>
+          <p>每次 <code>git push</code> 自动构建，几十秒后在全球 32 个区域上线，HTTPS 自动配好。</p>
+          <footer data-part="foot">
+            <span>免费版永久可用</span>
+            <a class="bd-button" data-variant="primary" data-size="sm" href="console.html"
+              >免费开始</a
+            >
+          </footer>
+        </article>
+      </section>
+
+      <!-- 模板 -->
+      <section
+        class="bd-mosaic"
+        data-cols="3"
+        data-index="none"
+        data-pattern="category-card"
+        id="templates"
+      >
+        <a class="bd-tile" href="console.html">
+          <div class="bd-item">
+            <span data-part="icon" data-size="lg" data-tone="blush"
+              ><svg data-icon width="17" height="17" aria-hidden="true">
+                <use href="#i-layout-template" /></svg
+            ></span>
+            <div><strong>Next.js 商城</strong></div>
+            <span data-part="end">38 秒</span>
+          </div>
+          <p>商品列表、购物车和结账，带服务端渲染和图片优化。</p>
+          <footer data-part="foot">
+            <span>1.8 万次部署</span
+            ><span data-part="go"
+              >使用模板<svg data-icon width="13" height="13" aria-hidden="true">
+                <use href="#i-chevron-right" /></svg
+            ></span>
+          </footer>
+        </a>
+        <a class="bd-tile" href="console.html">
+          <div class="bd-item">
+            <span data-part="icon" data-size="lg" data-tone="sand"
+              ><svg data-icon width="17" height="17" aria-hidden="true">
+                <use href="#i-book-open" /></svg
+            ></span>
+            <div><strong>Astro 博客</strong></div>
+            <span data-part="end">21 秒</span>
+          </div>
+          <p>Markdown 写作，RSS、站点地图和暗色主题都已配好。</p>
+          <footer data-part="foot">
+            <span>9,400 次部署</span
+            ><span data-part="go"
+              >使用模板<svg data-icon width="13" height="13" aria-hidden="true">
+                <use href="#i-chevron-right" /></svg
+            ></span>
+          </footer>
+        </a>
+        <a class="bd-tile" href="console.html">
+          <div class="bd-item">
+            <span data-part="icon" data-size="lg" data-tone="rose"
+              ><svg data-icon width="17" height="17" aria-hidden="true">
+                <use href="#i-layout-dashboard" /></svg
+            ></span>
+            <div><strong>Nuxt 后台</strong></div>
+            <span data-part="end">44 秒</span>
+          </div>
+          <p>登录、权限和数据表格，接好了 Blora 的数据库。</p>
+          <footer data-part="foot">
+            <span>6,200 次部署</span
+            ><span data-part="go"
+              >使用模板<svg data-icon width="13" height="13" aria-hidden="true">
+                <use href="#i-chevron-right" /></svg
+            ></span>
+          </footer>
+        </a>
+        <a class="bd-tile" href="console.html">
+          <div class="bd-item">
+            <span data-part="icon" data-size="lg"
+              ><svg data-icon width="17" height="17" aria-hidden="true">
+                <use href="#i-server" /></svg
+            ></span>
+            <div><strong>Go API 服务</strong></div>
+            <span data-part="end">29 秒</span>
+          </div>
+          <p>REST 接口、健康检查和结构化日志，一个二进制文件部署。</p>
+          <footer data-part="foot">
+            <span>4,800 次部署</span
+            ><span data-part="go"
+              >使用模板<svg data-icon width="13" height="13" aria-hidden="true">
+                <use href="#i-chevron-right" /></svg
+            ></span>
+          </footer>
+        </a>
+        <a class="bd-tile" href="console.html">
+          <div class="bd-item">
+            <span data-part="icon" data-size="lg" data-tone="sand"
+              ><svg data-icon width="17" height="17" aria-hidden="true"><use href="#i-zap" /></svg
+            ></span>
+            <div><strong>边缘函数</strong></div>
+            <span data-part="end">12 秒</span>
+          </div>
+          <p>按访问者所在地区返回内容，冷启动低于 5 毫秒。</p>
+          <footer data-part="foot">
+            <span>3,100 次部署</span
+            ><span data-part="go"
+              >使用模板<svg data-icon width="13" height="13" aria-hidden="true">
+                <use href="#i-chevron-right" /></svg
+            ></span>
+          </footer>
+        </a>
+        <a class="bd-tile" href="console.html">
+          <div class="bd-item">
+            <span data-part="icon" data-size="lg" data-tone="blush"
+              ><svg data-icon width="17" height="17" aria-hidden="true"><use href="#i-file" /></svg
+            ></span>
+            <div><strong>静态站点</strong></div>
+            <span data-part="end">9 秒</span>
+          </div>
+          <p>任何能生成 HTML 的工具都行，拖一个文件夹进来就能上线。</p>
+          <footer data-part="foot">
+            <span>2.6 万次部署</span
+            ><span data-part="go"
+              >使用模板<svg data-icon width="13" height="13" aria-hidden="true">
+                <use href="#i-chevron-right" /></svg
+            ></span>
+          </footer>
+        </a>
+      </section>
+
+      <!-- 价格 -->
+      <section class="bd-mosaic" data-cols="1" data-index="none" id="pricing">
+        <article class="bd-tile">
+          <header class="bd-head" data-wrap>
+            <h2>简单透明的价格</h2>
+            <p>按月或按年付费，随时升降级，超出部分按量计费</p>
+            <div data-part="end">
+              <div class="bd-segmented" role="radiogroup" aria-label="付费周期" id="cycleSeg">
+                <button type="button" role="radio" data-value="m" aria-checked="true">
+                  按月付
+                </button>
+                <button type="button" role="radio" data-value="y" aria-checked="false">
+                  按年付<span data-part="delta">省 17%</span>
+                </button>
+              </div>
+            </div>
+          </header>
+          <ul class="bd-tray" data-cols="3">
+            <li class="bd-item">
+              <span data-part="icon" data-tone="blush"
+                ><svg data-icon width="15" height="15" aria-hidden="true">
+                  <use href="#i-shield-check" /></svg
+              ></span>
+              <div><strong>自动 HTTPS</strong><small>所有套餐都包含，证书自动续期</small></div>
+            </li>
+            <li class="bd-item">
+              <span data-part="icon" data-tone="sand"
+                ><svg data-icon width="15" height="15" aria-hidden="true">
+                  <use href="#i-globe" /></svg
+              ></span>
+              <div><strong>全球 CDN</strong><small>静态资源默认走 32 个区域</small></div>
+            </li>
+            <li class="bd-item">
+              <span data-part="icon" data-tone="rose"
+                ><svg data-icon width="15" height="15" aria-hidden="true">
+                  <use href="#i-database" /></svg
+              ></span>
+              <div><strong>每日备份</strong><small>数据库和对象存储保留 7 天</small></div>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="bd-mosaic" data-cols="4" data-index="none" data-pattern="plan-grid">
+        <article class="bd-tile" data-pattern="plan-card">
+          <header class="bd-item">
+            <span data-part="icon"
+              ><svg data-icon width="15" height="15" aria-hidden="true">
+                <use href="#i-package" /></svg
+            ></span>
+            <div><strong>免费版</strong></div>
+          </header>
+          <p>个人项目和功能试用，无需绑卡。</p>
+          <div data-part="price">
+            <p><small>¥</small><b data-m="0" data-y="0">0</b><span>/ 月</span></p>
+            <p data-m="永久免费" data-y="永久免费">永久免费</p>
+          </div>
+          <dl class="bd-spec" data-density="compact">
+            <div>
+              <dt>项目</dt>
+              <dd>3 个</dd>
+            </div>
+            <div>
+              <dt>构建</dt>
+              <dd>100 分钟 / 月</dd>
+            </div>
+            <div>
+              <dt>请求</dt>
+              <dd>100 万次 / 月</dd>
+            </div>
+            <div>
+              <dt>支持</dt>
+              <dd>社区论坛</dd>
+            </div>
+          </dl>
+          <p data-part="hint">适合个人项目和试用</p>
+          <a class="bd-button" data-part="foot" href="console.html">免费开始</a>
+        </article>
+
+        <article class="bd-tile" data-pattern="plan-card">
+          <header class="bd-item">
+            <span data-part="icon" data-tone="sand"
+              ><svg data-icon width="15" height="15" aria-hidden="true">
+                <use href="#i-rocket" /></svg
+            ></span>
+            <div><strong>专业版</strong></div>
+          </header>
+          <p>独立开发者和小团队，超出部分按量计费。</p>
+          <div data-part="price">
+            <p><small>¥</small><b data-m="99" data-y="82">99</b><span>/ 月</span></p>
+            <p data-m="按月付费，随时可以取消" data-y="按年付 ¥984，省 ¥204">
+              按月付费，随时可以取消
+            </p>
+          </div>
+          <dl class="bd-spec" data-density="compact">
+            <div>
+              <dt>成员</dt>
+              <dd>3 人</dd>
+            </div>
+            <div>
+              <dt>构建</dt>
+              <dd>2,000 分钟 / 月</dd>
+            </div>
+            <div>
+              <dt>请求</dt>
+              <dd>1,000 万次 / 月</dd>
+            </div>
+            <div>
+              <dt>支持</dt>
+              <dd>邮件 · 1 工作日</dd>
+            </div>
+          </dl>
+          <p data-part="hint">含自定义域名和预览环境</p>
+          <button
+            type="button"
+            class="bd-button"
+            data-part="foot"
+            data-toast="已开始 14 天专业版试用"
+          >
+            试用 14 天
+          </button>
+        </article>
+
+        <article class="bd-tile" data-pattern="plan-card" data-featured>
+          <header class="bd-item">
+            <span data-part="icon" data-tone="blush"
+              ><svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-users" /></svg
+            ></span>
+            <div><strong>团队版</strong></div>
+            <span class="bd-pill" data-tone="blush"
+              ><svg data-icon width="11" height="11" aria-hidden="true">
+                <use href="#i-sparkles" /></svg
+              >最受欢迎</span
+            >
+          </header>
+          <p>多人协作、权限管理和更高的可用性保障。</p>
+          <div data-part="price">
+            <p><small>¥</small><b data-m="299" data-y="249">299</b><span>/ 月</span></p>
+            <p data-m="按月付费，随时可以取消" data-y="按年付 ¥2,988，省 ¥600">
+              按月付费，随时可以取消
+            </p>
+          </div>
+          <dl class="bd-spec" data-density="compact">
+            <div>
+              <dt>成员</dt>
+              <dd>10 人</dd>
+            </div>
+            <div>
+              <dt>构建</dt>
+              <dd>10,000 分钟 / 月</dd>
+            </div>
+            <div>
+              <dt>请求</dt>
+              <dd>3,000 万次 / 月</dd>
+            </div>
+            <div>
+              <dt>支持</dt>
+              <dd>工单 · 2 小时</dd>
+            </div>
+          </dl>
+          <p data-part="hint">另含角色权限、99.95% SLA</p>
+          <a class="bd-button" data-variant="primary" data-part="foot" href="console.html"
+            >开始使用团队版</a
+          >
+        </article>
+
+        <article class="bd-tile" data-pattern="plan-card">
+          <header class="bd-item">
+            <span data-part="icon"
+              ><svg data-icon width="15" height="15" aria-hidden="true">
+                <use href="#i-building-2" /></svg
+            ></span>
+            <div><strong>企业版</strong></div>
+          </header>
+          <p>私有网络、合规审计和专属支持，按规模定价。</p>
+          <div data-part="price">
+            <p><b>按需定价</b></p>
+            <p>按年签约，支持对公转账</p>
+          </div>
+          <dl class="bd-spec" data-density="compact">
+            <div>
+              <dt>成员</dt>
+              <dd>不限</dd>
+            </div>
+            <div>
+              <dt>构建</dt>
+              <dd>不限 · 专属构建机</dd>
+            </div>
+            <div>
+              <dt>请求</dt>
+              <dd>按合同</dd>
+            </div>
+            <div>
+              <dt>支持</dt>
+              <dd>专属客户经理</dd>
+            </div>
+          </dl>
+          <p data-part="hint">另含 SSO、私有部署</p>
+          <a class="bd-button" data-variant="blush" data-part="foot" href="#contact">预约演示</a>
+        </article>
+      </section>
+
+      <!-- 费用估算 -->
+      <section
+        class="bd-mosaic"
+        data-cols="2"
+        data-index="none"
+        data-collapse="1100"
+        style="--bd-columns: minmax(0, 1.4fr) minmax(0, 1fr)"
+      >
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>估一估每月费用</h2>
+            <p>拖动用量，实时算出套餐和每月费用</p>
+          </header>
+          <div class="bd-form" id="calc">
+            <div class="bd-field" data-span="full">
+              <span data-part="label">每月请求数</span>
+              <div
+                class="bd-slider"
+                role="slider"
+                tabindex="0"
+                aria-label="每月请求数"
+                aria-valuemin="0"
+                aria-valuemax="5000"
+                aria-valuenow="2500"
+                data-step="100"
+                data-unit=" 万次"
+                data-ticks="0,1000 万,2000 万,3000 万,4000 万,5000 万"
+                style="--bd-value: 50%"
+                id="calcReq"
+              ></div>
+            </div>
+            <div class="bd-field">
+              <span data-part="label">团队成员</span>
+              <div class="bd-stepper" id="calcMembers">
+                <button type="button" data-part="dec" aria-label="减少">
+                  <svg data-icon width="12" height="12" aria-hidden="true">
+                    <use href="#i-minus" />
+                  </svg>
+                </button>
+                <span
+                  data-part="value"
+                  aria-label="团队成员"
+                  aria-valuenow="5"
+                  aria-valuemin="1"
+                  aria-valuemax="50"
+                  >5</span
+                >
+                <button type="button" data-part="inc" aria-label="增加">
+                  <svg data-icon width="12" height="12" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </button>
+                <input type="hidden" name="members" value="5" />
+              </div>
+            </div>
+            <div class="bd-field">
+              <span data-part="label">部署区域</span>
+              <div class="bd-select" data-placeholder="选择区域" id="calcRegions">
+                <button type="button" data-part="trigger" aria-label="部署区域">
+                  <span data-part="value"></span
+                  ><svg data-icon width="14" height="14" aria-hidden="true">
+                    <use href="#i-chevron-down" />
+                  </svg>
+                </button>
+                <div data-part="panel" popover>
+                  <input data-part="search" placeholder="搜索区域…" aria-label="搜索区域" />
+                  <div role="listbox" aria-multiselectable="true" aria-label="部署区域">
+                    <div role="option" data-value="cn-east" aria-selected="true">华东 · 上海</div>
+                    <div role="option" data-value="cn-south">华南 · 广州</div>
+                    <div role="option" data-value="cn-north">华北 · 北京</div>
+                    <div role="option" data-value="hk" aria-selected="true">中国香港</div>
+                    <div role="option" data-value="sg">新加坡</div>
+                    <div role="option" data-value="tyo">东京</div>
+                    <div role="option" data-value="fra">法兰克福</div>
+                  </div>
+                  <p data-part="empty">没有匹配的区域</p>
+                </div>
+                <input type="hidden" name="regions" />
+              </div>
+            </div>
+            <div class="bd-field" data-span="full">
+              <span data-part="label">实例规格</span>
+              <div
+                class="bd-segmented"
+                data-tone="sand"
+                role="radiogroup"
+                aria-label="实例规格"
+                id="calcSize"
+              >
+                <button type="button" role="radio" aria-checked="false" data-value="0">
+                  轻量 · 1 vCPU
+                </button>
+                <button type="button" role="radio" aria-checked="true" data-value="120">
+                  均衡 · 2 vCPU
+                </button>
+                <button type="button" role="radio" aria-checked="false" data-value="360">
+                  性能 · 4 vCPU
+                </button>
+              </div>
+            </div>
+            <div
+              class="bd-tray"
+              data-cols="2"
+              data-span="full"
+              role="group"
+              aria-label="附加功能"
+              id="calcExtras"
+            >
+              <label
+                ><input type="checkbox" class="bd-checkbox" value="40" checked />日志保留 30
+                天</label
+              >
+              <label><input type="checkbox" class="bd-checkbox" value="200" />私有网络</label>
+              <label><input type="checkbox" class="bd-checkbox" value="80" />DDoS 高级防护</label>
+              <label><input type="checkbox" class="bd-checkbox" value="500" />专属技术支持</label>
+            </div>
+            <ul class="bd-tray" data-span="full">
+              <li class="bd-item">
+                <div><span>按年付费</span><small>一次付清 12 个月，相当于打 83 折</small></div>
+                <button
+                  type="button"
+                  class="bd-switch"
+                  role="switch"
+                  aria-checked="false"
+                  aria-label="按年付费"
+                  id="calcYearly"
+                ></button>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>预计每月费用</h2>
+            <div data-part="end">
+              <span class="bd-pill" data-tone="blush" id="calcPlan">团队版</span>
+            </div>
+          </header>
+          <div data-pattern="estimate">
+            <p><small>¥</small><b id="calcTotal">519</b><span>/ 月</span></p>
+            <p id="calcNote">按月付费 · 不含税 · 随时可以调整</p>
+          </div>
+          <dl class="bd-spec" id="calcBreak">
+            <div>
+              <dt>套餐</dt>
+              <dd>团队版 ¥299</dd>
+            </div>
+            <div>
+              <dt>超出成员</dt>
+              <dd>¥0</dd>
+            </div>
+            <div>
+              <dt>超出请求</dt>
+              <dd>¥0</dd>
+            </div>
+            <div>
+              <dt>额外区域</dt>
+              <dd>1 个 · ¥60</dd>
+            </div>
+            <div>
+              <dt>实例规格</dt>
+              <dd>¥120</dd>
+            </div>
+            <div>
+              <dt>附加功能</dt>
+              <dd>¥40</dd>
+            </div>
+          </dl>
+          <div class="bd-alert" data-tone="sand" id="calcTip">
+            <svg data-icon width="15" height="15" aria-hidden="true">
+              <use href="#i-sparkles" />
+            </svg>
+            <span>改成按年付费，每年可以省 ¥1,059。</span>
+          </div>
+          <footer data-part="foot">
+            <p>账单按秒计量，月底合并结算</p>
+            <a class="bd-button" data-variant="primary" href="console.html">按这个配置开始</a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- 功能对比 + 常见问题 -->
+      <section
+        class="bd-mosaic"
+        data-cols="2"
+        data-index="none"
+        data-collapse="1100"
+        style="--bd-columns: minmax(0, 1.75fr) minmax(0, 1fr)"
+      >
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>功能对比</h2>
+            <p>所有套餐都包含自动 HTTPS、全球 CDN 和每日备份</p>
+            <div data-part="end">
+              <button
+                type="button"
+                class="bd-button"
+                data-variant="ghost"
+                data-size="sm"
+                data-toast="已下载完整对比表 PDF"
+              >
+                <svg data-icon width="13" height="13" aria-hidden="true">
+                  <use href="#i-download" /></svg
+                >下载 PDF
+              </button>
+            </div>
+          </header>
+          <div class="bd-scroll">
+            <table
+              class="bd-table"
+              data-variant="tray"
+              data-align="center"
+              data-pattern="plan-compare"
+              id="cmp"
+              aria-label="套餐功能对比"
+              style="--bd-table-columns: minmax(150px, 1.25fr) repeat(4, minmax(0, 1fr))"
+            ></table>
+          </div>
+        </article>
+        <div class="bd-stack">
+          <article class="bd-tile">
+            <header class="bd-head">
+              <h2>常见问题</h2>
+              <div data-part="end"><span data-part="tag">FAQ · 4</span></div>
+            </header>
+            <div class="bd-accordion" data-variant="tray" data-pattern="plan-faq">
+              <details open>
+                <summary>
+                  免费版有时间限制吗？<svg data-icon width="14" height="14" aria-hidden="true">
+                    <use href="#i-chevron-down" />
+                  </svg>
+                </summary>
+                <p>没有。免费版永久可用，额度每月重置；超出额度时项目会暂停，不会自动扣费。</p>
+              </details>
+              <details>
+                <summary>
+                  超出套餐额度会怎样？<svg data-icon width="14" height="14" aria-hidden="true">
+                    <use href="#i-chevron-down" />
+                  </svg>
+                </summary>
+                <p>
+                  付费套餐不会中断服务。超出部分按量计费：请求 ¥0.2 / 万次，构建 ¥0.02 /
+                  分钟，月底合并到账单里。你也可以设置预算上限。
+                </p>
+              </details>
+              <details>
+                <summary>
+                  可以开增值税专用发票吗？<svg data-icon width="14" height="14" aria-hidden="true">
+                    <use href="#i-chevron-down" />
+                  </svg>
+                </summary>
+                <p>可以。在控制台填写开票信息，专票会在付款后 3 个工作日内寄出。</p>
+              </details>
+              <details>
+                <summary>
+                  数据存在哪里？<svg data-icon width="14" height="14" aria-hidden="true">
+                    <use href="#i-chevron-down" />
+                  </svg>
+                </summary>
+                <p>中国大陆的项目只存放在大陆的区域；你可以为每个项目单独选择数据所在区域。</p>
+              </details>
+            </div>
+          </article>
+          <article class="bd-tile" id="enterprise">
+            <header class="bd-head">
+              <h2>需要更大的规模？</h2>
+              <div data-part="end"><span class="bd-pill" data-tone="blush">企业版</span></div>
+            </header>
+            <p>私有部署、合规审计和专属支持，按团队规模定制价格。</p>
+            <ul class="bd-tray">
+              <li class="bd-item">
+                <span data-part="icon" data-tone="blush"
+                  ><svg data-icon width="15" height="15" aria-hidden="true">
+                    <use href="#i-shield-check" /></svg
+                ></span>
+                <div><strong>等保三级和 SOC 2</strong><small>审计日志保留 365 天</small></div>
+              </li>
+              <li class="bd-item">
+                <span data-part="icon" data-tone="sand"
+                  ><svg data-icon width="15" height="15" aria-hidden="true">
+                    <use href="#i-globe" /></svg
+                ></span>
+                <div><strong>多区域容灾</strong><small>RPO 小于 5 分钟</small></div>
+              </li>
+              <li class="bd-item">
+                <span data-part="icon" data-tone="rose"
+                  ><svg data-icon width="15" height="15" aria-hidden="true">
+                    <use href="#i-star" /></svg
+                ></span>
+                <div><strong>专属客户经理</strong><small>7×24 小时电话支持</small></div>
+              </li>
+            </ul>
+            <footer data-part="foot">
+              <p>平均 1 个工作日内回复</p>
+              <a class="bd-button" data-variant="primary" href="#contact">预约演示</a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- 客户 -->
+      <section class="bd-mosaic" data-cols="1" data-index="none" id="customers">
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>客户怎么说</h2>
+            <p id="quoteRange">来自 12,000 多个团队 · 第 1 组，共 3 组</p>
+            <div data-part="end">
+              <nav class="bd-pager" aria-label="客户评价分页" id="quotePager">
+                <button type="button" aria-current="page">1</button>
+                <button type="button">2</button>
+                <button type="button">3</button>
+              </nav>
+            </div>
+          </header>
+          <p data-part="lead">从一个人的独立开发者到上千人的电商团队，都在用 Blora 发布产品。</p>
+        </article>
+      </section>
+
+      <section class="bd-mosaic" data-cols="3" data-index="none">
+        <article class="bd-tile" data-quote>
+          <div class="bd-item">
+            <span class="bd-avatar" data-tone="blush">林</span>
+            <div><strong>林晓</strong><small>前端负责人 · 拾光电商</small></div>
+          </div>
+          <p data-part="lead">
+            「每个 PR 都有自己的预览地址，产品经理点开就能验收。上线从每周一次变成了每天十几次。」
+          </p>
+          <footer data-part="foot" data-variant="tint">
+            <p>发布频率</p>
+            <span data-part="tag">×12</span>
+          </footer>
+        </article>
+        <article class="bd-tile" data-quote>
+          <div class="bd-item">
+            <span class="bd-avatar" data-tone="sand">MC</span>
+            <div><strong>Marco Chen</strong><small>CTO · Northwind</small></div>
+          </div>
+          <p data-part="lead">
+            「40 多个服务从自建 Kubernetes 搬过来，专职运维从三个人变成零，账单还少了三成。」
+          </p>
+          <footer data-part="foot" data-variant="tint">
+            <p>基础设施成本</p>
+            <span data-part="tag">−31%</span>
+          </footer>
+        </article>
+        <article class="bd-tile" data-quote>
+          <div class="bd-item">
+            <span class="bd-avatar" data-tone="rose">周</span>
+            <div><strong>周宁</strong><small>独立开发者 · 记账小程序</small></div>
+          </div>
+          <p data-part="lead">
+            「一个人做产品最怕半夜出事。回滚一键就好，告警会直接指到出问题的那次提交。」
+          </p>
+          <footer data-part="foot" data-variant="tint">
+            <p>平均恢复时间</p>
+            <span data-part="tag">2 分钟</span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- 服务状态 + 更新日志 -->
+      <section
+        class="bd-mosaic"
+        data-cols="2"
+        data-index="none"
+        data-collapse="1100"
+        style="--bd-columns: minmax(0, 1fr) minmax(0, 1.15fr)"
+      >
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>服务状态</h2>
+            <p>过去 30 天可用性，每格一天</p>
+            <div data-part="end">
+              <span class="bd-pill" data-tone="sand" data-dot>全部正常</span>
+            </div>
+          </header>
+          <ul class="bd-tray" data-pattern="uptime" id="statusList"></ul>
+          <ul class="bd-legend">
+            <li data-tone="sand">正常</li>
+            <li data-tone="blush">性能下降</li>
+            <li data-tone="rose">部分中断</li>
+          </ul>
+          <footer data-part="foot" data-variant="tint">
+            <p>11 月 18 日 · 构建排队延迟 23 分钟，已解决</p>
+            <span data-part="tag">事件报告</span>
+          </footer>
+        </article>
+
+        <article class="bd-tile" id="changelog">
+          <header class="bd-head">
+            <h2>更新日志</h2>
+            <p>最近 30 天 · 每周发布</p>
+            <div data-part="end"><span data-part="tag" id="clCount">10 条</span></div>
+          </header>
+          <div class="bd-tray" data-flow="wrap" aria-label="按类型筛选" id="clChips">
+            <button type="button" aria-pressed="true" data-value="feat">新功能</button>
+            <button type="button" aria-pressed="true" data-value="impr">改进</button>
+            <button type="button" aria-pressed="true" data-value="fix">修复</button>
+          </div>
+          <div class="bd-scroll" data-pattern="match-row">
+            <ul class="bd-tray" data-pattern="change-list" id="clList">
+              <li class="bd-item" data-tag="feat">
+                <span class="bd-tag" data-shape="square" data-tone="blush">新功能</span>
+                <div><p>预览环境支持按分支覆盖环境变量，生产环境的值不受影响。</p></div>
+                <span data-part="end">v4.2</span>
+              </li>
+              <li class="bd-item" data-tag="feat">
+                <span class="bd-tag" data-shape="square" data-tone="blush">新功能</span>
+                <div><p>闲置 30 分钟的预览环境会自动休眠，休眠期间不计费。</p></div>
+                <span data-part="end">v4.2</span>
+              </li>
+              <li class="bd-item" data-tag="feat">
+                <span class="bd-tag" data-shape="square" data-tone="blush">新功能</span>
+                <div><p>构建日志支持全文搜索，可以用正则表达式匹配报错。</p></div>
+                <span data-part="end">v4.2</span>
+              </li>
+              <li class="bd-item" data-tag="impr">
+                <span class="bd-tag" data-shape="square" data-tone="sand">改进</span>
+                <div><p>构建缓存命中率提升到 92%，Node.js 项目平均构建时间缩短 41%。</p></div>
+                <span data-part="end">v4.2</span>
+              </li>
+              <li class="bd-item" data-tag="fix">
+                <span class="bd-tag" data-shape="square">修复</span>
+                <div><p>修复了在 Safari 17 中拖拽上传配置文件时偶发的页面卡死。</p></div>
+                <span data-part="end">v4.1.3</span>
+              </li>
+              <li class="bd-item" data-tag="impr">
+                <span class="bd-tag" data-shape="square" data-tone="sand">改进</span>
+                <div>
+                  <p><code>blora logs --follow</code> 在网络中断后会自动重连，从断点继续输出。</p>
+                </div>
+                <span data-part="end">v4.1.2</span>
+              </li>
+              <li class="bd-item" data-tag="fix">
+                <span class="bd-tag" data-shape="square">修复</span>
+                <div><p>修复了邀请链接过期后仍然显示“接受邀请”按钮的问题。</p></div>
+                <span data-part="end">v4.1.2</span>
+              </li>
+              <li class="bd-item" data-tag="feat">
+                <span class="bd-tag" data-shape="square" data-tone="blush">新功能</span>
+                <div><p>新增东京和法兰克福区域，海外区域增加到 23 个。</p></div>
+                <span data-part="end">v4.1</span>
+              </li>
+              <li class="bd-item" data-tag="impr">
+                <span class="bd-tag" data-shape="square" data-tone="sand">改进</span>
+                <div><p>部署历史可以按提交者和分支筛选。</p></div>
+                <span data-part="end">v4.1</span>
+              </li>
+              <li class="bd-item" data-tag="fix">
+                <span class="bd-tag" data-shape="square">修复</span>
+                <div><p>修复了时区设为 UTC 时，图表横轴日期少一天的问题。</p></div>
+                <span data-part="end">v4.1</span>
+              </li>
+            </ul>
+            <div class="bd-empty" id="clEmpty" hidden>
+              <span data-part="icon"
+                ><svg data-icon width="16" height="16" aria-hidden="true">
+                  <use href="#i-search-x" /></svg
+              ></span>
+              <p>没有选中任何类型，选一个看看最近的更新。</p>
+              <button type="button" class="bd-button" data-size="sm" id="clReset">显示全部</button>
+            </div>
+          </div>
+          <footer data-part="foot">
+            <p>订阅 RSS，第一时间收到更新</p>
+            <a class="bd-button" data-variant="ghost" data-size="sm" href="docs.html"
+              >完整更新日志<svg data-icon width="13" height="13" aria-hidden="true">
+                <use href="#i-arrow-right" /></svg
+            ></a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- 预约演示 -->
+      <section
+        class="bd-mosaic"
+        data-cols="2"
+        data-index="none"
+        data-collapse="1100"
+        id="contact"
+        style="--bd-columns: minmax(0, 1.6fr) minmax(0, 1fr)"
+      >
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>预约产品演示</h2>
+            <p>30 分钟线上演示，工作日 24 小时内联系你</p>
+          </header>
+          <form class="bd-form" id="demoForm" novalidate>
+            <div class="bd-field">
+              <label data-part="label" for="dName">姓名</label>
+              <input
+                class="bd-input"
+                id="dName"
+                name="name"
+                autocomplete="name"
+                placeholder="怎么称呼你"
+              />
+            </div>
+            <div class="bd-field">
+              <label data-part="label" for="dEmail">工作邮箱</label>
+              <input
+                class="bd-input"
+                id="dEmail"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="name@company.com"
+                aria-describedby="dEmailHint"
+              />
+              <p data-part="hint" id="dEmailHint">演示链接会发到这个邮箱</p>
+            </div>
+            <div class="bd-field">
+              <label data-part="label" for="dCompany">公司</label>
+              <input
+                class="bd-input"
+                id="dCompany"
+                name="company"
+                autocomplete="organization"
+                placeholder="公司或团队名称"
+              />
+            </div>
+            <div class="bd-field">
+              <span data-part="label">团队规模</span>
+              <div class="bd-select" data-placeholder="选择人数">
+                <button type="button" data-part="trigger" aria-label="团队规模">
+                  <span data-part="value"></span
+                  ><svg data-icon width="14" height="14" aria-hidden="true">
+                    <use href="#i-chevron-down" />
+                  </svg>
+                </button>
+                <div data-part="panel" popover>
+                  <div role="listbox" aria-label="团队规模">
+                    <div role="option" data-value="1-10">1–10 人</div>
+                    <div role="option" data-value="11-50" aria-selected="true">11–50 人</div>
+                    <div role="option" data-value="51-200">51–200 人</div>
+                    <div role="option" data-value="200+">200 人以上</div>
+                  </div>
+                </div>
+                <input type="hidden" name="size" />
+              </div>
+            </div>
+            <div class="bd-field">
+              <span data-part="label">想了解的产品</span>
+              <div class="bd-select" data-placeholder="可以多选">
+                <button type="button" data-part="trigger" aria-label="想了解的产品">
+                  <span data-part="value"></span
+                  ><svg data-icon width="14" height="14" aria-hidden="true">
+                    <use href="#i-chevron-down" />
+                  </svg>
+                </button>
+                <div data-part="panel" popover>
+                  <div role="listbox" aria-multiselectable="true" aria-label="想了解的产品">
+                    <div role="option" data-value="deploy" aria-selected="true">部署与构建</div>
+                    <div role="option" data-value="preview" aria-selected="true">预览环境</div>
+                    <div role="option" data-value="edge">边缘网络</div>
+                    <div role="option" data-value="observe">监控与告警</div>
+                    <div role="option" data-value="enterprise">企业版</div>
+                  </div>
+                </div>
+                <input type="hidden" name="products" />
+              </div>
+            </div>
+            <div class="bd-field">
+              <label data-part="label" for="dSub">想要的子域名</label>
+              <div class="bd-input-group">
+                <span data-part="addon">https://</span>
+                <input class="bd-input" id="dSub" name="subdomain" value="acme" />
+                <span data-part="addon">.blora.app</span>
+              </div>
+            </div>
+            <div class="bd-field" data-span="full">
+              <span data-part="label">意向套餐</span>
+              <div
+                class="bd-tray"
+                data-cols="3"
+                data-variant="cards"
+                role="radiogroup"
+                aria-label="意向套餐"
+              >
+                <label>
+                  <input type="radio" class="bd-radio" name="plan" value="pro" />
+                  <strong>专业版</strong>
+                  <data data-part="price" value="99">¥99<small>/ 月</small></data>
+                  <small>3 人 · 1,000 万次请求</small>
+                </label>
+                <label>
+                  <input type="radio" class="bd-radio" name="plan" value="team" checked />
+                  <strong>团队版</strong>
+                  <span class="bd-pill" data-tone="blush">推荐</span>
+                  <data data-part="price" value="299">¥299<small>/ 月</small></data>
+                  <small>10 人 · 角色权限 · 99.95% SLA</small>
+                </label>
+                <label>
+                  <input type="radio" class="bd-radio" name="plan" value="enterprise" />
+                  <strong>企业版</strong>
+                  <data data-part="price" value="0">按需</data>
+                  <small>SSO · 私有部署 · 专属支持</small>
+                </label>
+              </div>
+            </div>
+            <div class="bd-field">
+              <span data-part="label">演示日期</span>
+              <div class="bd-date" data-mode="single" data-value="2026-12-10" id="dDate">
+                <button type="button" data-part="trigger" aria-label="演示日期">
+                  <span data-part="value"
+                    ><svg data-icon width="15" height="15" aria-hidden="true">
+                      <use href="#i-calendar" /></svg
+                    ><span data-part="text">2026-12-10</span></span
+                  >
+                </button>
+                <div data-part="panel" popover></div>
+                <input type="hidden" name="date" value="2026-12-10" />
+              </div>
+            </div>
+            <div class="bd-field">
+              <span data-part="label">演示方式</span>
+              <div class="bd-tray" data-cols="2" role="radiogroup" aria-label="演示方式">
+                <label
+                  ><input
+                    type="radio"
+                    class="bd-radio"
+                    name="mode"
+                    value="video"
+                    checked
+                  />视频会议</label
+                >
+                <label><input type="radio" class="bd-radio" name="mode" value="phone" />电话</label>
+              </div>
+            </div>
+            <div class="bd-field" data-span="full">
+              <span data-part="label">开始时间</span>
+              <div
+                class="bd-tray"
+                data-flow="wrap"
+                role="radiogroup"
+                aria-label="开始时间"
+                id="dSlot"
+              >
+                <button type="button" role="radio" aria-checked="false" disabled>09:30</button>
+                <button type="button" role="radio" aria-checked="true">10:00</button>
+                <button type="button" role="radio" aria-checked="false">10:30</button>
+                <button type="button" role="radio" aria-checked="false" disabled>11:00</button>
+                <button type="button" role="radio" aria-checked="false">14:00</button>
+                <button type="button" role="radio" aria-checked="false">14:30</button>
+                <button type="button" role="radio" aria-checked="false" disabled>15:00</button>
+                <button type="button" role="radio" aria-checked="false">16:00</button>
+              </div>
+            </div>
+            <div class="bd-field" data-span="full">
+              <label data-part="label" for="dNote">想重点看什么</label>
+              <textarea
+                class="bd-textarea"
+                id="dNote"
+                name="note"
+                rows="3"
+                placeholder="比如：怎么从自建 Kubernetes 迁移过来、私有网络怎么配"
+              ></textarea>
+            </div>
+            <label class="bd-dropzone" data-span="full" id="dDrop">
+              <input type="file" hidden accept=".pdf,.png,.jpg,.md" />
+              <span data-part="icon"
+                ><svg data-icon width="16" height="16" aria-hidden="true">
+                  <use href="#i-upload" /></svg
+              ></span>
+              <span data-part="text"
+                ><b>拖入架构图或需求文档</b><small>PDF、图片或 Markdown · 选填</small></span
+              >
+              <span class="bd-pill">选填</span>
+            </label>
+          </form>
+          <footer data-part="foot">
+            <label
+              ><input
+                type="checkbox"
+                class="bd-checkbox"
+                id="dAgree"
+                checked
+              />我已阅读并同意隐私政策</label
+            >
+            <div data-part="actions">
+              <div class="bd-popconfirm" data-align="end" id="dReset">
+                <button type="button" class="bd-button" data-variant="ghost">清空</button>
+                <div data-part="panel" popover>
+                  <p data-part="title">清空已填写的内容？</p>
+                  <p data-part="desc">姓名、邮箱、公司和备注都会清空。</p>
+                  <div data-part="actions">
+                    <button type="button" class="bd-button" data-size="sm" data-part="cancel">
+                      取消
+                    </button>
+                    <button
+                      type="button"
+                      class="bd-button"
+                      data-variant="rose"
+                      data-size="sm"
+                      data-part="confirm"
+                    >
+                      清空
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="bd-button" data-variant="primary" form="demoForm">
+                提交预约
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <div class="bd-stack">
+          <article class="bd-tile">
+            <header class="bd-head">
+              <h2>演示里会看到什么</h2>
+              <div data-part="end"><span data-part="tag">30 MIN</span></div>
+            </header>
+            <div class="bd-prose">
+              <p data-part="lead">我们会用你自己的仓库现场部署一次，再一起看你最关心的部分。</p>
+              <ol>
+                <li>从连接仓库到第一次上线，<strong>全程不超过 5 分钟</strong>。</li>
+                <li>预览环境、评论和合并前检查怎么接进你的评审流程。</li>
+                <li>从现有平台迁移的步骤，以及迁移期间怎么<a href="docs.html">保持零停机</a>。</li>
+              </ol>
+              <h3>演示之后你会拿到</h3>
+              <ul>
+                <li>演示录像和完整的问答记录</li>
+                <li>按你的用量算好的报价单</li>
+                <li>一份迁移检查清单，列出每一步要改的配置</li>
+              </ul>
+            </div>
+          </article>
+          <article class="bd-tile">
+            <header class="bd-head">
+              <h2>你的解决方案顾问</h2>
+              <p>都是写过代码的工程师</p>
+            </header>
+            <ul class="bd-tray">
+              <li class="bd-item">
+                <span class="bd-avatar" data-tone="blush">宋</span>
+                <div><strong>宋晴</strong><small>解决方案架构师 · 电商和零售</small></div>
+                <span class="bd-pill" data-tone="sand" data-dot>在线</span>
+              </li>
+              <li class="bd-item">
+                <span class="bd-avatar" data-tone="sand">AT</span>
+                <div><strong>Aiko Tanaka</strong><small>迁移顾问 · Kubernetes</small></div>
+                <span class="bd-pill" data-dot>会议中</span>
+              </li>
+              <li class="bd-item">
+                <span class="bd-avatar" data-tone="rose">许</span>
+                <div><strong>许然</strong><small>网络与安全 · 等保和私有网络</small></div>
+                <span class="bd-pill" data-tone="sand" data-dot>在线</span>
+              </li>
+            </ul>
+          </article>
+          <article class="bd-tile">
+            <header class="bd-head">
+              <h2>其他联系方式</h2>
+            </header>
+            <ul class="bd-tray">
+              <li class="bd-item">
+                <span data-part="icon" data-tone="blush"
+                  ><svg data-icon width="15" height="15" aria-hidden="true">
+                    <use href="#i-mail" /></svg
+                ></span>
+                <div><strong>sales@blora.cloud</strong><small>销售和报价</small></div>
+              </li>
+              <li class="bd-item">
+                <span data-part="icon" data-tone="sand"
+                  ><svg data-icon width="15" height="15" aria-hidden="true">
+                    <use href="#i-life-buoy" /></svg
+                ></span>
+                <div><strong>400-820-1024</strong><small>工作日 9:00–19:00</small></div>
+              </li>
+              <li class="bd-item">
+                <span data-part="icon" data-tone="rose"
+                  ><svg data-icon width="15" height="15" aria-hidden="true">
+                    <use href="#i-map-pin" /></svg
+                ></span>
+                <div><strong>上海 · 杭州 · 新加坡</strong><small>欢迎到办公室聊</small></div>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 页脚 -->
+      <section class="bd-mosaic" data-cols="1" data-index="none">
+        <footer class="bd-tile" data-pattern="site-footer">
+          <div data-part="about">
+            <a data-pattern="brand" href="#top"
+              ><span data-part="logo"
+                ><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle
+                    cx="10"
+                    cy="10"
+                    r="7"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-dasharray="34.98 9"
+                    stroke-linecap="round"
+                    transform="rotate(-4 10 10)"
+                  />
+                  <circle cx="10" cy="10" r="2.6" fill="currentColor" />
+                  <circle cx="15.5" cy="5.2" r="1.8" fill="currentColor" /></svg></span
+              ><span>Blora Cloud</span></a
+            >
+            <p>面向开发者的云平台。推送代码，剩下的交给我们。</p>
+            <form id="newsForm" novalidate>
+              <input
+                class="bd-input"
+                type="email"
+                placeholder="你的邮箱"
+                aria-label="订阅邮箱"
+                id="newsEmail"
+              />
+              <button type="submit" class="bd-button" data-variant="blush">订阅</button>
+            </form>
+          </div>
+          <nav aria-label="产品">
+            <p>产品</p>
+            <a href="#features" data-feature="deploy">部署与构建</a>
+            <a href="#features" data-feature="preview">预览环境</a>
+            <a href="#features" data-feature="edge">边缘网络</a>
+            <a href="#features" data-feature="observe">监控与告警</a>
+            <a href="#pricing">价格</a>
+          </nav>
+          <nav aria-label="开发者">
+            <p>开发者</p>
+            <a href="docs.html">文档</a>
+            <a href="docs.html">API 参考</a>
+            <a href="docs.html">命令行工具</a>
+            <a href="#changelog">更新日志</a>
+            <a href="#statusList">服务状态</a>
+          </nav>
+          <nav aria-label="公司">
+            <p>公司</p>
+            <a href="#customers">客户案例</a>
+            <a href="team.html">关于我们</a>
+            <a href="team.html">加入我们</a>
+            <a href="#contact">联系销售</a>
+          </nav>
+          <nav aria-label="法律">
+            <p>法律</p>
+            <a href="docs.html">服务条款</a>
+            <a href="docs.html">隐私政策</a>
+            <a href="docs.html">安全与合规</a>
+          </nav>
+          <div data-part="bottom">
+            <p>© 2026 Blora Labs · 沪 ICP 备 2026000000 号</p>
+            <div>
+              <div class="bd-menu" id="langMenu">
+                <button
+                  type="button"
+                  class="bd-button"
+                  data-variant="ghost"
+                  data-size="sm"
+                  data-part="trigger"
+                >
+                  <svg data-icon width="13" height="13" aria-hidden="true">
+                    <use href="#i-globe" /></svg
+                  ><span>简体中文</span
+                  ><svg data-icon width="13" height="13" aria-hidden="true">
+                    <use href="#i-chevron-down" />
+                  </svg>
+                </button>
+                <div data-part="panel" popover role="menu">
+                  <button type="button" role="menuitemradio" aria-checked="true">简体中文</button>
+                  <button type="button" role="menuitemradio" aria-checked="false">English</button>
+                  <button type="button" role="menuitemradio" aria-checked="false">日本語</button>
+                </div>
+              </div>
+              <a
+                class="bd-button"
+                data-variant="ghost"
+                data-shape="icon"
+                data-size="sm"
+                href="https://github.com/BloretCrew/BloraDesign"
+                aria-label="GitHub"
+                data-tip="GitHub"
+                ><svg data-icon width="14" height="14" aria-hidden="true">
+                  <use href="#i-github" /></svg
+              ></a>
+              <button
+                type="button"
+                class="bd-button"
+                data-variant="ghost"
+                data-shape="icon"
+                data-size="sm"
+                aria-label="RSS"
+                data-tip="订阅 RSS"
+                data-toast="RSS 地址已复制"
+              >
+                <svg data-icon width="14" height="14" aria-hidden="true"><use href="#i-rss" /></svg>
+              </button>
+              <a
+                class="bd-button"
+                data-variant="ghost"
+                data-shape="icon"
+                data-size="sm"
+                href="#contact"
+                aria-label="联系我们"
+                data-tip="联系我们"
+                ><svg data-icon width="14" height="14" aria-hidden="true">
+                  <use href="#i-mail" /></svg
+              ></a>
+            </div>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <dialog class="bd-command" id="command" data-shortcut="mod+k" aria-label="搜索">
+      <div class="bd-input">
+        <svg data-icon width="14" height="14" aria-hidden="true"><use href="#i-search" /></svg>
+        <input placeholder="搜索文档、功能或跳转…" aria-label="搜索命令" />
+      </div>
+      <div role="listbox" aria-label="命令">
+        <div role="option" data-action="start">免费开始部署 <kbd class="bd-kbd">↵</kbd></div>
+        <div role="option" data-action="pricing">查看价格 <kbd class="bd-kbd">↵</kbd></div>
+        <div role="option" data-action="contact">预约产品演示 <kbd class="bd-kbd">↵</kbd></div>
+        <div role="option" data-action="changelog">查看更新日志 <kbd class="bd-kbd">↵</kbd></div>
+        <div role="option" data-action="docs">打开文档 <kbd class="bd-kbd">↵</kbd></div>
+        <div role="option" data-action="theme">切换浅色 / 深色 <kbd class="bd-kbd">↵</kbd></div>
+      </div>
+      <p data-part="empty">没有匹配的结果</p>
+    </dialog>
+
+    <dialog class="bd-drawer" id="nav" aria-labelledby="navTitle">
+      <header>
+        <h2 id="navTitle">Blora Cloud</h2>
+        <button type="button" data-part="close" aria-label="关闭">
+          <svg data-icon width="12" height="12" aria-hidden="true"><use href="#i-x" /></svg>
+        </button>
+      </header>
+      <div class="bd-tray">
+        <a class="bd-item" href="#features" data-close>
+          <span data-part="icon" data-tone="blush"
+            ><svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-rocket" /></svg
+          ></span>
+          <div><strong>产品</strong><small>部署、预览、边缘网络和监控</small></div>
+        </a>
+        <a class="bd-item" href="#pricing" data-close>
+          <span data-part="icon" data-tone="sand"
+            ><svg data-icon width="15" height="15" aria-hidden="true">
+              <use href="#i-credit-card" /></svg
+          ></span>
+          <div><strong>价格</strong><small>免费版永久可用</small></div>
+        </a>
+        <a class="bd-item" href="#customers" data-close>
+          <span data-part="icon" data-tone="rose"
+            ><svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-users" /></svg
+          ></span>
+          <div><strong>客户</strong><small>12,000 多个团队</small></div>
+        </a>
+        <a class="bd-item" href="#changelog" data-close>
+          <span data-part="icon"
+            ><svg data-icon width="15" height="15" aria-hidden="true"><use href="#i-rss" /></svg
+          ></span>
+          <div><strong>更新日志</strong><small>每周发布</small></div>
+        </a>
+        <a class="bd-item" href="docs.html">
+          <span data-part="icon"
+            ><svg data-icon width="15" height="15" aria-hidden="true">
+              <use href="#i-book-open" /></svg
+          ></span>
+          <div><strong>文档</strong><small>快速上手、API 和命令行</small></div>
+        </a>
+      </div>
+      <footer>
+        <a class="bd-button" href="console.html">登录</a>
+        <a class="bd-button" data-variant="primary" href="console.html">免费开始</a>
+      </footer>
+    </dialog>
+
+    <dialog class="bd-modal" id="booked" aria-labelledby="bookedTitle">
+      <header>
+        <h2 id="bookedTitle">演示已预约</h2>
+        <button type="button" data-part="close" aria-label="关闭">
+          <svg data-icon width="12" height="12" aria-hidden="true"><use href="#i-x" /></svg>
+        </button>
+      </header>
+      <p>顾问会在 24 小时内用邮件确认时间，并附上会议链接。</p>
+      <dl class="bd-spec" data-density="compact" id="bookedSpec"></dl>
+      <footer>
+        <button type="button" class="bd-button" data-part="close" data-toast="已添加到日历">
+          添加到日历
+        </button>
+        <button type="button" class="bd-button" data-variant="primary" data-part="close">
+          好的
+        </button>
+      </footer>
+    </dialog>
+
+    <script type="module">
+      import { toast } from '../../packages/blora-design/dist/blora.js';
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => [...document.querySelectorAll(sel)];
+      const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const icon = (id, size = 14) =>
+        `<svg data-icon width="${size}" height="${size}" aria-hidden="true"><use href="#i-${id}" /></svg>`;
+
+      // 带 data-toast 的按钮弹出提示
+      document.addEventListener('click', (e) => {
+        const el = e.target instanceof Element ? e.target.closest('[data-toast]') : null;
+        if (el && !el.disabled) toast(el.dataset.toast);
+      });
+
+      /* ---------------- 导航：产品菜单、页脚链接跳到对应的功能页签 ---------------- */
+      function showFeature(name) {
+        $(`#featureTabs [aria-controls="f-${name}"]`)?.click();
+        $('#features').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
+      }
+      $('#productMenu').addEventListener('bd-select', (e) => {
+        const v = e.detail.item.dataset.value;
+        if (v === 'enterprise')
+          $('#enterprise').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        else showFeature(v);
+      });
+      for (const a of $$('[data-feature]'))
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          showFeature(a.dataset.feature);
+        });
+      // 抽屉里的站内链接：跳过去时关上抽屉
+      for (const a of $$('#nav [data-close]')) a.addEventListener('click', () => $('#nav').close());
+
+      // 顶栏搜索框：一输入就交给命令面板
+      $('#siteSearch').addEventListener('input', (e) => {
+        const q = e.target.value;
+        e.target.value = '';
+        $('#command').showModal();
+        const input = $('#command input');
+        input.value = q;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      $('#command').addEventListener('bd-select', (e) => {
+        const act = e.detail.item.dataset.action;
+        if (act === 'start') location.href = 'console.html';
+        else if (act === 'docs') location.href = 'docs.html';
+        else if (act === 'theme') $('[data-bd-display="theme"]').click();
+        else $(`#${act}`).scrollIntoView({ behavior: 'smooth' });
+      });
+
+      /* ---------------- 首屏：部署卡片 ---------------- */
+      const STEPS = [
+        ['构建中', '安装依赖、构建产物', 'blush'],
+        ['检查中', '在预览环境上跑 38 项检查', 'blush'],
+        ['上线中', '同步到 32 个区域', 'blush'],
+        ['已上线', '刚刚上线 · 32 个区域', 'sand'],
+      ];
+      let timer = 0;
+      function setDeploy(step, pct) {
+        const [state, note, tone] = STEPS[step];
+        $$('#deploySteps > button').forEach((b, i) => {
+          if (i === step) b.setAttribute('aria-current', 'step');
+          else b.removeAttribute('aria-current');
+        });
+        $('#deployState').textContent = state;
+        $('#deployState').dataset.tone = tone;
+        $('#deployNote').textContent = note;
+        $('#deployBar').setAttribute('aria-valuenow', String(pct));
+      }
+      $('#redeploy').addEventListener('click', () => {
+        clearInterval(timer);
+        $('#deployCommit').textContent = 'a3f9c21 · 结账页支持分期付款 · 你';
+        if (reduced()) {
+          setDeploy(3, 100);
+          toast('已重新部署并上线');
+          return;
+        }
+        let pct = 0;
+        setDeploy(0, 0);
+        timer = setInterval(() => {
+          pct = Math.min(100, pct + 4);
+          setDeploy(pct >= 100 ? 3 : pct >= 66 ? 2 : pct >= 33 ? 1 : 0, pct);
+          if (pct >= 100) {
+            clearInterval(timer);
+            toast('acme-web 已上线');
+          }
+        }, 120);
+      });
+
+      /* ---------------- 功能：部署表按环境筛选 ---------------- */
+      $('#envSeg').addEventListener('bd-change', (e) => {
+        const v = e.detail.value;
+        for (const tr of $$('#deploys tbody tr')) tr.hidden = v !== 'all' && tr.dataset.env !== v;
+      });
+
+      /* 边缘网络：目录树选中文件，右边换成那个文件 */
+      const FILES = {
+        config: [
+          'blora.toml',
+          `<span data-tone="comment"># 部署到哪些区域、怎么缓存</span>\nregions = ["cn-east", "cn-south", "hk", "sg", "fra"]\n\n[cache]\nstatic = "1y"\nhtml = "60s"\n\n[[headers]]\npath = "/assets/*"\ncache-control = "immutable"`,
+        ],
+        middleware: [
+          'middleware.ts',
+          `<span data-tone="comment">// 在离用户最近的节点上运行</span>\nexport default function middleware(req: Request) {\n  const country = req.headers.get('x-blora-country');\n  if (country === 'JP') {\n    return Response.redirect(new URL('/ja', req.url));\n  }\n}`,
+        ],
+        redirects: [
+          '_redirects',
+          `<span data-tone="comment"># 旧地址 → 新地址</span>\n/blog/*     /posts/:splat         301\n/docs       https://docs.acme.com 302\n/api/*      /functions/:splat     200`,
+        ],
+        checkout: [
+          'functions/checkout.ts',
+          `<span data-tone="comment">// POST /api/checkout</span>\nexport async function POST(req: Request) {\n  const order = await req.json();\n  const db = await blora.db('orders');\n  await db.insert(order);\n  return Response.json({ ok: true });\n}`,
+        ],
+        geo: [
+          'functions/geo.ts',
+          `<span data-tone="comment">// GET /api/geo</span>\nexport function GET(req: Request) {\n  const { city, region } = blora.geo(req);\n  return Response.json({ city, region });\n}`,
+        ],
+      };
+      $('#edgeTree').addEventListener('bd-change', (e) => {
+        const f = FILES[e.detail.item.dataset.file];
+        if (!f) return;
+        $('#edgeFile').textContent = f[0];
+        $('#edgeCode').innerHTML = f[1];
+      });
+
+      /* ---------------- 价格：按月 / 按年 ---------------- */
+      function tween(el, to) {
+        const from = Number(el.textContent.replace(/\D/g, '')) || 0;
+        if (reduced() || from === to) {
+          el.textContent = to.toLocaleString('en-US');
+          return;
+        }
+        const t0 = performance.now();
+        const step = (now) => {
+          const k = Math.min(1, (now - t0) / 460);
+          el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))).toLocaleString(
+            'en-US',
+          );
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+      $('#cycleSeg').addEventListener('bd-change', (e) => {
+        const v = e.detail.value;
+        for (const el of $$('[data-part="price"] b[data-m]')) tween(el, Number(el.dataset[v]));
+        for (const el of $$('[data-part="price"] p[data-m], #cmp [data-m]'))
+          el.textContent = el.dataset[v];
+      });
+
+      /* 功能对比：表头在托盘外，价格一个托盘，每个分组一个托盘 */
+      const CMP_HEAD = [
+        ['免费版', '', '¥0', '¥0'],
+        ['专业版', '', '¥99 / 月', '¥82 / 月'],
+        ['团队版', '<span class="bd-pill" data-tone="blush">推荐</span>', '¥299 / 月', '¥249 / 月'],
+        ['企业版', '', '按需', '按需'],
+      ];
+      const CMP = [
+        { g: '部署与构建' },
+        ['项目数量', '3', '不限', '不限', '不限'],
+        ['构建分钟 / 月', '100', '2,000', '10,000', '不限'],
+        ['请求 / 月', '100 万', '1,000 万', '3,000 万', '按合同'],
+        ['自定义域名', false, true, true, true],
+        ['预览环境', false, true, true, true],
+        { g: '协作' },
+        ['团队成员', '1', '3', '10', '不限'],
+        ['角色与权限', false, false, true, true],
+        ['SSO 单点登录', false, false, false, true],
+        { g: '支持与合规' },
+        ['日志保留', '1 天', '7 天', '30 天', '365 天'],
+        ['可用性 SLA', false, '99.9%', '99.95%', '99.99%'],
+        ['技术支持', '社区', '邮件 · 1 个工作日', '工单 · 2 小时', '专属客户经理'],
+      ];
+      (function renderCmp() {
+        const HL = 2;
+        const cell = (v, i) => {
+          const hl = i === HL ? ' data-tone="blush"' : '';
+          if (v === true) return `<td${hl} data-part="yes" aria-label="包含">${icon('check')}</td>`;
+          if (v === false) return `<td data-part="no" aria-label="不包含">${icon('minus')}</td>`;
+          return `<td${hl}>${v}</td>`;
+        };
+        let html = `<thead><tr><th scope="col">功能</th>${CMP_HEAD.map(([n, tag]) => `<th scope="col">${n}${tag}</th>`).join('')}</tr></thead>`;
+        html += `<tbody><tr><th scope="row">价格</th>${CMP_HEAD.map(([, , m, y], i) => `<td${i === HL ? ' data-tone="blush"' : ''} data-m="${m}" data-y="${y}">${m}</td>`).join('')}</tr></tbody>`;
+        for (const r of CMP) {
+          if (r.g)
+            html += `<tbody data-part="group"><tr><th colspan="5" scope="colgroup">${r.g}</th></tr></tbody><tbody>`;
+          else html += `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(cell).join('')}</tr>`;
+        }
+        $('#cmp').innerHTML = html.replace(/<tbody>(?=<tbody|$)/g, '');
+      })();
+
+      /* ---------------- 费用估算 ---------------- */
+      const money = (v) => '¥' + Math.round(v).toLocaleString('en-US');
+      const calc = { req: 2500, members: 5, regions: 2, size: 120, yearly: false };
+      function compute() {
+        const team = calc.members > 3 || calc.req > 1000;
+        const base = team ? 299 : 99;
+        const seats = Math.max(0, calc.members - (team ? 10 : 3)) * 20;
+        const reqOver = Math.max(0, calc.req - (team ? 3000 : 1000)) * 0.2;
+        const regions = Math.max(0, calc.regions - 1) * 60;
+        const extras = $$('#calcExtras input:checked').reduce((s, el) => s + Number(el.value), 0);
+        const month = base + seats + reqOver + regions + calc.size + extras;
+        const total = calc.yearly ? month * 0.83 : month;
+        tween($('#calcTotal'), Math.round(total));
+        $('#calcPlan').textContent = team ? '团队版' : '专业版';
+        $('#calcPlan').dataset.tone = team ? 'blush' : 'sand';
+        $('#calcNote').textContent = calc.yearly
+          ? `按年付费 · 每年 ${money(total * 12)} · 不含税`
+          : '按月付费 · 不含税 · 随时可以调整';
+        const rows = [
+          ['套餐', `${team ? '团队版' : '专业版'} ${money(base)}`],
+          ['超出成员', money(seats)],
+          ['超出请求', money(reqOver)],
+          ['额外区域', `${Math.max(0, calc.regions - 1)} 个 · ${money(regions)}`],
+          ['实例规格', money(calc.size)],
+          ['附加功能', money(extras)],
+        ];
+        $('#calcBreak').innerHTML = rows
+          .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
+          .join('');
+        $('#calcTip > span').textContent = calc.yearly
+          ? `已按年付费，每年省 ${money(month * 12 * 0.17)}。`
+          : `改成按年付费，每年可以省 ${money(month * 12 * 0.17)}。`;
+      }
+      $('#calcReq').addEventListener('bd-change', (e) => {
+        calc.req = e.detail.value;
+        compute();
+      });
+      $('#calcMembers').addEventListener('bd-change', (e) => {
+        calc.members = e.detail.value;
+        compute();
+      });
+      $('#calcRegions').addEventListener('bd-change', (e) => {
+        calc.regions = Math.max(1, [e.detail.value].flat().length);
+        compute();
+      });
+      $('#calcSize').addEventListener('bd-change', (e) => {
+        calc.size = Number(e.detail.value);
+        compute();
+      });
+      $('#calcExtras').addEventListener('change', compute);
+      $('#calcYearly').addEventListener('bd-change', (e) => {
+        calc.yearly = e.detail.value;
+        compute();
+      });
+
+      /* ---------------- 客户评价：分页换一组，换的时候先显示骨架 ---------------- */
+      const QUOTES = [
+        [
+          [
+            '林',
+            'blush',
+            '林晓',
+            '前端负责人 · 拾光电商',
+            '每个 PR 都有自己的预览地址，产品经理点开就能验收。上线从每周一次变成了每天十几次。',
+            '发布频率',
+            '×12',
+          ],
+          [
+            'MC',
+            'sand',
+            'Marco Chen',
+            'CTO · Northwind',
+            '40 多个服务从自建 Kubernetes 搬过来，专职运维从三个人变成零，账单还少了三成。',
+            '基础设施成本',
+            '−31%',
+          ],
+          [
+            '周',
+            'rose',
+            '周宁',
+            '独立开发者 · 记账小程序',
+            '一个人做产品最怕半夜出事。回滚一键就好，告警会直接指到出问题的那次提交。',
+            '平均恢复时间',
+            '2 分钟',
+          ],
+        ],
+        [
+          [
+            '许',
+            'sand',
+            '许然',
+            '平台工程师 · 青藤教育',
+            '开学季流量涨到平时的 8 倍，边缘节点自己扩容，我们这边什么都没做，也没人被叫醒。',
+            '峰值流量',
+            '×8',
+          ],
+          [
+            'AT',
+            'blush',
+            'Aiko Tanaka',
+            '工程经理 · Kumo',
+            '构建缓存让 monorepo 的构建从 11 分钟降到 2 分钟，大家终于愿意小步提交了。',
+            '构建时间',
+            '−81%',
+          ],
+          [
+            '陈',
+            '',
+            '陈默',
+            '技术总监 · 云杉医疗',
+            '等保三级和审计日志是我们选 Blora 的原因。私有网络让数据库再也不用暴露到公网。',
+            '合规认证',
+            '等保三级',
+          ],
+        ],
+        [
+          [
+            '王',
+            'rose',
+            '王一帆',
+            '全栈工程师 · 小满出行',
+            '设计走查直接在预览页面上圈出来评论，不用再截图贴到群里，一次走查省掉两天。',
+            '设计走查',
+            '−2 天',
+          ],
+          [
+            'SL',
+            'sand',
+            'Sofia Li',
+            '创始人 · Paperlane',
+            '从注册到上线第一个版本只用了 6 分钟，没有写一行配置，周末就把产品发出去了。',
+            '首次上线',
+            '6 分钟',
+          ],
+          [
+            '赵',
+            'blush',
+            '赵野',
+            '运维负责人 · 南山游戏',
+            '32 个区域让海外玩家的延迟从 180 ms 降到 40 ms，东南亚的差评少了一大半。',
+            '海外延迟',
+            '−78%',
+          ],
+        ],
+      ];
+      const quoteHTML = ([abbr, tone, name, role, text, label, value]) =>
+        `<div class="bd-item"><span class="bd-avatar"${tone ? ` data-tone="${tone}"` : ''}>${abbr}</span><div><strong>${name}</strong><small>${role}</small></div></div><p data-part="lead">「${text}」</p><footer data-part="foot" data-variant="tint"><p>${label}</p><span data-part="tag">${value}</span></footer>`;
+      const SKELETON =
+        '<div class="bd-item"><span class="bd-skeleton" data-shape="circle"></span><div><span class="bd-skeleton"></span><span class="bd-skeleton"></span></div></div><p data-part="lead"><span class="bd-skeleton"></span><span class="bd-skeleton"></span><span class="bd-skeleton"></span></p>';
+      $('#quotePager').addEventListener('bd-change', (e) => {
+        const page = Number(e.detail.value) - 1;
+        $('#quoteRange').textContent = `来自 12,000 多个团队 · 第 ${page + 1} 组，共 3 组`;
+        const tiles = $$('[data-quote]');
+        for (const t of tiles) {
+          t.setAttribute('aria-busy', 'true');
+          t.innerHTML = SKELETON;
+        }
+        setTimeout(
+          () =>
+            tiles.forEach((t, i) => {
+              t.innerHTML = quoteHTML(QUOTES[page][i]);
+              t.removeAttribute('aria-busy');
+            }),
+          reduced() ? 0 : 420,
+        );
+      });
+
+      /* ---------------- 服务状态（每格一天） ---------------- */
+      const STATUS_ROWS = [
+        ['API', '99.99%', { 12: 'blush' }],
+        ['构建', '99.95%', { 8: 'rose', 9: 'blush' }],
+        ['边缘网络', '99.98%', { 21: 'blush' }],
+        ['控制台', '100%', {}],
+        ['数据库', '99.99%', { 26: 'blush' }],
+      ];
+      $('#statusList').innerHTML = STATUS_ROWS.map(
+        ([name, pct, marks]) =>
+          `<li><p><span>${name}</span><data>${pct}</data></p><div aria-label="${name} 过去 30 天可用性 ${pct}">${Array.from({ length: 30 }, (_, i) => `<i${marks[i] ? ` data-tone="${marks[i]}"` : ''}></i>`).join('')}</div></li>`,
+      ).join('');
+
+      /* ---------------- 更新日志：按类型筛选 ---------------- */
+      function filterLog(values) {
+        let shown = 0;
+        for (const li of $$('#clList > li')) {
+          li.hidden = !values.includes(li.dataset.tag);
+          if (!li.hidden) shown++;
+        }
+        $('#clList').hidden = shown === 0;
+        $('#clEmpty').hidden = shown !== 0;
+        $('#clCount').textContent = `${shown} 条`;
+      }
+      $('#clChips').addEventListener('bd-change', (e) => filterLog(e.detail.values));
+      $('#clReset').addEventListener('click', () => {
+        for (const b of $$('#clChips > button')) b.setAttribute('aria-pressed', 'true');
+        filterLog(['feat', 'impr', 'fix']);
+      });
+
+      /* ---------------- 预约演示 ---------------- */
+      const email = $('#dEmail');
+      const emailHint = $('#dEmailHint');
+      function setEmailError(msg) {
+        if (msg) {
+          email.setAttribute('aria-invalid', 'true');
+          emailHint.dataset.part = 'error';
+          emailHint.textContent = msg;
+        } else {
+          email.removeAttribute('aria-invalid');
+          emailHint.dataset.part = 'hint';
+          emailHint.textContent = '演示链接会发到这个邮箱';
+        }
+      }
+      email.addEventListener('input', () => {
+        if (email.hasAttribute('aria-invalid')) setEmailError('');
+      });
+      $('#demoForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const v = email.value.trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) {
+          setEmailError(
+            v ? '邮箱格式不对，检查一下 @ 后面的部分' : '请填写工作邮箱，演示链接会发到这里',
+          );
+          email.focus();
+          return;
+        }
+        if (!$('#dAgree').checked) {
+          toast('请先同意隐私政策', { tone: 'rose' });
+          return;
+        }
+        const rows = [
+          ['日期', $('#dDate [data-part="text"]').textContent],
+          ['时间', $('#dSlot [aria-checked="true"]')?.textContent ?? '待定'],
+          ['方式', $('#demoForm [name="mode"]:checked').closest('label').textContent.trim()],
+          ['邮箱', v],
+        ];
+        $('#bookedSpec').innerHTML = rows
+          .map(([k, val]) => `<div><dt>${k}</dt><dd>${val}</dd></div>`)
+          .join('');
+        $('#booked').showModal();
+      });
+      $('#dReset').addEventListener('bd-confirm', () => {
+        for (const id of ['dName', 'dEmail', 'dCompany', 'dNote']) $('#' + id).value = '';
+        setEmailError('');
+        toast('已清空');
+      });
+      $('#dDrop').addEventListener('bd-change', (e) => {
+        const file = e.detail.files?.[0];
+        if (!file) return;
+        $('#dDrop b').textContent = file.name;
+        const pill = $('#dDrop .bd-pill');
+        pill.textContent = '已添加';
+        pill.dataset.tone = 'sand';
+      });
+
+      /* ---------------- 页脚 ---------------- */
+      $('#newsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!$('#newsEmail').value.includes('@')) {
+          toast('填一个邮箱再订阅', { tone: 'rose' });
+          return;
+        }
+        $('#newsEmail').value = '';
+        toast('已订阅，每月一封');
+      });
+      $('#langMenu').addEventListener('bd-select', (e) => {
+        const name = e.detail.item.textContent.trim();
+        $('#langMenu [data-part="trigger"] span').textContent = name;
+        if (name !== '简体中文') toast(`${name} 版本即将推出`);
+      });
+    </script>
+  </body>
+</html>

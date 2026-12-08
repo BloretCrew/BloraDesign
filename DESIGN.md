@@ -794,7 +794,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 | 数据展示   | `bd-table`、`bd-bulk`、`bd-list`、`bd-item`、`bd-spec`、`bd-stats`、`bd-chart`、`bd-legend`、`bd-ring`、`bd-tile data-variant="metric"`、`bd-progress`、`bd-code`、`bd-prose`、`bd-accordion`、`bd-empty`、`bd-skeleton` | 表格 / `.bulk-bar`、`.seamless-list`、`.plan-specs`、`.kpi-ring`、`.kpi`、`.meter`、`.code-block`、`.prose`、`.acc-card`、`.empty-card`、`.skel-bar`                        |
 | 反馈与浮层 | `toast()`、`confirm()`、`bd-savebar`、`bd-alert`、`bd-tile data-variant="alert"`、`data-tip`、`bd-popover`、`bd-popconfirm`、`bd-menu`、`bd-split`、`bd-context`、`bd-modal`、`bd-drawer`、`bd-command`                  | `.toast-stack`、`.alert-strip`、`.alert-tile`、`.tip-card`、`.float-panel`、确认气泡、`.menu-opt`、`.split-group`、`.ctx-menu`、`.modal-card`、`.drawer-panel`、`.cmd-card` |
 
-看板、收件箱、日程、设置页、套餐卡、文档阅读页是**模式**：由上面的组件拼成，不做成组件。只有组件拼不出来的那一小部分（日程的周视图网格、看板卡片、阅读区、卡面预览、套餐价格排版……）放进可选的 `patterns.css`：在 `blora.css` 之后引入，用 `data-pattern="…"` 挂样式，只用 `--bd-*` 变量，位于 `bd.patterns` 层（组件之上、动效之下）。`recipes/pages/` 里的 5 个整页就是这些模式的示例，整页像素比对保证复用时外观一致。模式的写法可以随版本调整，不像组件那样承诺稳定。新组件必须先设计、经确认写进本文，再实现。
+看板、收件箱、日程、设置页、套餐卡、文档阅读页是**模式**：由上面的组件拼成，不做成组件。只有组件拼不出来的那一小部分（日程的周视图网格、看板卡片、阅读区、卡面预览、套餐价格排版……）放进可选的 `patterns.css`：在 `blora.css` 之后引入，用 `data-pattern="…"` 挂样式，只用 `--bd-*` 变量，位于 `bd.patterns` 层（组件之上、动效之下）。`recipes/pages/` 里的整页就是这些模式的示例，整页像素比对保证复用时外观一致。模式的写法可以随版本调整，不像组件那样承诺稳定。新组件必须先设计、经确认写进本文，再实现。
 
 **设计变量的名字**（全部由本文 YAML 生成）：
 

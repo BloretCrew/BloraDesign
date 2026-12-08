@@ -18,6 +18,7 @@ const QUIET = `* { caret-color: transparent !important; }`;
 const scenes = (page: string, list: string[]) => list.map((scene) => ({ page, scene }));
 
 const SCENES: { page: string; scene?: string }[] = [
+  { page: 'home' },
   ...scenes('console', ['start', 'overview', 'list', 'detail', 'settings']),
   ...scenes('billing', ['plans', 'usage', 'invoices', 'payment']),
   ...scenes('team', ['board', 'inbox', 'schedule', 'profile']),

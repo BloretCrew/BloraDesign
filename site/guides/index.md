@@ -122,6 +122,6 @@ import '@bloret-crew/blora-design/patterns.css';
 - [写法](guides/writing.md)：类名、`data-*`、ARIA 状态、事件、图标。
 - [构图](guides/layout.md)：外壳、拼图、格子、空白预算，以及窄屏怎么排。
 - [组件](components/index.md)：每个组件的实时示例和可复制的 HTML。
-- [示例页面](pages/index.md)：控制台、账单、协作、文档四个整页。
+- [示例页面](pages/index.md)：官网首页、控制台、账单、协作、文档五个整页，另有一页组件全集。
 - [给 AI 用](guides/ai.md)：`llms.txt`、agent skill 和 `blora check`。
 - 规范原文：[DESIGN.md](DESIGN.md)。规则冲突时以它为准。

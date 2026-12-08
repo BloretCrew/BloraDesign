@@ -108,12 +108,15 @@ export const GROUPS = [
 
 /** 示例页面（recipes/pages，原样复制） */
 export const PAGES = [
+  ['home', '官网首页', '产品官网：首屏、功能页签、模板、价格与费用估算、客户评价、预约演示'],
   ['console', '控制台', '开始使用、总览、实例列表、详情、设置'],
   ['billing', '账单', '套餐、用量、发票、支付方式'],
   ['team', '协作', '看板、收件箱、日程、成员资料'],
   ['docs', '文档', '帮助中心、文章、更新日志、搜索'],
-  ['components', '组件全集', '全部组件放在一页上'],
 ];
+
+/** 组件全集：也原样复制，但不列进示例页面，只从示例页面目录页右上角的按钮进去 */
+export const SHOWCASE = ['components', '组件全集', '全部组件放在一页上'];
 
 /** 设计决策：docs/decisions 里的对比页 → 标题、日期、结论 */
 export const DECISIONS = [
@@ -729,8 +732,9 @@ export function build() {
           eyebrow: 'Examples',
           title: '示例页面',
           summary: '只用框架写的整页，没有一行页面自己的样式。可以直接打开源码照着写。',
+          end: `<a class="bd-button" href="${SHOWCASE[0]}.html">${icon('layout-grid', 14)}${SHOWCASE[1]}</a>`,
         }) +
-        `<section class="bd-mosaic" data-cols="1"><article class="bd-tile"><header class="bd-head"><h2>五个整页</h2><p>每页都有多个场景，用左侧导航切换</p></header><nav class="bd-tray" aria-label="示例页面">${PAGES.map(
+        `<section class="bd-mosaic" data-cols="1"><article class="bd-tile"><header class="bd-head"><h2>五个整页</h2><p>官网首页是一整页，其余四页用左侧导航切换场景</p></header><nav class="bd-tray" aria-label="示例页面">${PAGES.map(
           ([p, t, d]) =>
             `<a class="bd-item" href="${p}.html"><div><span>${t} <code>${p}.html</code></span><small>${d}</small></div><span data-part="go">${icon('chevron-right', 14)}</span></a>`,
         ).join('\n')}</nav></article></section>`,
@@ -777,7 +781,7 @@ export function build() {
 /** 示例页面复制到 dir，资源路径改成 assets */
 function copyPages(dir, assets) {
   mkdirSync(dir, { recursive: true });
-  for (const [p] of PAGES) {
+  for (const [p] of [...PAGES, SHOWCASE]) {
     const src = readFileSync(join(root, 'recipes/pages', `${p}.html`), 'utf8').replaceAll(
       '../../packages/blora-design/dist/',
       assets,
@@ -819,11 +823,13 @@ function pagesIndexMd() {
   return [
     '# 示例页面',
     '',
-    '只用 Blora Design 写的整页，没有一行页面自己的样式。每页有多个场景（`location.hash` 切换），直接读 HTML 源码照着写。',
+    '只用 Blora Design 写的整页，没有一行页面自己的样式。官网首页是一整页；其余几页有多个场景（`location.hash` 切换）。直接读 HTML 源码照着写。',
     '',
     '页面末尾的脚本是示例页自己的：场景切换、`data-toast`（点击后调用 `toast()`）由它实现，不是框架的功能；照着写时把需要的那几行一起抄过去。顶栏的深浅色按钮和「主题设定」是框架的（`data-bd-display`，见顶栏组件）。',
     '',
     ...PAGES.map(([p, t, d]) => `- [${t}](${p}.html)：${d}`),
+    '',
+    `另有 [${SHOWCASE[1]}](${SHOWCASE[0]}.html)：${SHOWCASE[2]}。`,
     '',
   ].join('\n');
 }
@@ -912,8 +918,10 @@ export function buildLlms(docs, all, { base, design }) {
     '',
     `- [llms-full.txt](${design.replace(/DESIGN\.md$/, 'llms-full.txt')})：DESIGN.md 加上全部指南和组件文档，一个文件`,
     ...PAGES.map(
-      ([p, t, d]) => `- [示例页面 · ${t}](${base}pages/${p}.html)：${d}（HTML 源码，多个场景）`,
+      ([p, t, d]) =>
+        `- [示例页面 · ${t}](${base}pages/${p}.html)：${d}（HTML 源码${p === 'home' ? '' : '，多个场景'}）`,
     ),
+    `- [${SHOWCASE[1]}](${base}pages/${SHOWCASE[0]}.html)：${SHOWCASE[2]}（HTML 源码）`,
     '',
   ];
   const strip = (src) => src.replace(/^---\n[\s\S]*?\n---\n/, '');

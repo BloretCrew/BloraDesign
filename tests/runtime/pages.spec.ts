@@ -240,3 +240,67 @@ test('账单：年付切换价格、对比表、常见问题、用量切换、�
 
   expect(errors).toEqual([]);
 });
+
+test('官网首页：功能页签、环境筛选、目录树换文件、年付价格、费用估算、客户评价翻页、更新日志空状态、预约校验', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on(
+    'response',
+    (r) =>
+      r.status() >= 400 &&
+      !r.url().endsWith('/favicon.ico') &&
+      errors.push(`${r.status()} ${r.url()}`),
+  );
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/recipes/pages/home.html');
+
+  // 部署页签：只看生产环境
+  await page.locator('#envSeg [data-value="prod"]').click();
+  await expect(page.locator('#deploys tbody tr:visible')).toHaveCount(2);
+
+  // 网络页签：点目录树里的文件，右边代码跟着换
+  await page.locator('#featureTabs [aria-controls="f-edge"]').click();
+  await expect(page.locator('#f-edge')).toBeVisible();
+  await expect(page.locator('#f-deploy')).toBeHidden();
+  await page.locator('#edgeTree [data-file="redirects"] [data-part="node"]').click();
+  await expect(page.locator('#edgeFile')).toHaveText('_redirects');
+
+  // 价格：切到按年付，专业版 99 → 82
+  await page.locator('#cycleSeg [data-value="y"]').click();
+  await expect(page.locator('[data-part="price"] b[data-m="99"]')).toHaveText('82');
+
+  // 费用估算：打开按年付费，519 × 0.83
+  await expect(page.locator('#calcTotal')).toHaveText('519');
+  await page.locator('#calcYearly').click();
+  await expect(page.locator('#calcTotal')).toHaveText('431');
+
+  // 客户评价：翻到第 2 组
+  await page.locator('#quotePager button', { hasText: '2' }).click();
+  await expect(page.locator('#quoteRange')).toContainText('第 2 组');
+  await expect(page.locator('[data-quote]').first()).toContainText('许然');
+
+  // 更新日志：三个类型全关掉出现空状态，点「显示全部」恢复
+  for (const v of ['feat', 'impr', 'fix'])
+    await page.locator(`#clChips [data-value="${v}"]`).click();
+  await expect(page.locator('#clEmpty')).toBeVisible();
+  await expect(page.locator('#clCount')).toHaveText('0 条');
+  await page.locator('#clReset').click();
+  await expect(page.locator('#clEmpty')).toBeHidden();
+  await expect(page.locator('#clCount')).toHaveText('10 条');
+
+  // 预约演示：邮箱不对就标红，填好后弹出确认
+  const submit = page.locator('button[type="submit"][form="demoForm"]');
+  await page.locator('#dEmail').fill('lin@acme');
+  await submit.click();
+  await expect(page.locator('#dEmail')).toHaveAttribute('aria-invalid', 'true');
+  await page.locator('#dEmail').fill('lin@acme.dev');
+  await expect(page.locator('#dEmail')).not.toHaveAttribute('aria-invalid', 'true');
+  await page.locator('#dAgree').check();
+  await submit.click();
+  await expect(page.locator('#booked')).toBeVisible();
+  await expect(page.locator('#bookedSpec')).toContainText('lin@acme.dev');
+
+  expect(errors).toEqual([]);
+});

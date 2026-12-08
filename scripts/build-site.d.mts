@@ -8,6 +8,7 @@ export const SITE_URL: string;
 export const GROUPS: [string, string[]][];
 export const GUIDES: [string, string][];
 export const PAGES: [string, string, string][];
+export const SHOWCASE: [string, string, string];
 export function readDoc(file: string): Doc;
 export function designSection(title: string): string;
 export function loadComponents(): Map<string, Doc>;
