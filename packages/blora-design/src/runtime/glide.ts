@@ -391,6 +391,9 @@ export function glide(host: HTMLElement, opt: GlideOptions): Cleanup {
   const ro = new ResizeObserver(() => schedule(true));
   ro.observe(host);
   host.querySelectorAll(opt.items).forEach((el) => ro.observe(el));
+  // 组里不是可选项的元素（侧栏的分区标题、Logo）变高变矮时，各项被推上推下、自己的尺寸却不变，也要跟随：
+  // 例如跨过 1280 时分区标题的 max-height 过渡，最后一点高度变化晚于各项宽度的变化
+  for (const el of host.children) if (el !== pill && el !== mask) ro.observe(el);
   const onResize = (): void => schedule(true);
   window.addEventListener('resize', onResize);
   const onScroll = (): void => syncScroll();
