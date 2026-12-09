@@ -41,22 +41,33 @@
   }
 
   /*
-   * 官网类页面（DESIGN.md · Layout · 官网类页面）：最宽 1280、居中；页面分成几段，段与段之间空 48。
-   * 一段从画布上的段落标题 bd-head 开始，或者从写了 data-break 的一行开始。段内的行仍然是 6 的细缝。
+   * 官网类页面（DESIGN.md · Layout · 官网类页面）：最宽 1280、居中；页面分成几段，段内的行仍然是 6 的细缝。
+   * 没有标题的一段从写了 data-break 的一行开始，前面空 48；有标题的一段从画布上的段落标题 bd-head 开始，
+   * 标题上下的空白看上去一样（36）。
    */
   :not(.bd-app) > .bd-page[data-width='site'] {
     --bd-site-break: 48px;
+    --bd-site-head-space: 36px;
 
     max-width: 1280px;
   }
 
-  .bd-page[data-width='site'] > :is(.bd-head, [data-break]):not(:first-child) {
+  .bd-page[data-width='site'] > [data-break]:not(:first-child) {
     margin-top: calc(var(--bd-site-break) - var(--bd-space-seam));
   }
 
-  /* 段落标题直接放在画布上：左右和格子里的文字对齐，和下面的格子相距 14；不编号 */
+  /*
+   * 段落标题直接放在画布上：左右和格子里的文字对齐；不编号。
+   * 上面的格子到标题文字、说明文字到下面的格子一样远。量的是文字本身：标题第一行上方的行距约 4，
+   * 说明最后一行下方的行距约 7，从盒子的间距里减掉。
+   */
   .bd-page[data-width='site'] > .bd-head {
-    padding: 0 18px 8px;
+    margin-bottom: calc(var(--bd-site-head-space) - var(--bd-space-seam) - 7px);
+    padding: 0 18px;
+
+    &:not(:first-child) {
+      margin-top: calc(var(--bd-site-head-space) - var(--bd-space-seam) - 4px);
+    }
 
     > :is(h2, h3, h4) {
       font-family: var(--bd-text-section-title-family);
@@ -139,6 +150,7 @@
 
     :not(.bd-app) > .bd-page[data-width='site'] {
       --bd-site-break: 32px;
+      --bd-site-head-space: 28px;
     }
   }
 
@@ -160,10 +172,11 @@
 
     :not(.bd-app) > .bd-page[data-width='site'] {
       --bd-site-break: 24px;
+      --bd-site-head-space: 24px;
     }
 
     .bd-page[data-width='site'] > .bd-head {
-      padding: 0 16px 8px;
+      padding: 0 16px;
 
       > :is(h2, h3, h4) {
         font-size: 22px;
