@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>画布颜色：再浅一点（对比页，选 B）</title>
+    <link rel="stylesheet" href="../../packages/blora-design/dist/blora.css" />
+    <style>
+      /* 决策页：每一档画布的小样（画布色里放三块白格子，6px 细缝；格子里一条托盘） */
+      .swatch {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        padding: 14px;
+        border-radius: 14px;
+        background: var(--c);
+      }
+
+      .swatch > i {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        height: 64px;
+        padding: 10px;
+        border-radius: 10px;
+        background: var(--bd-tile);
+        box-shadow: var(--bd-shadow-tile);
+      }
+
+      .swatch > i:last-child {
+        grid-column: 1 / -1;
+        height: 44px;
+      }
+
+      .swatch > i::after {
+        content: '';
+        height: 12px;
+        border-radius: 6px;
+        background: var(--bd-tray);
+      }
+
+      .opt > dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 12px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .opt > dl > dt {
+        color: var(--bd-ink-tertiary);
+      }
+
+      .opt > dl > dd {
+        color: var(--bd-ink-secondary);
+      }
+
+      .opt > dl code {
+        font-family: var(--bd-font-mono);
+        font-size: 12px;
+        color: var(--bd-ink);
+      }
+
+      .opt > p {
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--bd-ink-secondary);
+      }
+
+      .opt > footer {
+        display: flex;
+        gap: 6px;
+        margin-top: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="bd-page" style="max-width: 1600px; margin: 12px auto; padding: 0 12px">
+      <header class="bd-tile" data-variant="page">
+        <p data-part="eyebrow">Colors · canvas</p>
+        <h1>画布颜色：再浅一点</h1>
+        <p>
+          官网改成限宽、分段之后，画布露出来的面积多了，原来的画布（slate-55
+          #ECEEF5）显得暗，和白格子差得远。按明度从原来往白色走了四档，每档做了官网首页和控制台的整页样稿。结论：选
+          B（slate-30 #F3F4F9，step
+          32），全站一起换，只换浅色模式的画布；格子、托盘、文字、深色模式都不变。
+        </p>
+      </header>
+
+      <section class="bd-mosaic" data-cols="5" data-index="none">
+        <article class="bd-tile opt">
+          <header class="bd-head">
+            <h2>原来</h2>
+            <div data-part="end"><span data-part="tag">step 50</span></div>
+          </header>
+          <div class="swatch" style="--c: #eceef5"><i></i><i></i><i></i></div>
+          <dl>
+            <dt>颜色</dt>
+            <dd><code>#ECEEF5</code> · slate-55</dd>
+            <dt>比白色暗</dt>
+            <dd>5%</dd>
+          </dl>
+          <p>细缝最清楚；画布露得多的页面上偏灰、偏暗。</p>
+        </article>
+
+        <article class="bd-tile opt">
+          <header class="bd-head">
+            <h2>A · 浅一档</h2>
+            <div data-part="end"><span data-part="tag">step 42</span></div>
+          </header>
+          <div class="swatch" style="--c: #eff1f5"><i></i><i></i><i></i></div>
+          <dl>
+            <dt>颜色</dt>
+            <dd><code>#EFF1F5</code> · slate-40（Cortado 已有）</dd>
+            <dt>比白色暗</dt>
+            <dd>4%</dd>
+          </dl>
+          <p>变化最小，蓝味也少一点；细缝和现在差不多清楚。</p>
+        </article>
+
+        <article class="bd-tile opt" data-featured>
+          <header class="bd-head">
+            <h2>B · 浅两档</h2>
+            <div data-part="end"><span class="bd-pill" data-tone="blush">已选</span></div>
+          </header>
+          <div class="swatch" style="--c: #f3f4f9"><i></i><i></i><i></i></div>
+          <dl>
+            <dt>颜色</dt>
+            <dd><code>#F3F4F9</code> · slate-30（Cortado 已有）</dd>
+            <dt>比白色暗</dt>
+            <dd>3%</dd>
+          </dl>
+          <p>明显亮了，格子仍然分得清；画布和格子里的托盘是同一个颜色。</p>
+          <footer>
+            <a class="bd-button" data-size="sm" href="../../recipes/pages/home.html">看官网首页</a>
+            <a class="bd-button" data-size="sm" href="../../recipes/pages/console.html">看控制台</a>
+          </footer>
+        </article>
+
+        <article class="bd-tile opt">
+          <header class="bd-head">
+            <h2>C · 浅三档</h2>
+            <div data-part="end"><span data-part="tag">step 24</span></div>
+          </header>
+          <div class="swatch" style="--c: #f6f7fa"><i></i><i></i><i></i></div>
+          <dl>
+            <dt>颜色</dt>
+            <dd><code>#F6F7FA</code> · 新色，要加进 Cortado</dd>
+            <dt>比白色暗</dt>
+            <dd>2.4%</dd>
+          </dl>
+          <p>接近白色，整页很轻；格子主要靠投影分开，6px 细缝变淡，托盘比画布还深一点。</p>
+        </article>
+
+        <article class="bd-tile opt">
+          <header class="bd-head">
+            <h2>D · 几乎白</h2>
+            <div data-part="end"><span data-part="tag">step 15</span></div>
+          </header>
+          <div class="swatch" style="--c: #f9fafc"><i></i><i></i><i></i></div>
+          <dl>
+            <dt>颜色</dt>
+            <dd><code>#F9FAFC</code> · 新色，要加进 Cortado</dd>
+            <dt>比白色暗</dt>
+            <dd>1.5%</dd>
+          </dl>
+          <p>最亮；控制台里格子之间的细缝很难看出来，拼图的样子会变弱。</p>
+        </article>
+      </section>
+
+      <section class="bd-mosaic" data-cols="1" data-index="none">
+        <article class="bd-tile">
+          <header class="bd-head">
+            <h2>结论</h2>
+          </header>
+          <ul class="bd-tray">
+            <li class="bd-item">
+              <div>
+                <span>范围</span
+                ><small>全站一起换：官网、控制台、账单、协作、文档的浅色模式都用 slate-30</small>
+              </div>
+            </li>
+            <li class="bd-item">
+              <div>
+                <span>Cortado</span><small>slate-30 是 Cortado 里已有的颜色，不用改 Cortado</small>
+              </div>
+            </li>
+            <li class="bd-item">
+              <div>
+                <span>托盘</span
+                ><small>画布和格子里的托盘同色；托盘总在白格子里，两者不会挨在一起</small>
+              </div>
+            </li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

@@ -121,6 +121,12 @@ export const SHOWCASE = ['components', '组件全集', '全部组件放在一页
 /** 设计决策：docs/decisions 里的对比页 → 标题、日期、结论 */
 export const DECISIONS = [
   [
+    'canvas',
+    '画布颜色',
+    '2026-12',
+    '从原来的 slate-55 往白色走了四档，选 B：浅色模式的画布换成 slate-30 #F3F4F9，全站一起换，深色模式不变',
+  ],
+  [
     'site-layout',
     '官网类页面的宽度与留白',
     '2026-12',

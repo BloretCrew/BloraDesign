@@ -15,7 +15,7 @@ colors:
   ink-quaternary: '#ACB0BE'
   ink-description: '#626880'
   ink-prose: '#3F4250'
-  canvas: '#ECEEF5'
+  canvas: '#F3F4F9'
   seam: '#E6E9EF'
   tile: '#FFFFFF'
   tile-tint: '#EFF1F5'
@@ -59,7 +59,7 @@ cortado:
     ink-quaternary: slate-240
     ink-description: slate-480
     ink-prose: slate-620
-    canvas: slate-55
+    canvas: slate-30
     seam: slate-65
     tile: slate-0
     tile-tint: slate-40
@@ -537,7 +537,7 @@ Blora Design 的界面由一块块白色「格子」拼成，格子之间只留 
 
 色板只有三类：**中性底色**、**墨色文字**、**三组柔色**。
 
-- **画布 canvas (#ECEEF5)**：格子之间露出的底色，冷一点的浅灰蓝，是「细缝」的颜色。
+- **画布 canvas (#F3F4F9)**：格子之间露出的底色，很浅的灰蓝（比白色暗 3%），是「细缝」的颜色。和格子里的托盘同色，两者不会挨在一起。
 - **格子 tile (#FFFFFF)**：所有内容的承载面。
 - **托盘 tray (#F3F4F9) / 浅底 tile-tint (#EFF1F5) / 凹槽 well (#EFF1F5)**：格子里的第二层。托盘装白色小格；凹槽是输入框、分段控件、次要按钮的底。slot (#E6E9EF) 是凹槽里再深一档的底（托盘内的悬停、开关轨道）。
 - **墨色**：ink #292B36 用于标题和正文；ink-secondary #5C5F77 用于次要正文；ink-tertiary #85899B 用于标签；ink-quaternary #ACB0BE 只用于占位、单位、禁用，以及**等宽装饰性元信息**（格子右上的等宽标签）。说明文字用 ink-description #626880，比 tertiary 深两档，在所有浅底上都达到 4.5:1。长文正文用 ink-prose #3F4250。
