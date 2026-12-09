@@ -1,5 +1,6 @@
 /** 页签、分页、导航、目录树、步骤条的交互 */
 import { expect, test, type Page } from '@playwright/test';
+import { recordAnimations, settled, takeAnimations } from './animations';
 
 const TABS = '/recipes/components/tabs.html';
 const NAV = '/recipes/components/nav.html';
@@ -87,13 +88,18 @@ test('分区导航：点击切换当前项，滑块连续滑动', async ({ page 
 
 test('目录树：展开收起有高度过渡，选中文件时滑块跟随，键盘可操作', async ({ page }) => {
   await page.goto(NAV);
+  await recordAnimations(page);
   const policies = page.locator('#tree > li').nth(1);
+  const group = policies.locator(':scope > [role="group"]');
   await policies.locator(':scope > [data-part="node"]').click();
   await expect(policies).toHaveAttribute('aria-expanded', 'true');
-  const anims = await policies
-    .locator(':scope > [role="group"]')
-    .evaluate((g) => g.getAnimations().length);
-  expect(anims).toBe(1);
+  const opening = await takeAnimations(group, 'height');
+  expect(opening).toHaveLength(1);
+  expect(parseFloat(opening[0]!.to)).toBeGreaterThan(parseFloat(opening[0]!.from));
+  expect(['running', 'finished']).toContain(opening[0]!.state);
+  // 等展开播完再点里面的文件：展开时子树被裁着，点被裁掉的一项时 Playwright 会滚动子树本身，
+  // 子树继续变高、滚动被收回，按下和松开之间这一项会移动，点击可能落空
+  await settled(group);
   await page
     .locator('#tree [role="treeitem"]:not([aria-expanded])', { hasText: 'geo-fence.rego' })
     .locator(':scope > [data-part="node"]')

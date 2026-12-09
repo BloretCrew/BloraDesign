@@ -1,5 +1,6 @@
 /** 输入类组件的交互：输入框小按钮、步进器、开关、滑块、上传区、选择器、日期 */
 import { expect, test } from '@playwright/test';
+import { settled } from './animations';
 
 const FORM = '/recipes/components/form.html';
 const SEL = '/recipes/components/select.html';
@@ -210,15 +211,20 @@ test('选择块：多选切换并带上全部按下的值；单选的时间段�
   await page.locator('#chips > button').nth(1).click();
   expect(await values).toEqual(['待付款', 'shipping']);
   await expect(page.locator('#chips > button').nth(1)).toHaveAttribute('aria-pressed', 'true');
-  // 选中的块雾粉浅底、去掉投影（投影淡出有过渡，等它走完再看；刚点完时 WebKit 可能还读到透明的投影）
-  await expect
-    .poll(() =>
-      page
-        .locator('#chips > button')
-        .nth(1)
-        .evaluate((el) => getComputedStyle(el).boxShadow),
-    )
-    .not.toContain('rgba(0, 0, 0');
+  // 选中的块去掉投影：等投影淡出的过渡播完，只剩透明的环（高对比模式下才看得见），或者干脆没有投影。
+  // 原来查「不含 rgba(0, 0, 0」：投影本身写成 color(srgb …) / oklab(…)，透明的环反而是 rgba(0, 0, 0, 0)，
+  // 只有在过渡中途读到才会通过，负载高时读到最终值就一直失败
+  const chip = page.locator('#chips > button').nth(1);
+  await settled(chip);
+  const { shadow, clear } = await chip.evaluate((el) => {
+    const probe = document.createElement('span');
+    probe.style.boxShadow = '0 0 0 0 transparent';
+    document.body.append(probe);
+    const clear = getComputedStyle(probe).boxShadow;
+    probe.remove();
+    return { shadow: getComputedStyle(el).boxShadow, clear };
+  });
+  expect([clear, 'none']).toContain(shadow);
   const slots = page.locator('#slots > button');
   await slots.first().focus();
   await page.keyboard.press('ArrowRight');

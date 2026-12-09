@@ -1,5 +1,6 @@
 /** 重写后的整页（recipes/pages/）能正常交互：没有脚本错误，场景切换、筛选分页、保存条都在 */
 import { expect, test } from '@playwright/test';
+import { settled } from './animations';
 
 test('控制台：场景切换、图表切换范围、列表筛选翻页、设置改动浮出保存条', async ({ page }) => {
   const errors: string[] = [];
@@ -137,9 +138,7 @@ test('文档：帮助中心搜索、文章反馈与阅读进度、更新日志�
   // 等反馈条展开的高度过渡（340ms）播完再填写、提交。过渡期间 #feedback 裁掉还没展开的下半截，
   // Playwright 为了点到被裁掉的提交按钮会滚动 #feedback 本身（Firefox 把按钮滚到正中，滚得最多）；
   // #feedback 继续变高，这段滚动又被收回，按钮在按下和松开之间往下移，click 落到 <form> 上，表单没有提交
-  await page.locator('#feedback').evaluate(async (el) => {
-    await Promise.all(el.getAnimations().map((a) => a.finished));
-  });
+  await settled(page.locator('#feedback'));
   await page.locator('#fbText').fill('缺少注册商截图');
   await page.locator('#fbForm [type="submit"]').click();
   await expect(page.locator('#fbForm')).toBeHidden();
