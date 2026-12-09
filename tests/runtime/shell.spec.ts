@@ -308,10 +308,14 @@ test('文档站：点本页目录，选中底连续滑动，不重新载入页�
       if (!Number.isNaN(top)) w.tops.push(top);
       if (w.tops.length < 40) requestAnimationFrame(sample);
     };
-    requestAnimationFrame(sample);
+    // 从点击那一刻开始采样：负载高时 Playwright 的一次点击本身就可能超过 40 帧，提前开始会在滑动之前就采完
+    nav.addEventListener('click', () => requestAnimationFrame(sample), {
+      capture: true,
+      once: true,
+    });
   });
   await page.click('main .bd-nav[data-spy] a[href="#写法"]');
-  await page.waitForTimeout(800);
+  await page.waitForFunction(() => (window as unknown as { tops: number[] }).tops.length >= 40);
   const r = await page.evaluate(() => {
     const w = window as unknown as { tops: number[]; navEl: Element };
     return {
