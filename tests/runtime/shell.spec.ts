@@ -2,6 +2,7 @@
 import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
 import { expect, test, type Page } from '@playwright/test';
+import { settled } from './animations';
 
 const PAGE = '/recipes/patterns/console-overview.html';
 const WIDTHS = [
@@ -224,6 +225,23 @@ test('选中滑块的遮罩：副本不在页面 DOM 里，静止时与当前项
   expect(info.shadowHidden).toBe(true);
   expect(Math.abs(info.clipTop - info.expectTop)).toBeLessThan(0.1);
 });
+
+// 分区标题不是可选项：它变高时导航项被往下推、自己的尺寸不变。高度和只改内边距（内容盒不变）两种都要跟上
+for (const [what, rule] of [
+  ['变高', 'max-height: 60px; height: 60px'],
+  ['只加内边距', 'padding-top: 24px'],
+] as const) {
+  test(`侧栏分区标题${what}：选中滑块跟着下移，停下后与当前项完全重合`, async ({ page }) => {
+    await open(page, 1380, 900);
+    await expect.poll(() => glideOffset(page), { timeout: 2000 }).toEqual([0, 0, 0, 0]);
+    const section = page.locator('.bd-rail > [data-part="section"]').first();
+    const before = (await section.boundingBox())!.height;
+    await page.addStyleTag({ content: `.bd-rail > [data-part="section"] { ${rule} }` });
+    await expect.poll(async () => (await section.boundingBox())!.height).toBeGreaterThan(before);
+    await settled(section);
+    await expect.poll(() => glideOffset(page), { timeout: 2000 }).toEqual([0, 0, 0, 0]);
+  });
+}
 
 test('拖动选中滑块：滑块跟着指针走，松手停在最近的一项并选中它', async ({ page }) => {
   await open(page, 1380, 900);
