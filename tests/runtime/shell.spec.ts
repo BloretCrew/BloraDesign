@@ -277,12 +277,16 @@ test('多页面网站：换页后侧栏选中底从上一页的位置滑过来',
     };
     requestAnimationFrame(sample);
   });
+  const mask = page.locator('.bd-rail > [data-part="glide-mask"]');
   await page.goto('/tests/fixtures/rail-a.html');
-  await page.waitForTimeout(300);
+  // 不用固定等待：负载高时 300ms 后遮罩可能还没定位（读到 NaN），700ms 后滑动可能还没播完
+  await expect.poll(() => maskTop(page)).not.toBeNaN();
+  await settled(mask);
   const before = await maskTop(page);
   await page.click('.bd-rail a[href="rail-b.html"]');
   await page.waitForURL('**/rail-b.html');
-  await page.waitForTimeout(700);
+  await expect.poll(() => maskTop(page), { timeout: 5000 }).toBeGreaterThan(before + 60);
+  await settled(mask);
   const after = await maskTop(page);
   const tops = await page.evaluate(() => (window as unknown as { tops: number[] }).tops);
   expect(after).toBeGreaterThan(before + 60);
